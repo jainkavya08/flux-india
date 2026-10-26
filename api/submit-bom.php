@@ -163,7 +163,7 @@ try {
             $subject = "New BOM Request #{$referenceCode} - {$companyName}";
             
             $message = "==================================================\n";
-            $message .= " FLUX INDIA - NEW BOM INTAKE SUBMISSION\n";
+            $message .= " FLUX - NEW BOM INTAKE SUBMISSION\n";
             $message .= " Reference: #{$referenceCode} (ID: {$submissionId})\n";
             $message .= " Date: " . date('d M Y, h:i A') . "\n";
             $message .= "==================================================\n\n";
@@ -181,7 +181,7 @@ try {
             $message .= "Manage this inquiry in the Admin Panel:\n";
             $message .= "https://fluxindia.co.in/admin/\n";
 
-            $headers = "From: FLUX India System <{$fromEmail}>\r\n"
+            $headers = "From: Flux <{$fromEmail}>\r\n"
                      . "Reply-To: {$businessEmail}\r\n"
                      . "X-Mailer: PHP/" . phpversion();
 
@@ -202,7 +202,7 @@ try {
     if (!empty($cleanCustomerEmail) && filter_var($cleanCustomerEmail, FILTER_VALIDATE_EMAIL)) {
         try {
             $submissionDateTime = date('d M Y, h:i A');
-            $customerSubject = "BOM Submission Received [{$referenceCode}] - FLUX India";
+            $customerSubject = "BOM Submission Received [{$referenceCode}] - Flux";
             $cleanCustomerSubject = str_replace(["\r", "\n", "%0a", "%0d"], '', $customerSubject);
 
             // Sanitize values for HTML output
@@ -221,10 +221,10 @@ try {
             $mimeBoundary = 'flux_bom_' . md5(uniqid((string)mt_rand(), true));
 
             // Plain text body fallback
-            $plainTextBody = "FLUX INDIA - BILL OF MATERIALS (BOM) CONFIRMATION\n"
+            $plainTextBody = "FLUX - BILL OF MATERIALS (BOM) CONFIRMATION\n"
                 . "==================================================\n\n"
                 . "Dear {$contactName},\n\n"
-                . "Thank you for submitting your Bill of Materials to FLUX India. We have received your inquiry and our engineering desk has queued it for technical review.\n\n"
+                . "Thank you for submitting your Bill of Materials to Flux. We have received your inquiry and our engineering desk has queued it for technical review.\n\n"
                 . "SUBMISSION SUMMARY:\n"
                 . "--------------------------------------------------\n"
                 . "BOM Reference ID: {$referenceCode}\n"
@@ -245,7 +245,7 @@ try {
                 . "2. Within 24 hours: A consolidated multi-brand quotation with line-item pricing and dispatch timelines will be delivered to {$cleanCustomerEmail}.\n\n"
                 . "If you need immediate assistance or have additional drawings to share, reply directly to this email or reach our sales desk at {$cleanAdminEmail}.\n\n"
                 . "Best regards,\n"
-                . "FLUX India Technical Sales Desk\n"
+                . "Flux Technical Sales Desk\n"
                 . "Pune, Maharashtra, India\n"
                 . "https://fluxindia.co.in\n";
 
@@ -255,7 +255,7 @@ try {
                 . '<head>' . "\n"
                 . '  <meta charset="UTF-8">' . "\n"
                 . '  <meta name="viewport" content="width=device-width, initial-scale=1.0">' . "\n"
-                . '  <title>BOM Submission Confirmation - FLUX India</title>' . "\n"
+                . '  <title>BOM Submission Confirmation - Flux</title>' . "\n"
                 . '</head>' . "\n"
                 . '<body style="margin: 0; padding: 0; background-color: #f4f7fa; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; -webkit-font-smoothing: antialiased;">' . "\n"
                 . '  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f4f7fa; padding: 30px 15px;">' . "\n"
@@ -268,7 +268,7 @@ try {
                 . '              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">' . "\n"
                 . '                <tr>' . "\n"
                 . '                  <td>' . "\n"
-                . '                    <div style="color: #ffffff; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; line-height: 26px;">FLUX INDIA</div>' . "\n"
+                . '                    <div style="color: #ffffff; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; line-height: 26px;">FLUX</div>' . "\n"
                 . '                    <div style="color: #bcdbf7; font-size: 12px; font-weight: 500; margin-top: 4px;">Industrial Electrical &amp; Automation Components</div>' . "\n"
                 . '                  </td>' . "\n"
                 . '                  <td align="right" style="vertical-align: middle;">' . "\n"
@@ -287,7 +287,7 @@ try {
                 . '                Dear ' . $escContactName . ',' . "\n"
                 . '              </p>' . "\n"
                 . '              <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 22px; color: #475569;">' . "\n"
-                . '                Thank you for submitting your Bill of Materials (BOM) to <strong>FLUX India</strong>. We have successfully received your inquiry and our Pune technical engineering desk has queued it for review.' . "\n"
+                . '                Thank you for submitting your Bill of Materials (BOM) to <strong>Flux</strong>. We have successfully received your inquiry and our Pune technical engineering desk has queued it for review.' . "\n"
                 . '              </p>' . "\n"
                 . '              <!-- Reference Card -->' . "\n"
                 . '              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f8fbfe; border: 1px solid #d6e8fa; border-radius: 8px; margin-bottom: 24px;">' . "\n"
@@ -380,7 +380,7 @@ try {
                 . '          <tr>' . "\n"
                 . '            <td style="background-color: #f8fafc; padding: 22px 32px; border-top: 1px solid #e2e8f0; text-align: center;">' . "\n"
                 . '              <div style="font-size: 12px; font-weight: 700; color: #0d2b4e; margin-bottom: 4px;">' . "\n"
-                . '                FLUX INDIA' . "\n"
+                . '                FLUX' . "\n"
                 . '              </div>' . "\n"
                 . '              <div style="font-size: 11px; line-height: 16px; color: #64748b; margin-bottom: 6px;">' . "\n"
                 . '                Industrial Electrical &amp; Automation Components • Pune, Maharashtra, India' . "\n"
@@ -408,8 +408,8 @@ try {
                 . $htmlBody . "\r\n\r\n"
                 . "--{$mimeBoundary}--\r\n";
 
-            $customerHeaders = "From: FLUX India <{$cleanFromEmail}>\r\n"
-                . "Reply-To: FLUX Sales Desk <{$cleanAdminEmail}>\r\n"
+            $customerHeaders = "From: Flux <{$cleanFromEmail}>\r\n"
+                . "Reply-To: Flux Sales Desk <{$cleanAdminEmail}>\r\n"
                 . "MIME-Version: 1.0\r\n"
                 . "Content-Type: multipart/alternative; boundary=\"{$mimeBoundary}\"\r\n"
                 . "X-Mailer: PHP/" . phpversion();

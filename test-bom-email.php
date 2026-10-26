@@ -137,8 +137,8 @@ if (!empty($mailLogFiles)) {
     $custMail = $sentMails[1] ?? [];
     assertCondition('Customer email sent to rahul.sharma@apexswitchgears.com', ($custMail['to'] ?? '') === 'rahul.sharma@apexswitchgears.com');
     assertCondition('Customer email subject includes reference code [BOM-00001]', strpos($custMail['subject'] ?? '', '[BOM-00001]') !== false);
-    assertCondition('Customer email headers include From: FLUX India', strpos($custMail['headers'] ?? '', 'From: FLUX India') !== false);
-    assertCondition('Customer email headers include Reply-To: FLUX Sales Desk <sales@fluxindia.co.in>', strpos($custMail['headers'] ?? '', 'Reply-To: FLUX Sales Desk <sales@fluxindia.co.in>') !== false);
+    assertCondition('Customer email headers include From: Flux', strpos($custMail['headers'] ?? '', 'From: Flux') !== false);
+    assertCondition('Customer email headers include Reply-To: Flux Sales Desk <sales@fluxindia.co.in>', strpos($custMail['headers'] ?? '', 'Reply-To: Flux Sales Desk <sales@fluxindia.co.in>') !== false);
     assertCondition('Customer email is multipart/alternative', strpos($custMail['headers'] ?? '', 'multipart/alternative') !== false);
 
     $custMsg = $custMail['message'] ?? '';

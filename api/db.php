@@ -284,7 +284,7 @@ function sendBomOtpNotification($businessEmail, $contactName, $companyName, $otp
         return false;
     }
 
-    $subject = "Your FLUX India Verification Code: {$otp}";
+    $subject = "Your Flux Verification Code: {$otp}";
     $cleanSubject = str_replace(["\r", "\n", "%0a", "%0d"], '', $subject);
 
     $escContactName = htmlspecialchars($contactName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -293,7 +293,7 @@ function sendBomOtpNotification($businessEmail, $contactName, $companyName, $otp
 
     $mimeBoundary = 'flux_otp_' . md5(uniqid((string)mt_rand(), true));
 
-    $plainTextBody = "FLUX INDIA - EMAIL VERIFICATION CODE\n"
+    $plainTextBody = "FLUX - EMAIL VERIFICATION CODE\n"
         . "==================================================\n\n"
         . "Dear {$contactName},\n\n"
         . "You are submitting a Bill of Materials (BOM) request for {$companyName}.\n\n"
@@ -301,10 +301,10 @@ function sendBomOtpNotification($businessEmail, $contactName, $companyName, $otp
         . "    {$otp}\n\n"
         . "This code is valid for 10 minutes. Please enter it on the website to confirm your email address and submit your BOM for technical review.\n\n"
         . "SECURITY NOTICE:\n"
-        . "Please do not share this code with anyone. FLUX India engineers will never ask for your verification code.\n\n"
+        . "Please do not share this code with anyone. Flux engineers will never ask for your verification code.\n\n"
         . "If you did not initiate this request, you can safely ignore this email.\n\n"
         . "Best regards,\n"
-        . "FLUX India Technical Sales Desk\n"
+        . "Flux Technical Sales Desk\n"
         . "Pune, Maharashtra, India\n"
         . "https://fluxindia.co.in\n";
 
@@ -313,7 +313,7 @@ function sendBomOtpNotification($businessEmail, $contactName, $companyName, $otp
         . '<head>' . "\n"
         . '  <meta charset="UTF-8">' . "\n"
         . '  <meta name="viewport" content="width=device-width, initial-scale=1.0">' . "\n"
-        . '  <title>Verification Code - FLUX India</title>' . "\n"
+        . '  <title>Verification Code - Flux</title>' . "\n"
         . '</head>' . "\n"
         . '<body style="margin: 0; padding: 0; background-color: #f4f7fa; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; -webkit-font-smoothing: antialiased;">' . "\n"
         . '  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f4f7fa; padding: 30px 15px;">' . "\n"
@@ -326,7 +326,7 @@ function sendBomOtpNotification($businessEmail, $contactName, $companyName, $otp
         . '              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">' . "\n"
         . '                <tr>' . "\n"
         . '                  <td>' . "\n"
-        . '                    <div style="color: #ffffff; font-size: 20px; font-weight: 800; letter-spacing: 0.5px; line-height: 24px;">FLUX INDIA</div>' . "\n"
+        . '                    <div style="color: #ffffff; font-size: 20px; font-weight: 800; letter-spacing: 0.5px; line-height: 24px;">FLUX</div>' . "\n"
         . '                    <div style="color: #bcdbf7; font-size: 11px; font-weight: 500; margin-top: 3px;">Industrial Electrical &amp; Automation Components</div>' . "\n"
         . '                  </td>' . "\n"
         . '                  <td align="right" style="vertical-align: middle;">' . "\n"
@@ -366,7 +366,7 @@ function sendBomOtpNotification($businessEmail, $contactName, $companyName, $otp
         . '              <!-- Notice -->' . "\n"
         . '              <div style="background-color: #f8fafc; border-left: 3px solid #1a56b0; padding: 12px 14px; border-radius: 0 6px 6px 0; margin-bottom: 20px;">' . "\n"
         . '                <div style="font-size: 12px; line-height: 18px; color: #475569;">' . "\n"
-        . '                  <strong>Security Notice:</strong> Please do not share this code with anyone. FLUX India engineers will never ask for your verification code.' . "\n"
+        . '                  <strong>Security Notice:</strong> Please do not share this code with anyone. Flux engineers will never ask for your verification code.' . "\n"
         . '                </div>' . "\n"
         . '              </div>' . "\n"
         . '              <p style="margin: 0; font-size: 12px; line-height: 18px; color: #94a3b8;">' . "\n"
@@ -377,7 +377,7 @@ function sendBomOtpNotification($businessEmail, $contactName, $companyName, $otp
         . '          <!-- Footer -->' . "\n"
         . '          <tr>' . "\n"
         . '            <td style="background-color: #f8fafc; padding: 18px 32px; border-top: 1px solid #e2e8f0; text-align: center;">' . "\n"
-        . '              <div style="font-size: 11px; font-weight: 700; color: #0d2b4e;">FLUX INDIA</div>' . "\n"
+        . '              <div style="font-size: 11px; font-weight: 700; color: #0d2b4e;">FLUX</div>' . "\n"
         . '              <div style="font-size: 10px; color: #64748b; margin-top: 2px;">' . "\n"
         . '                Industrial Electrical &amp; Automation Components • Pune, Maharashtra, India' . "\n"
         . '              </div>' . "\n"
@@ -400,8 +400,8 @@ function sendBomOtpNotification($businessEmail, $contactName, $companyName, $otp
         . $htmlBody . "\r\n\r\n"
         . "--{$mimeBoundary}--\r\n";
 
-    $headers = "From: FLUX India <{$cleanFromEmail}>\r\n"
-        . "Reply-To: FLUX Sales Desk <{$cleanAdminEmail}>\r\n"
+    $headers = "From: Flux <{$cleanFromEmail}>\r\n"
+        . "Reply-To: Flux Sales Desk <{$cleanAdminEmail}>\r\n"
         . "MIME-Version: 1.0\r\n"
         . "Content-Type: multipart/alternative; boundary=\"{$mimeBoundary}\"\r\n"
         . "X-Mailer: PHP/" . phpversion();
