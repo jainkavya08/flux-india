@@ -20,7 +20,7 @@ export const SOLAR_GROUPS: SolarGroup[] = [
     id: "rooftop-solar-solution",
     letter: "A",
     title: "Rooftop Solar Solution",
-    image: "/media/distribution_boxes.png",
+    image: "/media/solarrooftop.png",
     products: [
       {
         id: "solar-1",

@@ -25,7 +25,7 @@ export const WATER_PURIFICATION_GROUPS: WaterPurificationGroup[] = [
       {
         id: "water-1",
         name: "RO Chemical",
-        image: "/media/junction_boxes.png",
+        image: "/media/rodrum.png",
         description:
           "High-performance reverse osmosis antiscalants, membrane cleaners, biocides, and pH conditioning chemicals for industrial water purification systems.",
       },

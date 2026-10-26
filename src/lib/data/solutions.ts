@@ -42,9 +42,9 @@ export const SOLUTION_CATEGORIES: SolutionCategory[] = [
       "Engineered thermal management accessories, enclosure climate regulation, and cooling solutions for industrial panels.",
     badge: "Thermal Management",
     groupCount: 1,
-    itemCount: 5,
+    itemCount: 6,
     iconName: "Fan",
-    image: "/media/air_vents.png",
+    image: "/media/hvac.png",
     tags: [
       "Thermal Management Accessories",
     ],
@@ -60,7 +60,7 @@ export const SOLUTION_CATEGORIES: SolutionCategory[] = [
     groupCount: 1,
     itemCount: 6,
     iconName: "Sun",
-    image: "/media/distribution_boxes.png",
+    image: "/media/solarrooftop.png",
     tags: [
       "Rooftop Solar Solution",
     ],

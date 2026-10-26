@@ -19,6 +19,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { trackBOMStart } from "@/lib/analytics";
+import { SolutionQuickNav } from "@/components/solutions/SolutionQuickNav";
+
 
 interface WaterPurificationSolutionsProps {
   onRequestQuote: (groupTitle?: string) => void;
@@ -41,25 +43,9 @@ export function WaterPurificationSolutions({
       id="water-purification-solutions"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Breadcrumb Navigation to return to Solutions Gallery */}
-        {showBreadcrumb && (
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-8 flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium"
-          >
-            <Link
-              href="/solutions"
-              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#1a56b0] transition-colors py-1 px-2.5 rounded-lg hover:bg-white border border-transparent hover:border-[#d6e8fa]"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Solutions</span>
-            </Link>
-            <span className="text-slate-300">/</span>
-            <span className="text-[#0d2b4e] font-bold px-2.5 py-1 bg-white border border-[#d6e8fa] rounded-lg shadow-xs">
-              Water Purification Solutions
-            </span>
-          </nav>
-        )}
+
+        {/* Other Solution Category Quick Navigation */}
+        <SolutionQuickNav currentSlug="water-purification-solutions" />
 
         {/* Section Header: Left-aligned heading with right-aligned BOM request button */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-10">
@@ -100,8 +86,8 @@ export function WaterPurificationSolutions({
                 {/* Top accent highlight bar on hover */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
 
-                {/* 1. Large consistent image area at the top */}
-                <div className="relative w-full flex-1 min-h-0 bg-[#f8fbfe] border-b border-[#eaf2fa] flex items-center justify-center p-2.5 overflow-hidden">
+                {/* 1. Large consistent image area at the top covering edge-to-edge */}
+                <div className="relative w-full flex-1 min-h-0 bg-slate-100 border-b border-[#eaf2fa] flex items-center justify-center overflow-hidden">
                   {/* Item count badge in image area */}
                   <div className="absolute top-2.5 right-2.5 z-10">
                     <span className="text-[10px] font-bold text-cyan-600 bg-white/95 backdrop-blur-xs border border-cyan-200 px-2 py-0.5 rounded-full shadow-xs">
@@ -110,13 +96,13 @@ export function WaterPurificationSolutions({
                   </div>
 
                   {group.image ? (
-                    <div className="relative w-full h-full scale-105 transition-transform duration-300 group-hover:scale-110">
+                    <div className="relative w-full h-full transition-transform duration-500 ease-out group-hover:scale-105">
                       <Image
                         src={group.image}
                         alt={group.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 240px"
-                        className="object-contain"
+                        className="object-cover object-center"
                       />
                     </div>
                   ) : (
@@ -177,9 +163,6 @@ export function WaterPurificationSolutions({
                   {/* Title & Items badge */}
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-0.5">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full">
-                        Group {group.letter}
-                      </span>
                       <span className="text-xs font-semibold text-slate-500">
                         {group.products.length} Items
                       </span>
@@ -209,21 +192,22 @@ export function WaterPurificationSolutions({
         onClose={() => setSelectedGroup(null)}
         title={selectedGroup ? selectedGroup.title : "Solution Group Products"}
         maxWidth="xl"
+        hideCloseButton={true}
         customHeader={
           selectedGroup ? (
-            <div className="px-6 py-4 flex items-center justify-between gap-4">
+            <div className="px-5 py-4 pr-12 flex items-center justify-between gap-2">
               {/* Breadcrumb Navigation on top of popup */}
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-slate-500 font-medium min-w-0 flex-wrap sm:flex-nowrap">
                 <button
                   type="button"
                   onClick={() => setSelectedGroup(null)}
-                  className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#1a56b0] transition-colors py-1 px-2 rounded-lg hover:bg-[#f0f7fd]"
+                  className="inline-flex items-center gap-1 text-slate-600 hover:text-[#1a56b0] transition-colors py-1 px-1.5 rounded-lg hover:bg-[#f0f7fd] shrink-0"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Solutions</span>
                 </button>
                 <span className="text-slate-300">/</span>
-                <span className="text-[#0d2b4e] font-bold px-2.5 py-1 bg-white border border-[#d6e8fa] rounded-lg shadow-xs truncate">
+                <span className="text-[#0d2b4e] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 bg-white border border-[#d6e8fa] rounded-lg shadow-xs truncate max-w-[170px] sm:max-w-none">
                   {selectedGroup.title}
                 </span>
               </div>
@@ -270,34 +254,27 @@ export function WaterPurificationSolutions({
             </div>
 
             {/* Bottom Modal Actions */}
-            <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs text-slate-500 font-medium text-center sm:text-left">
-                Verified genuine OEM components with full compliance certifications
-              </span>
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setSelectedGroup(null)}
-                  className="flex-1 sm:flex-initial"
-                >
-                  Close
-                </Button>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  onClick={() => {
-                    const title = selectedGroup.title;
-                    setSelectedGroup(null);
-                    onRequestQuote(`Water Purification Solutions — ${title}`);
-                    trackBOMStart();
-                  }}
-                  rightIcon={<ArrowRight className="w-4 h-4" />}
-                  className="flex-1 sm:flex-initial"
-                >
-                  Quote {selectedGroup.title}
-                </Button>
-              </div>
+            <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setSelectedGroup(null)}
+              >
+                Close
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  const title = selectedGroup.title;
+                  setSelectedGroup(null);
+                  onRequestQuote(`Water Purification Solutions — ${title}`);
+                  trackBOMStart();
+                }}
+                rightIcon={<ArrowRight className="w-4 h-4" />}
+              >
+                Quote Here
+              </Button>
             </div>
           </div>
         )}

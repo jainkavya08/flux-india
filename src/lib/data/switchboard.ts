@@ -20,13 +20,12 @@ export const SWITCHBOARD_GROUPS: SwitchboardGroup[] = [
     id: "mechanical-accessories",
     letter: "A",
     title: "Mechanical Accessories",
-    image: "/media/air_vents.png",
+    image: "/media/metal_enclosure_group.png",
     products: [
       { id: "mech-1", name: "MS/ SS Panel", image: "/media/metal_enclosure_group.png" },
       { id: "mech-2", name: "Hinges", image: "/media/hinges.png" },
       { id: "mech-3", name: "I Bolt", image: "/media/ibolt.png" },
       { id: "mech-4", name: "Latches", image: "/media/lock&latches.png" },
-      { id: "mech-6", name: "AIR Vents", image: "/media/air_vents.png" },
     ],
   },
   {
@@ -37,7 +36,7 @@ export const SWITCHBOARD_GROUPS: SwitchboardGroup[] = [
     products: [
       { id: "wire-1", name: "Cable Ties", image: "/media/cable_ties.png" },
       { id: "wire-2", name: "Bus Bar Sleeves", image: "/media/busbarsleeves.png" },
-      { id: "wire-3", name: "Spiral Wrapping/ Braided Sleeve", image: "/media/flexible_conduits.png" },
+      { id: "wire-3", name: "Spiral Wrapping/ Braided Sleeve", image: "/media/bands_sleeves.png" },
       { id: "wire-4", name: "Lugs/ Terminals", image: "/media/lugs_terminals.png" },
       { id: "wire-6", name: "Support Insulator", image: "/media/support_insulators.png" },
     ],

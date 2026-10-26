@@ -1,0 +1,211 @@
+"use client";
+
+import React, { useState } from "react";
+import {
+  FileText,
+  Download,
+  ExternalLink,
+  ShieldCheck,
+  CheckCircle2,
+  Layers,
+  Wind,
+  Maximize2,
+  Sliders,
+  Check,
+  X,
+} from "lucide-react";
+
+
+const SPECIFICATIONS = [
+  { parameter: "Material", specification: "ABS (RAL 7035 / RAL 7032)" },
+  { parameter: "Filter Rating", specification: "25–30 microns (180 GSM / 80 GSM)" },
+  { parameter: "Installation", specification: "Screw-fit / snap-fit design" },
+  { parameter: "Dimensions", specification: "87 × 87 mm up to 325 × 325 mm" },
+  { parameter: "Sealing & Compliance", specification: "EPDM gasket option • CE & RoHS approved" },
+];
+
+const KEY_HIGHLIGHTS = [
+  "Durable ABS housing & integrated dust filter",
+  "25–30 micron rating with cooling fan compatibility",
+  "Quick screw-fit & snap-fit installation",
+  "Optional EPDM gasket with CE & RoHS compliance",
+];
+
+const APPLICATIONS = [
+  "Control Panels",
+  "Automation",
+  "Solar Inverters",
+  "Telecom Cabinets",
+  "Pump Controllers",
+];
+
+interface AirVentsDetailSplitViewProps {
+  catalogUrl?: string;
+  onDownloadClick?: () => void;
+  onRequestQuote?: () => void;
+  onClose?: () => void;
+}
+
+export function AirVentsDetailSplitView({
+  onViewCatalog,
+  onRequestQuote,
+  onClose,
+}: {
+  catalogUrl?: string;
+  onViewCatalog?: () => void;
+  onRequestQuote?: () => void;
+  onClose?: () => void;
+}) {
+  return (
+    <div className="w-full max-w-2xl mx-auto">
+      {/* Self-contained Technical Summary Window */}
+      <div className="flex flex-col bg-white rounded-3xl border border-[#d6e8fa] shadow-2xl overflow-hidden">
+        {/* Header */}
+        <div className="px-5 py-3.5 bg-gradient-to-b from-[#f8fbfe] to-white border-b border-[#e2edf8] flex items-center justify-between gap-3 shrink-0">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#1a56b0] bg-[#eaf3fc] px-2 py-0.5 rounded-full border border-[#bcdbf7]">
+              Technical Summary
+            </span>
+            <h3 className="text-sm sm:text-base font-bold font-heading text-[#0d2b4e] mt-0.5">
+              Air Vents &amp; Ventilation Filters
+            </h3>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className="w-7 h-7 rounded-lg bg-[#f0f7fd] border border-[#d6e8fa] flex items-center justify-center shrink-0 text-[#1a56b0]">
+              <Wind className="w-3.5 h-3.5 text-[#1a56b0]" />
+            </div>
+            {onClose && (
+              <button
+                onClick={onClose}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                aria-label="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
+        {/* Content Body - Clean Technical Summary Layout */}
+        <div className="p-4 sm:p-5 space-y-4 max-h-[68vh] overflow-y-auto">
+          {/* Product Description */}
+          <div>
+            <h4 className="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1">
+              Product Overview
+            </h4>
+            <p className="text-xs text-slate-700 leading-relaxed bg-[#f8fbfe] p-2.5 rounded-xl border border-[#e2edf8]">
+              FLUX Air Vents provide efficient airflow and dust protection for electrical enclosures, automation systems, and industrial control panels. Manufactured from durable ABS with integrated dust filter fabric in Economic, Premium, and EPDM Gasketing series.
+            </p>
+          </div>
+
+          {/* Key Specifications Table */}
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <h4 className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                Key Specifications
+              </h4>
+              <span className="text-[9px] text-[#1a56b0] bg-[#eaf3fc] px-1.5 py-0.2 rounded font-medium">
+                Datasheet Reference
+              </span>
+            </div>
+            <div className="rounded-xl border border-slate-200 overflow-hidden text-xs">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-[#f1f6fc] text-[#0d2b4e] border-b border-slate-200 text-[11px]">
+                    <th className="py-1.5 px-3 font-bold w-1/3">Parameter</th>
+                    <th className="py-1.5 px-3 font-bold">Specification</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-[11px]">
+                  {SPECIFICATIONS.map((spec, idx) => (
+                    <tr
+                      key={spec.parameter}
+                      className={idx % 2 === 0 ? "bg-white" : "bg-[#fafcff]"}
+                    >
+                      <td className="py-1.5 px-3 font-semibold text-[#0d2b4e]">
+                        {spec.parameter}
+                      </td>
+                      <td className="py-1.5 px-3 text-slate-600">
+                        {spec.specification}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Highlights & Applications Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            {/* Highlights */}
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <h5 className="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-2">
+                Features & Engineering
+              </h5>
+              <ul className="space-y-1.5">
+                {KEY_HIGHLIGHTS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-1.5 text-[11px] text-slate-600 leading-tight"
+                  >
+                    <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Applications */}
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <h5 className="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-2">
+                Primary Applications
+              </h5>
+              <div className="flex flex-wrap gap-1.5">
+                {APPLICATIONS.map((app) => (
+                  <span
+                    key={app}
+                    className="inline-block text-[10px] font-medium text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded-md shadow-2xs"
+                  >
+                    {app}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer with Actions */}
+        <div className="px-5 py-3 bg-[#f8fbfe] border-t border-[#e2edf8] flex items-center justify-between gap-3 shrink-0">
+          {onViewCatalog && (
+            <button
+              onClick={onViewCatalog}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#1a56b0] hover:bg-[#eaf3fc] border border-[#d6e8fa] transition-colors cursor-pointer shadow-2xs group"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#1a56b0] group-hover:scale-110 transition-transform" />
+              <span>View Catalog</span>
+              <span className="text-[9px] font-normal text-slate-400">PDF</span>
+            </button>
+          )}
+
+          <div className="flex items-center gap-2 ml-auto">
+            {onClose && (
+              <button
+                onClick={onClose}
+                className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition-colors cursor-pointer"
+              >
+                Close
+              </button>
+            )}
+            {onRequestQuote && (
+              <button
+                onClick={onRequestQuote}
+                className="px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-[#1a56b0] hover:bg-[#154690] shadow-sm transition-all cursor-pointer active:scale-95"
+              >
+                Request Quote
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

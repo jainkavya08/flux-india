@@ -2,26 +2,23 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import {
-  ArrowRight,
-  ShieldCheck,
-  PackageCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/data/company";
+import { SOLUTION_CATEGORIES } from "@/lib/data/solutions";
 
 export function AboutSplit() {
   return (
-    <section className="py-20 sm:py-28 bg-white relative overflow-hidden border-y border-slate-200/80">
+    <section className="pt-10 sm:pt-14 pb-16 sm:pb-20 bg-white relative overflow-hidden border-y border-slate-200/80">
       {/* Subtle background glow */}
       <div className="absolute -top-32 right-10 w-96 h-96 bg-blue-50 rounded-full blur-3xl pointer-events-none -z-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Heading, Copy, Pill CTA */}
-          <div className="lg:col-span-6 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          {/* Left Column: Heading, Copy, Pill CTA (order-2 on mobile, order-1 on desktop) */}
+          <div className="lg:col-span-6 space-y-6 order-2 lg:order-1">
             <div className="inline-flex items-center gap-2">
               <Badge variant="blue">Our Heritage &amp; Vision</Badge>
               <span className="text-xs font-semibold text-slate-400">Est. 2021 &bull; Pune, India</span>
@@ -80,38 +77,40 @@ export function AboutSplit() {
             </div>
           </div>
 
-                    {/* Right Column: 1 Tall Illustration Panel in Pastel Tones */}
-          <div className="lg:col-span-6 flex justify-center lg:justify-end w-full">
-            {/* Panel 3: Global Sourcing */}
-            <div className="group relative rounded-3xl bg-[#f0f7fd] p-6 text-[#0d2b4e] shadow-sm hover:shadow-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between min-h-[360px] overflow-hidden border border-[#d6e8fa] w-full max-w-sm">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-white text-[#1a56b0] flex items-center justify-center mb-4 border border-[#bcdbf7] shadow-xs">
-                  <PackageCheck className="w-6 h-6" />
-                </div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0d2b4e] bg-white px-2 py-0.5 rounded-md border border-[#bcdbf7]">
-                  Sourcing
-                </span>
-                <h4 className="text-lg font-bold font-heading text-[#0d2b4e] mt-2">
-                  BOM Consolidation
-                </h4>
-                <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                  Turnkey multi-vendor procurement with genuine cross-referenced components.
-                </p>
-              </div>
+          {/* Right Column: 4 Solutions Cards Grid (order-1 on mobile, order-2 on desktop) */}
+          <div className="lg:col-span-6 w-full order-1 lg:order-2">
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+              {SOLUTION_CATEGORIES.map((solution) => (
+                <Link
+                  key={solution.id}
+                  href={solution.href}
+                  className="group relative bg-[#f8fbfe] hover:bg-white rounded-2xl border border-[#d6e8fa] hover:border-[#bcdbf7] p-3.5 sm:p-4 shadow-sm hover:shadow-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                >
+                  {/* Category Image Area */}
+                  <div className="relative w-full aspect-4/3 rounded-xl overflow-hidden bg-slate-100 border border-[#e2edf8] mb-3">
+                    {solution.image && (
+                      <Image
+                        src={solution.image}
+                        alt={solution.title}
+                        fill
+                        sizes="(max-width: 640px) 45vw, 220px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                  </div>
 
-              {/* Vector Graphical Art Motif */}
-              <div className="my-4 py-3 border-y border-[#d6e8fa] flex justify-around items-center bg-white/70 rounded-xl">
-                <PackageCheck className="w-5 h-5 text-indigo-500" />
-                <div className="h-0.5 w-5 bg-[#8abde9]" />
-                <ArrowRight className="w-5 h-5 text-[#1a56b0]" />
-                <div className="h-0.5 w-5 bg-[#8abde9]" />
-                <ShieldCheck className="w-5 h-5 text-emerald-600" />
-              </div>
-
-              <div className="text-[11px] font-bold text-[#1a56b0] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#1a56b0]" />
-                <span>All Over the World</span>
-              </div>
+                  {/* Title & Arrow */}
+                  <div>
+                    <h4 className="text-xs sm:text-sm font-bold font-heading text-[#0d2b4e] group-hover:text-[#1a56b0] transition-colors leading-tight line-clamp-2">
+                      {solution.title}
+                    </h4>
+                    <div className="mt-2 flex items-center justify-between text-[11px] font-semibold text-[#1a56b0]">
+                      <span className="text-[10px] text-slate-400 font-medium">Explore</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </div>

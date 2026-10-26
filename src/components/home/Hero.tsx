@@ -5,13 +5,12 @@ import { FluxLogo } from "@/components/ui/FluxLogo";
 import { WaveMotif } from "@/components/ui/WaveMotif";
 import { Modal } from "@/components/ui/Modal";
 import { BOMUploadForm } from "@/components/forms/BOMUploadForm";
-import { COMPANY_INFO } from "@/lib/data/company";
 
 export function Hero() {
   const [isBOMModalOpen, setIsBOMModalOpen] = useState(false);
 
   return (
-    <section className="relative overflow-hidden bg-white pt-12 sm:pt-16 pb-16 sm:pb-24 border-b border-slate-200/60 bg-grid-subtle">
+    <section className="relative overflow-hidden bg-white pt-12 sm:pt-16 pb-8 sm:pb-12 border-b border-slate-200/60 bg-grid-subtle">
       {/* Decorative Brand Arc / Wave Line Motif in Top-Right Corner */}
       <WaveMotif className="w-[380px] sm:w-[500px] lg:w-[640px]" />
 
@@ -37,26 +36,6 @@ export function Hero() {
           <p className="mt-5 text-base sm:text-lg text-slate-700 max-w-2xl mx-auto leading-relaxed">
             Consolidate your multi-vendor electrical and automation BOM. We source 100% genuine OEM components, provide deep technical review, and deliver solutions for all over the world.
           </p>
-        </div>
-
-
-        {/* Trust Badges / Quick Stats Bar */}
-        <div className="mt-14 pt-8 border-t border-slate-200/80 max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            {COMPANY_INFO.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:border-[#5b9bd5]/50 hover:shadow-md transition-all duration-200"
-              >
-                <div className="text-2xl sm:text-3xl font-extrabold font-heading text-[#0d2b4e]">
-                  {stat.value}
-                </div>
-                <div className="text-xs font-semibold text-slate-500 mt-1 uppercase tracking-wider">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 

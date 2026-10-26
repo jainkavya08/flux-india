@@ -26,7 +26,7 @@ define('DB_PORT', '3306');
 // -------------------------------------------------------------
 define('APP_ENV', 'production');
 
-define('ADMIN_EMAIL', 'sales@fluxindia.in');
+define('ADMIN_EMAIL', 'sales@fluxindia.co.in');
 
 define('FROM_EMAIL', 'noreply@fluxindia.co.in');
 

@@ -30,7 +30,11 @@ interface SolutionCardProps {
   cardIndex?: number;
 }
 
-export function SolutionCard({ solution, viewMode, cardIndex = 0 }: SolutionCardProps) {
+export function SolutionCard({
+  solution,
+  viewMode,
+  cardIndex = 0,
+}: SolutionCardProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const getSolutionIcon = (iconName: string, className?: string) => {
@@ -180,16 +184,16 @@ export function SolutionCard({ solution, viewMode, cardIndex = 0 }: SolutionCard
         {/* Top accent highlight bar on hover */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-[#1a56b0] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
 
-        {/* 1. Large, consistent Image area at the top */}
-        <div className="relative w-full aspect-square bg-[#f8fbfe] border-b border-[#eaf2fa] flex items-center justify-center p-2.5 overflow-hidden">
+        {/* 1. Large, consistent Image area at the top covering edge-to-edge */}
+        <div className="relative w-full aspect-4/3 sm:aspect-square bg-slate-100 border-b border-[#eaf2fa] overflow-hidden">
           {solution.image ? (
-            <div className="relative w-full h-full scale-110 transition-transform duration-300 group-hover:scale-115">
+            <div className="relative w-full h-full transition-transform duration-500 ease-out group-hover:scale-105">
               <Image
                 src={solution.image}
                 alt={solution.title}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 240px"
-                className="object-contain"
+                className="object-cover object-center"
               />
             </div>
           ) : (
@@ -202,54 +206,13 @@ export function SolutionCard({ solution, viewMode, cardIndex = 0 }: SolutionCard
         </div>
 
         {/* 2. Solution name centered below the image */}
-        <div className="p-3.5 sm:p-4 flex-1 flex items-center justify-center text-center bg-white">
+        <div className="p-3.5 sm:p-4 flex-1 flex flex-col items-center justify-center text-center bg-white">
           <h3 className="text-sm sm:text-base font-bold font-heading text-[#0d2b4e] group-hover:text-[#1a56b0] transition-colors leading-snug line-clamp-2">
             {solution.title}
           </h3>
         </div>
       </Link>
 
-      {/* Hover preview revealing solution groups and their items in a visible, floating dialog box */}
-      {isHovered && groups.length > 0 && (
-        <div
-          className={`absolute top-full mt-2.5 z-50 w-72 sm:w-80 bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-[#bcdbf7] shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-none ${
-            isRightCol ? "right-0" : "left-0"
-          }`}
-        >
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-            <span className="text-[11px] font-bold text-[#1a56b0] uppercase tracking-wider truncate mr-2">
-              {solution.title}
-            </span>
-            <span className="text-[10px] font-semibold text-slate-400 shrink-0">
-              {groups.length} {groups.length === 1 ? "Group" : "Groups"}
-            </span>
-          </div>
-
-          <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
-            {groups.map((grp) => (
-              <div
-                key={grp.id}
-                className="bg-[#f8fbfe] border border-[#e2edf8] rounded-xl p-2.5 text-left"
-              >
-                <div className="text-[11px] font-bold text-[#0d2b4e] flex items-center justify-between gap-1 mb-1">
-                  <span className="truncate">{grp.title}</span>
-                  <span className="text-[10px] text-[#1a56b0] font-semibold shrink-0">
-                    {grp.products.length} items
-                  </span>
-                </div>
-                <div className="text-[10px] text-slate-500 leading-relaxed">
-                  {grp.products.map((p) => p.name).join(", ")}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
-            <span>Click card to open full solution</span>
-            <ArrowRight className="w-3 h-3 text-[#1a56b0]" />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

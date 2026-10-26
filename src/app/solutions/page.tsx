@@ -6,7 +6,6 @@ import { SOLUTION_CATEGORIES } from "@/lib/data/solutions";
 import { SolutionCard } from "@/components/solutions/SolutionCard";
 
 export default function SolutionsPage() {
-
   return (
     <div className="min-h-screen bg-[#f4f7fa] pb-20">
       <ProcessStrip />

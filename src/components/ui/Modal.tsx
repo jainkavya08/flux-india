@@ -11,11 +11,13 @@ interface ModalProps {
   title: string;
   subtitle?: string;
   children: React.ReactNode;
-  maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl";
+  maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
   headerAction?: React.ReactNode;
   hideCloseButton?: boolean;
   headerVariant?: "navy" | "light" | "custom";
   customHeader?: React.ReactNode;
+  transparentVariant?: boolean;
+  containerClassName?: string;
 }
 
 export function Modal({
@@ -29,6 +31,8 @@ export function Modal({
   hideCloseButton = false,
   headerVariant = "navy",
   customHeader,
+  transparentVariant = false,
+  containerClassName,
 }: ModalProps) {
   const [mounted, setMounted] = useState(false);
 
@@ -60,6 +64,9 @@ export function Modal({
     lg: "max-w-2xl",
     xl: "max-w-4xl",
     "2xl": "max-w-5xl",
+    "3xl": "max-w-6xl",
+    "4xl": "max-w-7xl",
+    "5xl": "max-w-[92vw]",
   };
 
   return createPortal(
@@ -74,20 +81,39 @@ export function Modal({
       {/* Dialog Box */}
       <div
         className={cn(
-          "relative w-full bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all duration-300 z-10 my-8",
-          maxWidthStyles[maxWidth]
+          "relative w-full transform transition-all duration-300 z-10 my-8",
+          maxWidthStyles[maxWidth],
+          transparentVariant
+            ? "bg-transparent shadow-none border-none p-0 overflow-visible"
+            : "bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden",
+          containerClassName
         )}
         role="dialog"
         aria-modal="true"
       >
         {/* Modal Header */}
-        {customHeader ? (
+        {transparentVariant ? (
+          customHeader ? (
+            <div className="relative bg-transparent border-none mb-3">
+              {customHeader}
+              {!hideCloseButton && (
+                <button
+                  onClick={onClose}
+                  className="p-2 rounded-full transition-colors focus:outline-none text-white/80 hover:text-white hover:bg-white/20 bg-white/10 backdrop-blur-md absolute top-2 right-0 shadow-md"
+                  aria-label="Close modal"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              )}
+            </div>
+          ) : null
+        ) : customHeader ? (
           <div className="relative border-b border-slate-100 bg-white">
             {customHeader}
             {!hideCloseButton && (
               <button
                 onClick={onClose}
-                className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none"
+                className="p-2 rounded-full transition-colors focus:outline-none absolute top-5 right-5 text-slate-400 hover:text-slate-700 hover:bg-slate-100"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -138,7 +164,15 @@ export function Modal({
         )}
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-8 max-h-[75vh] overflow-y-auto">{children}</div>
+        <div
+          className={cn(
+            transparentVariant
+              ? "p-0 max-h-none overflow-visible"
+              : "p-6 sm:p-8 max-h-[75vh] overflow-y-auto"
+          )}
+        >
+          {children}
+        </div>
       </div>
     </div>,
     document.body

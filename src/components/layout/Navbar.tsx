@@ -2,18 +2,22 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Modal } from "@/components/ui/Modal";
 import { FluxLogo } from "@/components/ui/FluxLogo";
 import { Button } from "@/components/ui/Button";
 import { COMPANY_INFO } from "@/lib/data/company";
+import { SOLUTION_CATEGORIES } from "@/lib/data/solutions";
 import {
   Menu,
   X,
   Phone,
   FileSpreadsheet,
   MapPin,
+  ChevronDown,
+  ArrowRight,
 } from "lucide-react";
 import { LinkedinIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 import { cn } from "@/lib/utils";
@@ -23,6 +27,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
+  const [isSolutionsHovered, setIsSolutionsHovered] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -178,6 +183,130 @@ export function Navbar() {
             {navLinks.map((link) => {
               const isActive = isLinkActive(link.href);
               const isHovered = hoveredPath === link.href;
+              const isSolutionsLink = link.href === "/solutions";
+
+              if (isSolutionsLink) {
+                return (
+                  <div
+                    key={link.href}
+                    className="relative"
+                    onMouseEnter={() => {
+                      setHoveredPath(link.href);
+                      setIsSolutionsHovered(true);
+                    }}
+                    onMouseLeave={() => {
+                      setIsSolutionsHovered(false);
+                    }}
+                  >
+                    <Link
+                      href={link.href}
+                      className={cn(
+                        "relative flex items-center gap-1 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 outline-none select-none",
+                        isActive
+                          ? "text-[#1a56b0] font-bold"
+                          : "text-slate-700 hover:text-[#0d2b4e]"
+                      )}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="navbar-active-pill"
+                          className="absolute inset-0 bg-[#eaf3fc] border border-[#bcdbf7] rounded-full shadow-xs"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 26,
+                            mass: 0.85,
+                          }}
+                        />
+                      )}
+
+                      {isHovered && !isActive && (
+                        <motion.span
+                          layoutId="navbar-hover-bubble"
+                          className="absolute inset-0 bg-slate-100/80 rounded-full"
+                          transition={{
+                            type: "spring",
+                            stiffness: 420,
+                            damping: 30,
+                          }}
+                        />
+                      )}
+
+                      <span className="relative z-10">{link.label}</span>
+                      <ChevronDown
+                        className={cn(
+                          "w-3.5 h-3.5 relative z-10 transition-transform duration-200",
+                          isSolutionsHovered ? "rotate-180 text-[#1a56b0]" : "text-slate-400"
+                        )}
+                      />
+                    </Link>
+
+                    {/* Solutions Mega Dropdown Menu */}
+                    <AnimatePresence>
+                      {isSolutionsHovered && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                          transition={{ duration: 0.18, ease: "easeOut" }}
+                          className="absolute top-full left-0 pt-2 z-50 w-72 sm:w-80"
+                        >
+                          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xl p-2.5 backdrop-blur-md">
+                            <div className="px-3 py-2 border-b border-slate-100 flex items-center justify-between">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                Solution Categories
+                              </span>
+                              <Link
+                                href="/solutions"
+                                onClick={() => setIsSolutionsHovered(false)}
+                                className="text-[11px] font-semibold text-[#1a56b0] hover:underline flex items-center gap-0.5"
+                              >
+                                <span>All</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </Link>
+                            </div>
+
+                            <div className="py-1.5 space-y-1">
+                              {SOLUTION_CATEGORIES.map((category) => (
+                                <Link
+                                  key={category.id}
+                                  href={category.href}
+                                  onClick={() => setIsSolutionsHovered(false)}
+                                  className="group flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#f0f7fd] border border-transparent hover:border-[#d6e8fa] transition-all"
+                                >
+                                  {/* Respective Category Image */}
+                                  <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-[#d6e8fa] bg-slate-100 group-hover:border-[#bcdbf7] transition-colors shadow-2xs">
+                                    {category.image ? (
+                                      <Image
+                                        src={category.image}
+                                        alt={category.title}
+                                        fill
+                                        sizes="44px"
+                                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                      />
+                                    ) : (
+                                      <div className="w-full h-full bg-[#f8fbfe]" />
+                                    )}
+                                  </div>
+
+                                  <div className="min-w-0 flex-1">
+                                    <span className="text-xs font-bold text-[#0d2b4e] group-hover:text-[#1a56b0] transition-colors block truncate">
+                                      {category.title}
+                                    </span>
+                                    <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                                      {category.subtitle}
+                                    </p>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
 
               return (
                 <motion.div
@@ -342,6 +471,8 @@ export function Navbar() {
               >
                 {navLinks.map((link) => {
                   const isActive = isLinkActive(link.href);
+                  const isSolutionsLink = link.href === "/solutions";
+
                   return (
                     <motion.div
                       key={link.href}
@@ -352,6 +483,7 @@ export function Navbar() {
                     >
                       <Link
                         href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
                         className={cn(
                           "block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 border",
                           isActive
@@ -361,6 +493,22 @@ export function Navbar() {
                       >
                         {link.label}
                       </Link>
+
+                      {/* Solutions subcategories on mobile */}
+                      {isSolutionsLink && (
+                        <div className="pl-4 pr-1 py-1 space-y-1">
+                          {SOLUTION_CATEGORIES.map((cat) => (
+                            <Link
+                              key={cat.id}
+                              href={cat.href}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="block py-1.5 px-3 rounded-lg text-xs font-medium text-slate-600 hover:text-[#1a56b0] hover:bg-slate-50 transition-colors"
+                            >
+                              • {cat.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </motion.div>
                   );
                 })}

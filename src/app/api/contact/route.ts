@@ -51,7 +51,7 @@ export async function POST(request: Request) {
           },
           body: JSON.stringify({
             from: "FLUX Inquiries <onboarding@resend.dev>",
-            to: ["sales@fluxindia.in"],
+            to: ["sales@fluxindia.co.in"],
             subject: `New B2B Inquiry: ${company} (${name})`,
             html: `
               <h2>New Inquiry from FLUX Website</h2>

@@ -20,7 +20,7 @@ export const HVAC_GROUPS: HVACGroup[] = [
     id: "thermal-management-accessories",
     letter: "A",
     title: "Thermal Management Accessories",
-    image: "/media/air_vents.png",
+    image: "/media/hvac.png",
     products: [
       {
         id: "hvac-1",
@@ -56,6 +56,13 @@ export const HVAC_GROUPS: HVACGroup[] = [
         image: "/media/thermostats.png",
         description:
           "Compact bimetallic mechanical thermostats (normally open / normally closed) for automatic cooling fan triggering and enclosure heater regulation.",
+      },
+      {
+        id: "hvac-6",
+        name: "AIR Vents",
+        image: "/media/air_vents.png",
+        description:
+          "Air vents and ventilation louvers with filter mats for electrical enclosure airflow, climate control, and ingress protection.",
       },
     ],
   },
