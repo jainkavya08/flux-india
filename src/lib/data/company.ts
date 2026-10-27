@@ -31,7 +31,7 @@ export const COMPANY_INFO = {
     support: "24/7 Priority Emergency Support for Industrial Plants",
   },
   socials: {
-    linkedin: "https://linkedin.com/company/flux-india-solutions",
+    linkedin: "https://www.linkedin.com/company/flux2021/",
     whatsapp: "https://wa.me/919665587346",
     instagram: "https://instagram.com/flux.india",
     twitter: "https://twitter.com/flux_india",

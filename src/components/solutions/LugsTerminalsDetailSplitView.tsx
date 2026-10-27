@@ -190,7 +190,7 @@ export function LugsTerminalsDetailSplitView({
             {onClose && (
               <button
                 onClick={onClose}
-                className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition-colors cursor-pointer"
+                className="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition-colors cursor-pointer"
               >
                 Close
               </button>
