@@ -14,8 +14,10 @@ handleCors();
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     startAdminSession();
     if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true) {
+        $_SESSION['last_activity'] = time();
         sendJsonResponse(true, 'Already authenticated', [
             'authenticated' => true,
+            'logged_in'     => true,
             'username'      => $_SESSION['admin_user']
         ]);
     } else {

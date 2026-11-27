@@ -45,25 +45,65 @@ if (!in_array($status, $validStatuses, true)) {
 try {
     $pdo = getDbConnection();
 
+    // 1. Fetch the existing record to verify existence and check previous status
+    $fetchStmt = $pdo->prepare("
+        SELECT `id`, `contact_name`, `company_name`, `business_email`, `status`
+        FROM `bom_submissions`
+        WHERE `id` = :id
+        LIMIT 1
+    ");
+    $fetchStmt->execute([':id' => $id]);
+    $submission = $fetchStmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$submission) {
+        sendJsonResponse(false, 'Submission not found.', [], 404);
+    }
+
+    $oldStatus = $submission['status'];
+
+    // 2. If status hasn't genuinely changed, return success without triggering updates or emails
+    if ($oldStatus === $status) {
+        sendJsonResponse(true, "Status is already '{$status}'. No update required.", [
+            'id'           => $id,
+            'status'       => $status,
+            'previous'     => $oldStatus,
+            'emailSent'    => false,
+            'unchanged'    => true,
+        ]);
+    }
+
+    // 3. Atomically update the record in the database
     $stmt = $pdo->prepare("UPDATE `bom_submissions` SET `status` = :status WHERE `id` = :id");
     $stmt->execute([
         ':status' => $status,
         ':id'     => $id,
     ]);
 
-    if ($stmt->rowCount() === 0) {
-        // Check if record exists
-        $checkStmt = $pdo->prepare("SELECT `id` FROM `bom_submissions` WHERE `id` = :id LIMIT 1");
-        $checkStmt->execute([':id' => $id]);
-        if (!$checkStmt->fetch()) {
-            sendJsonResponse(false, 'Submission not found.', [], 404);
+    // 4. Send customer email notification only after the database update succeeds
+    $emailSent = false;
+    $emailWarning = null;
+
+    try {
+        $emailSent = sendBomStatusChangeNotification($submission, $oldStatus, $status);
+        if (!$emailSent) {
+            $emailWarning = 'Customer notification email could not be sent (empty or invalid email address).';
         }
+    } catch (Throwable $mailEx) {
+        error_log("[FLUX Status Update Email Notice] Notification failed for BOM #{$id}: " . $mailEx->getMessage());
+        $emailWarning = 'Customer notification email could not be delivered.';
     }
 
-    sendJsonResponse(true, "Status updated to '{$status}'.", [
-        'id'     => $id,
-        'status' => $status,
-    ]);
+    $responseData = [
+        'id'        => $id,
+        'status'    => $status,
+        'previous'  => $oldStatus,
+        'emailSent' => (bool)$emailSent,
+    ];
+    if ($emailWarning !== null) {
+        $responseData['emailWarning'] = $emailWarning;
+    }
+
+    sendJsonResponse(true, "Status updated to '{$status}'.", $responseData);
 
 } catch (Exception $e) {
     error_log("[FLUX Status Update Error] " . $e->getMessage());

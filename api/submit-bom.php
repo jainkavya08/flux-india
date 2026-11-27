@@ -104,6 +104,11 @@ try {
     $companyName         = $challenge['company_name'];
     $businessEmail       = $challenge['business_email'];
     $phone               = $challenge['phone'];
+    $country             = isset($challenge['country']) ? $challenge['country'] : null;
+    $state               = isset($challenge['state']) ? $challenge['state'] : null;
+    $timezone            = isset($challenge['timezone']) ? $challenge['timezone'] : null;
+    $segment             = isset($challenge['segment']) ? $challenge['segment'] : null;
+    $product             = isset($challenge['product']) ? $challenge['product'] : null;
     $requirements        = $challenge['requirements'];
     $bomOriginalFilename = $challenge['bom_filename'];
     $bomStoredFilepath   = $challenge['bom_filepath'];
@@ -117,6 +122,11 @@ try {
             `company_name`,
             `business_email`,
             `phone`,
+            `country`,
+            `state`,
+            `timezone`,
+            `segment`,
+            `product`,
             `requirements`,
             `bom_filename`,
             `bom_filepath`,
@@ -127,6 +137,11 @@ try {
             :company_name,
             :business_email,
             :phone,
+            :country,
+            :state,
+            :timezone,
+            :segment,
+            :product,
             :requirements,
             :bom_filename,
             :bom_filepath,
@@ -140,6 +155,11 @@ try {
         ':company_name'   => $companyName,
         ':business_email' => $businessEmail,
         ':phone'          => $phone,
+        ':country'        => $country,
+        ':state'          => $state,
+        ':timezone'       => $timezone,
+        ':segment'        => $segment,
+        ':product'        => $product,
         ':requirements'   => $requirements,
         ':bom_filename'   => $bomOriginalFilename,
         ':bom_filepath'   => $bomStoredFilepath,
@@ -171,7 +191,21 @@ try {
             $message .= "Contact Name:  {$contactName}\n";
             $message .= "Company Name:  {$companyName}\n";
             $message .= "Email:         {$businessEmail}\n";
-            $message .= "Phone:         {$phone}\n\n";
+            $message .= "Phone:         {$phone}\n";
+            if (!empty($country)) {
+                $locationStr = $country . (!empty($state) ? ", {$state}" : "");
+                $message .= "Location:      {$locationStr}\n";
+            }
+            if (!empty($timezone)) {
+                $message .= "Timezone:      {$timezone}\n";
+            }
+            if (!empty($segment)) {
+                $message .= "Segment:       {$segment}\n";
+            }
+            if (!empty($product)) {
+                $message .= "Product(s):    {$product}\n";
+            }
+            $message .= "\n";
             $message .= "ATTACHED BOM FILE:\n";
             $message .= ($bomOriginalFilename ? "{$bomOriginalFilename} (Uploaded to server)" : "None") . "\n\n";
             $message .= "LINE-ITEM REQUIREMENTS / PART NUMBERS:\n";
@@ -327,6 +361,18 @@ try {
                 . '                  <td style="padding: 10px 0; font-size: 13px; color: #64748b; border-bottom: 1px solid #f1f5f9;">Contact Person:</td>' . "\n"
                 . '                  <td style="padding: 10px 0; font-size: 13px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">' . $escContactName . '</td>' . "\n"
                 . '                </tr>' . "\n"
+                . (!empty($country) ? ('                <tr>' . "\n"
+                . '                  <td style="padding: 10px 0; font-size: 13px; color: #64748b; border-bottom: 1px solid #f1f5f9;">Location:</td>' . "\n"
+                . '                  <td style="padding: 10px 0; font-size: 13px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">' . htmlspecialchars($country . (!empty($state) ? ", {$state}" : ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</td>' . "\n"
+                . '                </tr>' . "\n") : '')
+                . (!empty($segment) ? ('                <tr>' . "\n"
+                . '                  <td style="padding: 10px 0; font-size: 13px; color: #64748b; border-bottom: 1px solid #f1f5f9;">Segment:</td>' . "\n"
+                . '                  <td style="padding: 10px 0; font-size: 13px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">' . htmlspecialchars($segment, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</td>' . "\n"
+                . '                </tr>' . "\n") : '')
+                . (!empty($product) ? ('                <tr>' . "\n"
+                . '                  <td style="padding: 10px 0; font-size: 13px; color: #64748b; border-bottom: 1px solid #f1f5f9;">Selected Product(s):</td>' . "\n"
+                . '                  <td style="padding: 10px 0; font-size: 13px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">' . htmlspecialchars($product, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</td>' . "\n"
+                . '                </tr>' . "\n") : '')
                 . '                <tr>' . "\n"
                 . '                  <td style="padding: 10px 0; font-size: 13px; color: #64748b; border-bottom: 1px solid #f1f5f9;">Submitted On:</td>' . "\n"
                 . '                  <td style="padding: 10px 0; font-size: 13px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">' . $submissionDateTime . '</td>' . "\n"

@@ -265,8 +265,8 @@ export function Footer() {
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               100% Authorized OEM Genuine
             </span>
-            <Link href="/contact" className="hover:text-[#0d2b4e] font-medium transition-colors">
-              Privacy &amp; Terms
+            <Link href="/privacy" className="hover:text-[#0d2b4e] font-medium transition-colors">
+              Privacy Policy
             </Link>
           </div>
         </div>

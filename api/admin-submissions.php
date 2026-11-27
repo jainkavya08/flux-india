@@ -22,20 +22,26 @@ try {
         SELECT 
             COUNT(*) as total_count,
             SUM(CASE WHEN `status` = 'New' THEN 1 ELSE 0 END) as new_count,
+            SUM(CASE WHEN `status` IN ('Under Review', 'Clarification Required', 'Reviewed', 'Quotation Preparing', 'Quoted', 'Approved', 'Procurement', 'Ready for Dispatch', 'Dispatched', 'In Transit') THEN 1 ELSE 0 END) as active_count,
+            SUM(CASE WHEN `status` IN ('Delivered', 'Closed') THEN 1 ELSE 0 END) as completed_count,
             SUM(CASE WHEN `status` = 'Reviewed' THEN 1 ELSE 0 END) as reviewed_count,
             SUM(CASE WHEN `status` = 'Quoted' THEN 1 ELSE 0 END) as quoted_count,
-            SUM(CASE WHEN `status` = 'Closed' THEN 1 ELSE 0 END) as closed_count
+            SUM(CASE WHEN `status` = 'Closed' THEN 1 ELSE 0 END) as closed_count,
+            SUM(CASE WHEN YEAR(`submitted_at`) = YEAR(CURDATE()) AND MONTH(`submitted_at`) = MONTH(CURDATE()) THEN 1 ELSE 0 END) as this_month_count
         FROM `bom_submissions`
     ";
     $statsStmt = $pdo->query($statsQuery);
     $statsRaw = $statsStmt->fetch();
 
     $stats = [
-        'total'    => (int)($statsRaw['total_count'] ?? 0),
-        'new'      => (int)($statsRaw['new_count'] ?? 0),
-        'reviewed' => (int)($statsRaw['reviewed_count'] ?? 0),
-        'quoted'   => (int)($statsRaw['quoted_count'] ?? 0),
-        'closed'   => (int)($statsRaw['closed_count'] ?? 0),
+        'total'      => (int)($statsRaw['total_count'] ?? 0),
+        'new'        => (int)($statsRaw['new_count'] ?? 0),
+        'active'     => (int)($statsRaw['active_count'] ?? 0),
+        'completed'  => (int)($statsRaw['completed_count'] ?? 0),
+        'reviewed'   => (int)($statsRaw['reviewed_count'] ?? 0),
+        'quoted'     => (int)($statsRaw['quoted_count'] ?? 0),
+        'closed'     => (int)($statsRaw['closed_count'] ?? 0),
+        'this_month' => (int)($statsRaw['this_month_count'] ?? 0),
     ];
 
     // -------------------------------------------------------------
@@ -47,6 +53,8 @@ try {
 
     $search = isset($_GET['search']) ? trim($_GET['search']) : '';
     $status = isset($_GET['status']) ? trim($_GET['status']) : '';
+    $stage  = isset($_GET['stage']) ? trim($_GET['stage']) : '';
+    $sort   = isset($_GET['sort']) ? trim($_GET['sort']) : 'newest';
 
     // -------------------------------------------------------------
     // 3. Build Filtered Query
@@ -54,9 +62,23 @@ try {
     $whereClauses = [];
     $params = [];
 
-    if (!empty($status) && in_array($status, ['New', 'Reviewed', 'Quoted', 'Closed'], true)) {
+    $allowedStatuses = [
+        'New', 'Under Review', 'Clarification Required', 'Reviewed', 
+        'Quotation Preparing', 'Quoted', 'Approved', 
+        'Procurement', 'Ready for Dispatch', 'Dispatched', 'In Transit', 'Delivered', 'Closed'
+    ];
+
+    if (!empty($status) && in_array($status, $allowedStatuses, true)) {
         $whereClauses[] = "`status` = :status";
         $params[':status'] = $status;
+    } elseif (!empty($stage)) {
+        if ($stage === 'new') {
+            $whereClauses[] = "`status` = 'New'";
+        } elseif ($stage === 'active') {
+            $whereClauses[] = "`status` IN ('Under Review', 'Clarification Required', 'Reviewed', 'Quotation Preparing', 'Quoted', 'Approved', 'Procurement', 'Ready for Dispatch', 'Dispatched', 'In Transit')";
+        } elseif ($stage === 'completed') {
+            $whereClauses[] = "`status` IN ('Delivered', 'Closed')";
+        }
     }
 
     if (!empty($search)) {
@@ -65,7 +87,9 @@ try {
             `company_name` LIKE :search_comp OR
             `business_email` LIKE :search_email OR
             `phone` LIKE :search_phone OR
-            `requirements` LIKE :search_req
+            `requirements` LIKE :search_req OR
+            `segment` LIKE :search_seg OR
+            `product` LIKE :search_prod
         )";
         $searchTerm = '%' . $search . '%';
         $params[':search_name']  = $searchTerm;
@@ -73,6 +97,19 @@ try {
         $params[':search_email'] = $searchTerm;
         $params[':search_phone'] = $searchTerm;
         $params[':search_req']   = $searchTerm;
+        $params[':search_seg']   = $searchTerm;
+        $params[':search_prod']  = $searchTerm;
+    }
+
+    $orderBySql = "ORDER BY `submitted_at` DESC";
+    if ($sort === 'oldest') {
+        $orderBySql = "ORDER BY `submitted_at` ASC";
+    } elseif ($sort === 'id_asc') {
+        $orderBySql = "ORDER BY `id` ASC";
+    } elseif ($sort === 'id_desc') {
+        $orderBySql = "ORDER BY `id` DESC";
+    } elseif ($sort === 'company_asc') {
+        $orderBySql = "ORDER BY `company_name` ASC, `submitted_at` DESC";
     }
 
     $whereSql = '';
@@ -96,6 +133,11 @@ try {
             `company_name`,
             `business_email`,
             `phone`,
+            `country`,
+            `state`,
+            `timezone`,
+            `segment`,
+            `product`,
             `requirements`,
             `bom_filename`,
             `bom_filepath`,
@@ -103,7 +145,7 @@ try {
             `status`
         FROM `bom_submissions`
         {$whereSql}
-        ORDER BY `submitted_at` DESC
+        {$orderBySql}
         LIMIT {$offset}, {$limit}
     ";
 
@@ -121,6 +163,11 @@ try {
             'company_name'   => htmlspecialchars($row['company_name'], ENT_QUOTES, 'UTF-8'),
             'business_email' => htmlspecialchars($row['business_email'], ENT_QUOTES, 'UTF-8'),
             'phone'          => htmlspecialchars($row['phone'], ENT_QUOTES, 'UTF-8'),
+            'country'        => !empty($row['country']) ? htmlspecialchars($row['country'], ENT_QUOTES, 'UTF-8') : null,
+            'state'          => !empty($row['state']) ? htmlspecialchars($row['state'], ENT_QUOTES, 'UTF-8') : null,
+            'timezone'       => !empty($row['timezone']) ? htmlspecialchars($row['timezone'], ENT_QUOTES, 'UTF-8') : null,
+            'segment'        => !empty($row['segment']) ? htmlspecialchars($row['segment'], ENT_QUOTES, 'UTF-8') : null,
+            'product'        => !empty($row['product']) ? htmlspecialchars($row['product'], ENT_QUOTES, 'UTF-8') : null,
             'requirements'   => $row['requirements'], // Preserved raw for line-break display
             'has_bom_file'   => !empty($row['bom_filepath']),
             'bom_filename'   => $row['bom_filename'] ? htmlspecialchars($row['bom_filename'], ENT_QUOTES, 'UTF-8') : null,

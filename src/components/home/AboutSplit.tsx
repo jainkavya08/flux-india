@@ -19,11 +19,6 @@ export function AboutSplit() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Column: Heading, Copy, Pill CTA (order-2 on mobile, order-1 on desktop) */}
           <div className="lg:col-span-6 space-y-6 order-2 lg:order-1">
-            <div className="inline-flex items-center gap-2">
-              <Badge variant="blue">Our Heritage &amp; Vision</Badge>
-              <span className="text-xs font-semibold text-slate-400">Est. 2021 &bull; Pune, India</span>
-            </div>
-
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#0d2b4e] tracking-tight leading-[1.15]">
               Powering Progress with Intelligent Solutions
             </h2>
@@ -37,25 +32,6 @@ export function AboutSplit() {
               </p>
             </div>
 
-            {/* Key Value Highlights */}
-            <div className="grid grid-cols-2 gap-4 pt-2">
-              <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-100">
-                <div className="font-extrabold text-2xl font-heading text-[#0d2b4e]">
-                  650+
-                </div>
-                <div className="text-xs font-semibold text-slate-500 mt-0.5">
-                  Industrial Projects Empowered
-                </div>
-              </div>
-              <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-100">
-                <div className="font-extrabold text-2xl font-heading text-[#0d2b4e]">
-                  100%
-                </div>
-                <div className="text-xs font-semibold text-slate-500 mt-0.5">
-                  Genuine Factory OEM Warranted
-                </div>
-              </div>
-            </div>
 
             {/* Learn More Pill Button */}
             <div className="pt-4 flex items-center gap-4">

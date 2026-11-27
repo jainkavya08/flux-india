@@ -24,6 +24,11 @@ $contactName   = isset($_POST['contact_name']) ? trim($_POST['contact_name']) : 
 $companyName   = isset($_POST['company_name']) ? trim($_POST['company_name']) : (isset($_POST['company']) ? trim($_POST['company']) : '');
 $businessEmail = isset($_POST['business_email']) ? trim($_POST['business_email']) : (isset($_POST['email']) ? trim($_POST['email']) : '');
 $phone         = isset($_POST['phone']) ? trim($_POST['phone']) : '';
+$country       = isset($_POST['country']) ? trim($_POST['country']) : '';
+$state         = isset($_POST['state']) ? trim($_POST['state']) : '';
+$timezone      = isset($_POST['timezone']) ? trim($_POST['timezone']) : '';
+$segment       = isset($_POST['segment']) ? trim($_POST['segment']) : '';
+$product       = isset($_POST['product']) ? trim($_POST['product']) : '';
 $requirements  = isset($_POST['requirements']) ? trim($_POST['requirements']) : (isset($_POST['partNumbers']) ? trim($_POST['partNumbers']) : '');
 
 // -------------------------------------------------------------
@@ -61,8 +66,25 @@ if (strlen($phone) > 50) {
     sendJsonResponse(false, 'Phone number is too long (maximum 50 characters).', ['field' => 'phone'], 400);
 }
 
-if (empty($requirements)) {
-    sendJsonResponse(false, 'Please provide component part numbers, quantities, or BOM requirements.', ['field' => 'requirements'], 400);
+// Length constraints on extended geographic and product fields
+if (strlen($country) > 100) {
+    sendJsonResponse(false, 'Country name is too long (maximum 100 characters).', ['field' => 'country'], 400);
+}
+if (strlen($state) > 100) {
+    sendJsonResponse(false, 'Province / State is too long (maximum 100 characters).', ['field' => 'state'], 400);
+}
+if (strlen($timezone) > 100) {
+    sendJsonResponse(false, 'Timezone identifier is too long (maximum 100 characters).', ['field' => 'timezone'], 400);
+}
+if (strlen($segment) > 100) {
+    sendJsonResponse(false, 'Segment is too long (maximum 100 characters).', ['field' => 'segment'], 400);
+}
+if (strlen($product) > 255) {
+    sendJsonResponse(false, 'Product selection is too long (maximum 255 characters).', ['field' => 'product'], 400);
+}
+
+if (empty($requirements) && !isset($_FILES['bom_file'])) {
+    sendJsonResponse(false, 'Please provide component part numbers, quantities, or upload a BOM file.', ['field' => 'requirements'], 400);
 }
 
 if (strlen($requirements) > 20000) {
@@ -243,6 +265,11 @@ try {
             `contact_name`,
             `company_name`,
             `phone`,
+            `country`,
+            `state`,
+            `timezone`,
+            `segment`,
+            `product`,
             `requirements`,
             `bom_filename`,
             `bom_filepath`,
@@ -260,6 +287,11 @@ try {
             :contact_name,
             :company_name,
             :phone,
+            :country,
+            :state,
+            :timezone,
+            :segment,
+            :product,
             :requirements,
             :bom_filename,
             :bom_filepath,
@@ -280,6 +312,11 @@ try {
         ':contact_name'       => $contactName,
         ':company_name'       => $companyName,
         ':phone'              => $phone,
+        ':country'            => !empty($country) ? $country : null,
+        ':state'              => !empty($state) ? $state : null,
+        ':timezone'           => !empty($timezone) ? $timezone : null,
+        ':segment'            => !empty($segment) ? $segment : null,
+        ':product'            => !empty($product) ? $product : null,
         ':requirements'       => $requirements,
         ':bom_filename'       => $bomOriginalFilename,
         ':bom_filepath'       => $bomStoredFilepath,

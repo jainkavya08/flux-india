@@ -3,47 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FLUX India — BOM & Sourcing Admin Portal</title>
+  <title>Flux — Admin Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --flux-navy-deep: #0d2b4e;
-      --flux-navy: #1b3b64;
+      --bg-app: #f9fafb;
+      --bg-sidebar: #fbfcfd;
+      --bg-surface: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --text-subtle: #9ca3af;
+      --border-light: #e5e7eb;
+      --border-grid: #f1f5f9;
+      --accent: #1a56b0;
+      --accent-soft: #eaf3fc;
+      --flux-navy: #0d2b4e;
       --flux-blue: #1a56b0;
-      --flux-blue-light: #5b9bd5;
-      --flux-bg: #f4f8fc;
-      --pastel-50: #f4f8fd;
-      --pastel-100: #eaf3fc;
-      --pastel-200: #d6e8fa;
-      --pastel-300: #bcdbf7;
-      --slate-50: #f8fafc;
-      --slate-100: #f1f5f9;
-      --slate-200: #e2e8f0;
-      --slate-300: #cbd5e1;
-      --slate-400: #94a3b8;
-      --slate-500: #64748b;
-      --slate-600: #475569;
-      --slate-700: #334155;
-      --slate-800: #1e293b;
-      --white: #ffffff;
-      
-      --status-new-bg: #e0f2fe;
-      --status-new-text: #0369a1;
-      --status-new-border: #bae6fd;
-      
-      --status-reviewed-bg: #fef3c7;
-      --status-reviewed-text: #92400e;
-      --status-reviewed-border: #fde68a;
-      
-      --status-quoted-bg: #dcfce7;
-      --status-quoted-text: #15803d;
-      --status-quoted-border: #bbf7d0;
-      
-      --status-closed-bg: #f1f5f9;
-      --status-closed-text: #475569;
-      --status-closed-border: #e2e8f0;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
     }
 
     * {
@@ -53,801 +34,2250 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--flux-bg);
-      color: var(--slate-800);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    h1, h2, h3, h4, .font-heading {
-      font-family: 'Poppins', sans-serif;
-      letter-spacing: -0.01em;
-    }
-
-    /* Common Components */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
+      -webkit-font-smoothing: antialiased;
       font-size: 13px;
-      font-weight: 600;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
+      line-height: 1.45;
     }
 
-    .btn-primary {
-      background-color: var(--flux-blue);
-      color: var(--white);
-      box-shadow: 0 2px 8px rgba(26, 86, 176, 0.25);
-    }
-    .btn-primary:hover {
-      background-color: var(--flux-navy-deep);
-      transform: translateY(-1px);
+    button, input, select {
+      font-family: inherit;
     }
 
-    .btn-outline {
-      background-color: var(--white);
-      color: var(--flux-navy-deep);
-      border-color: var(--pastel-300);
-    }
-    .btn-outline:hover {
-      background-color: var(--pastel-100);
-      border-color: var(--flux-blue);
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
-    /* Login Screen */
+    /* ==================== LOGIN VIEW ==================== */
     #login-view {
-      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      min-height: 100vh;
+      width: 100%;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+      padding: 20px;
     }
 
     .login-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--white);
-      border-radius: 24px;
-      border: 1px solid var(--pastel-200);
-      box-shadow: 0 12px 40px -10px rgba(13, 43, 78, 0.08);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
       padding: 36px 32px;
+      width: 100%;
+      max-width: 400px;
     }
 
-    .brand-logo {
+    .login-logo {
       display: flex;
       align-items: center;
       gap: 12px;
       margin-bottom: 24px;
     }
 
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, #0d2b4e, #1a56b0);
-      color: white;
-      border-radius: 12px;
+    .login-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--text-primary);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.5px;
-      box-shadow: 0 4px 12px rgba(26, 86, 176, 0.3);
     }
 
-    .form-group {
-      margin-bottom: 18px;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 11px;
+    .login-title {
+      font-size: 20px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--slate-600);
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
-    .form-control {
-      width: 100%;
-      padding: 11px 14px;
-      font-size: 14px;
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
-      outline: none;
-      transition: all 0.2s;
-      background: #fafcff;
-    }
-    .form-control:focus {
-      border-color: var(--flux-blue);
-      background: var(--white);
-      box-shadow: 0 0 0 3px rgba(26, 86, 176, 0.12);
+    .login-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
     }
 
-    .alert {
-      padding: 12px 14px;
-      border-radius: 10px;
+    .login-error {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      padding: 10px 12px;
+      border-radius: 8px;
       font-size: 12px;
-      margin-bottom: 18px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-input:focus {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.06);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--text-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.15s;
+    }
+
+    .login-btn:hover {
+      background: #1f2937;
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ==================== APP SHELL ==================== */
+    #dashboard-view {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 244px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      transition: width 0.2s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 72px;
+      padding: 14px 10px;
+    }
+
+    .sidebar.collapsed .hide-collapsed {
+      display: none !important;
+    }
+
+    .sidebar-brand-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--text-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-plan {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .collapse-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .collapse-btn:hover {
+      background: #f3f4f6;
+      color: var(--text-primary);
+    }
+
+    .sidebar-search {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    .sidebar-search input {
+      width: 100%;
+      height: 34px;
+      padding: 0 46px 0 32px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .sidebar-search input:focus {
+      border-color: #d1d5db;
+    }
+
+    .kbd-shortcut {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      padding: 6px 10px 6px;
+      margin-top: 4px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.12s ease;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover {
+      background: #f3f4f6;
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: #ffffff;
+      border-color: var(--border-light);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-item.active svg {
+      color: var(--text-primary);
+    }
+
+    .nav-badge-soon {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-badge-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f3f4f6;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 12px 6px;
+    }
+
+    .sidebar-spacer {
+      flex: 1;
+    }
+
+    .sidebar-footer-user {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .user-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .user-avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--flux-navy);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logout-icon-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logout-icon-btn:hover {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    /* ==================== MAIN CONTENT ==================== */
+    .main-shell {
+      flex: 1;
+      min-width: 0;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-header {
+      height: 60px;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .top-header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .alert-danger {
-      background-color: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-    .alert-success {
-      background-color: #f0fdf4;
-      color: #166534;
-      border: 1px solid #bbf7d0;
-    }
 
-    /* Dashboard Layout */
-    #dashboard-view {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .admin-header {
-      background: var(--white);
-      border-bottom: 1px solid var(--pastel-200);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .header-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 12px 24px;
-      display: flex;
+    .icon-square-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-secondary);
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .user-pill {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--flux-navy-deep);
-      background: var(--pastel-100);
-      padding: 6px 12px;
-      border-radius: 20px;
-      border: 1px solid var(--pastel-300);
-    }
-
-    .main-content {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 24px;
-      width: 100%;
-      flex: 1;
-    }
-
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .stat-card {
-      background: var(--white);
-      border: 1px solid var(--pastel-200);
-      border-radius: 18px;
-      padding: 18px 20px;
-      box-shadow: 0 2px 10px rgba(13, 43, 78, 0.03);
+      justify-content: center;
       cursor: pointer;
-      transition: all 0.2s;
-    }
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(26, 86, 176, 0.08);
-      border-color: var(--flux-blue-light);
-    }
-    .stat-card.active {
-      border-color: var(--flux-blue);
-      box-shadow: 0 0 0 2px var(--flux-blue);
+      transition: background 0.12s;
     }
 
-    .stat-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--slate-500);
-      margin-bottom: 6px;
+    .icon-square-btn:hover {
+      background: #f9fafb;
+      color: var(--text-primary);
     }
 
-    .stat-number {
-      font-size: 28px;
-      font-weight: 800;
-      font-family: 'Poppins', sans-serif;
-      color: var(--flux-navy-deep);
+    .btn-outline {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+      white-space: nowrap;
+      text-decoration: none;
     }
 
-    /* Toolbar / Filters */
-    .toolbar {
-      background: var(--white);
-      border: 1px solid var(--pastel-200);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 20px;
+    .btn-outline:hover {
+      background: #f9fafb;
+      border-color: #d1d5db;
+    }
+
+    .btn-outline.active-filter {
+      background: #f3f4f6;
+      border-color: #9ca3af;
+      font-weight: 600;
+    }
+
+    .btn-dark {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--text-primary);
+      background: var(--text-primary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.12s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-dark:hover {
+      background: #1f2937;
+    }
+
+    .content-body {
+      padding: 18px 24px 28px;
+      flex: 1;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ==================== TOOLBAR ==================== */
+    .toolbar-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .search-box {
-      flex: 1;
-      min-width: 260px;
-      max-width: 480px;
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-light);
+      margin: 0 4px;
+    }
+
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding-left: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      background: #d1d5db;
+      border-radius: 999px;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .switch.on {
+      background: var(--accent);
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch.on::after {
+      transform: translateX(15px);
+    }
+
+    /* Filter / Customize Popover Bar */
+    .filter-drawer {
+      display: none;
+      padding: 12px 14px;
+      background: #f9fafb;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-drawer.open {
+      display: flex;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-select, .filter-search-inline {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      background: #ffffff;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .filter-search-inline {
+      width: 240px;
+    }
+
+    /* ==================== 4-COL CONNECTED STATS CARD ==================== */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .stat-cell {
+      padding: 16px 20px;
+      border-right: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: background 0.12s;
       position: relative;
     }
 
-    .search-input {
-      width: 100%;
-      padding: 9px 14px 9px 36px;
-      font-size: 13px;
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
-      outline: none;
-      background: var(--slate-50);
-    }
-    .search-input:focus {
-      border-color: var(--flux-blue);
-      background: var(--white);
+    .stat-cell:last-child {
+      border-right: none;
     }
 
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 10px;
-      width: 16px;
-      height: 16px;
-      color: var(--slate-400);
+    .stat-cell:hover {
+      background: #fafafa;
     }
 
-    .status-filters {
+    .stat-cell.active-stat {
+      background: #f4f8fc;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .stat-label-row {
       display: flex;
+      align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
     }
 
-    .filter-btn {
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 12px;
+    .stat-info-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid #d1d5db;
+      color: #9ca3af;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .stat-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
       font-weight: 600;
-      border: 1px solid var(--slate-200);
-      background: var(--white);
-      color: var(--slate-600);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .filter-btn:hover {
-      background: var(--pastel-100);
-      color: var(--flux-navy-deep);
-    }
-    .filter-btn.active {
-      background: var(--flux-navy-deep);
-      color: var(--white);
-      border-color: var(--flux-navy-deep);
     }
 
-    /* Submissions Table */
-    .table-container {
-      background: var(--white);
-      border: 1px solid var(--pastel-200);
-      border-radius: 18px;
+    .stat-pill.green {
+      background: #ecfdf5;
+      color: #16a34a;
+    }
+
+    .stat-pill.blue {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .stat-pill.amber {
+      background: #fffbeb;
+      color: #d97706;
+    }
+
+    /* ==================== DATA TABLE ==================== */
+    .table-wrapper {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 4px 16px rgba(13, 43, 78, 0.03);
     }
 
-    table {
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table.bom-table {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
+      min-width: 920px;
+    }
+
+    table.bom-table thead th {
+      background: #f9fafb;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-grid);
+      white-space: nowrap;
+    }
+
+    table.bom-table thead th:last-child {
+      border-right: none;
+    }
+
+    table.bom-table tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-grid);
+      border-right: 1px solid var(--border-grid);
+      color: var(--text-primary);
       font-size: 13px;
-    }
-
-    thead th {
-      background: #f8fafc;
-      padding: 14px 16px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--slate-500);
-      border-bottom: 1px solid var(--slate-200);
-    }
-
-    tbody tr {
-      border-bottom: 1px solid var(--slate-100);
-      transition: background-color 0.15s;
-    }
-    tbody tr:hover {
-      background-color: var(--pastel-50);
-    }
-
-    tbody td {
-      padding: 14px 16px;
       vertical-align: middle;
     }
 
-    .status-badge {
+    table.bom-table tbody td:last-child {
+      border-right: none;
+    }
+
+    table.bom-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.bom-table tbody tr {
+      transition: background 0.1s;
+    }
+
+    table.bom-table tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    table.bom-table tbody tr.row-selected {
+      background: #eaf3fc;
+    }
+
+    table.bom-table tbody tr.row-selected td:first-child {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .row-cb {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .order-id-link {
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 16px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      border: 1px solid transparent;
-    }
-    .status-New {
-      background: var(--status-new-bg);
-      color: var(--status-new-text);
-      border-color: var(--status-new-border);
-    }
-    .status-Reviewed {
-      background: var(--status-reviewed-bg);
-      color: var(--status-reviewed-text);
-      border-color: var(--status-reviewed-border);
-    }
-    .status-Quoted {
-      background: var(--status-quoted-bg);
-      color: var(--status-quoted-text);
-      border-color: var(--status-quoted-border);
-    }
-    .status-Closed {
-      background: var(--status-closed-bg);
-      color: var(--status-closed-text);
-      border-color: var(--status-closed-border);
+      gap: 6px;
     }
 
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
+    .order-id-link:hover {
+      color: var(--accent);
     }
 
-    .file-pill {
+    .bom-file-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #1a56b0;
+      background: #eff6ff;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .sub-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Pastel Status Pills */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-pill.is-new {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .status-pill.is-active {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .status-pill.is-warning {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .status-pill.is-completed {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .action-btn-sm {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--flux-blue);
-      background: var(--pastel-100);
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--pastel-300);
     }
 
-    /* Pagination */
+    .action-btn-sm:hover {
+      background: #f3f4f6;
+    }
+
+    /* Floating Bulk Action Bar */
+    .bulk-bar {
+      display: none;
+      position: sticky;
+      bottom: 14px;
+      margin: 0 auto 14px;
+      width: fit-content;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.12);
+      border-radius: 10px;
+      padding: 7px 12px;
+      align-items: center;
+      gap: 8px;
+      z-index: 15;
+    }
+
+    .bulk-bar.show {
+      display: flex;
+    }
+
+    .bulk-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-right: 6px;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .bulk-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bulk-btn:hover {
+      background: #f3f4f6;
+      color: var(--text-primary);
+    }
+
+    /* ==================== PAGINATION ==================== */
     .pagination-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
-      background: #fafcff;
-      border-top: 1px solid var(--slate-200);
-      font-size: 12px;
-      color: var(--slate-600);
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 4px;
     }
 
-    .pagination-actions {
+    .per-page-wrap, .goto-page-wrap {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
-    /* Modal */
+    .page-select, .goto-input {
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .goto-input {
+      width: 48px;
+      text-align: center;
+    }
+
+    .page-numbers {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .page-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: #f3f4f6;
+    }
+
+    .page-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ==================== COMING SOON VIEW ==================== */
+    .coming-soon-wrap {
+      display: none;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .coming-soon-card {
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .coming-soon-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .coming-soon-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .coming-soon-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .coming-soon-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+
+    /* ==================== MODAL ==================== */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(13, 43, 78, 0.6);
-      backdrop-filter: blur(4px);
-      display: none;
+      background: rgba(17, 24, 39, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 100;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 100;
     }
+
     .modal-backdrop.open {
       display: flex;
     }
 
     .modal-container {
-      background: var(--white);
-      border-radius: 20px;
+      background: #ffffff;
+      border-radius: 14px;
       width: 100%;
       max-width: 680px;
       max-height: 90vh;
-      overflow-y: auto;
-      border: 1px solid var(--pastel-300);
-      box-shadow: 0 20px 60px rgba(13, 43, 78, 0.2);
-      animation: modalSlide 0.25s ease-out;
-    }
-
-    @keyframes modalSlide {
-      from { transform: translateY(16px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
     }
 
     .modal-header {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--slate-200);
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #fafcff;
-      border-radius: 20px 20px 0 0;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: #f3f4f6;
+      color: var(--text-secondary);
+      font-size: 18px;
+      cursor: pointer;
     }
 
     .modal-body {
-      padding: 24px;
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .detail-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+    }
+
+    .detail-section-title:first-child {
+      margin-top: 0;
     }
 
     .detail-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
-    .detail-item label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--slate-400);
-      margin-bottom: 4px;
+    .detail-box {
+      background: #f9fafb;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
-    .detail-item .value {
+
+    .detail-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .detail-val {
       font-size: 13px;
       font-weight: 600;
-      color: var(--slate-800);
-    }
-
-    .req-box {
-      background: #f8fafc;
-      border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      padding: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.6;
-      color: var(--slate-800);
-      white-space: pre-wrap;
+      color: var(--text-primary);
       word-break: break-word;
-      max-height: 240px;
-      overflow-y: auto;
-      margin-top: 6px;
     }
 
-    .status-updater-box {
-      background: var(--pastel-50);
-      border: 1px solid var(--pastel-300);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 20px;
+    .req-pre {
+      background: #f9fafb;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      line-height: 1.5;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .status-action-card {
+      margin-top: 16px;
+      padding: 14px;
+      background: #f9fafb;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-dropdown {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fafafa;
+    }
+
+    .btn-modal-delete {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-modal-delete:hover {
+      background: #fee2e2;
+    }
+
+    /* Customize Columns Dropdown */
+    .popover-anchor {
+      position: relative;
+    }
+
+    .popover-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 210px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 8px;
+      z-index: 30;
+    }
+
+    .popover-menu.open {
+      display: block;
+    }
+
+    .popover-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .popover-item:hover {
+      background: #f3f4f6;
     }
 
     /* Responsive */
+    @media (max-width: 1024px) {
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-cell:nth-child(2) {
+        border-right: none;
+      }
+      .stat-cell:nth-child(1), .stat-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-light);
+      }
+    }
+
     @media (max-width: 768px) {
-      .detail-grid { grid-template-columns: 1fr; }
-      .header-container { flex-direction: column; gap: 12px; align-items: flex-start; }
-      .header-right { width: 100%; justify-content: space-between; }
-      .toolbar { flex-direction: column; align-items: stretch; }
-      .search-box { max-width: 100%; }
-      .table-container { overflow-x: auto; }
+      .sidebar {
+        display: none;
+      }
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+      .stat-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .stat-cell:last-child {
+        border-bottom: none;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* ==================== PRODUCTS GALLERY VIEW ==================== */
+    .view-switcher {
+      display: inline-flex;
+      background: #f3f4f6;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-switch-btn {
+      height: 28px;
+      padding: 0 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .view-switch-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .view-switch-btn.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .gallery-card:hover {
+      border-color: #d1d5db;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .gallery-thumb {
+      position: relative;
+      height: 152px;
+      background: #f9fafb;
+      border-bottom: 1px solid var(--border-grid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .gallery-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .gallery-id-chip {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .gallery-status-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    .gallery-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gallery-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .gallery-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .gallery-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .gallery-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-grid);
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== 1. LOGIN VIEW ==================== -->
+  <!-- ==================== LOGIN VIEW ==================== -->
   <div id="login-view">
     <div class="login-card">
-      <div class="brand-logo">
-        <div class="brand-badge">FLUX</div>
+      <div class="login-logo">
+        <div class="login-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
         <div>
-          <h2 style="font-size: 18px; color: var(--flux-navy-deep); font-weight: 800;">Sourcing Admin</h2>
-          <p style="font-size: 12px; color: var(--slate-500);">FLUX</p>
+          <div style="font-size: 18px; font-weight: 800; color: #111827; letter-spacing: -0.02em;">Flux</div>
+          <div style="font-size: 11.5px; color: #6b7280; font-weight: 500;">Admin Management Portal</div>
         </div>
       </div>
 
-      <div id="login-alert" class="alert alert-danger" style="display: none;"></div>
+      <div class="login-title">Sign in to your account</div>
+      <div class="login-sub">Enter your administrator credentials to manage BOM orders.</div>
 
-      <form id="login-form">
+      <div class="login-error" id="login-alert"></div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
         <div class="form-group">
-          <label>Admin Username</label>
-          <input type="text" id="login-username" class="form-control" placeholder="admin" required autofocus>
+          <label class="form-label">Username</label>
+          <input type="text" id="login-username" class="form-input" placeholder="admin" required autofocus>
         </div>
         <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="login-password" class="form-control" placeholder="••••••••••••" required>
+          <label class="form-label">Password</label>
+          <div style="position: relative;">
+            <input type="password" id="login-password" class="form-input" style="padding-right: 38px;" placeholder="••••••••" required>
+            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()" aria-label="Show password" title="Show password" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #6b7280; cursor: pointer; padding: 4px; display: inline-flex; align-items: center; justify-content: center; z-index: 2;">
+              <svg id="eye-icon-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg id="eye-icon-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none; pointer-events: none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
         </div>
-        <button type="submit" id="login-btn" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
-          <span>Sign In to Dashboard</span>
-        </button>
+        <button type="submit" id="login-btn" class="login-btn">Sign In</button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== 2. DASHBOARD VIEW ==================== -->
+  <!-- ==================== DASHBOARD SHELL ==================== -->
   <div id="dashboard-view">
-    <header class="admin-header">
-      <div class="header-container">
-        <div class="header-left">
-          <div class="brand-badge">FLUX</div>
-          <div>
-            <h1 style="font-size: 16px; color: var(--flux-navy-deep); font-weight: 800;">FLUX INDIA &bull; Procurement Desk</h1>
-            <p style="font-size: 11px; color: var(--slate-500);">BOM Intake Management System</p>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand-card">
+        <div class="brand-left">
+          <div class="brand-logo-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <div class="hide-collapsed">
+            <div class="brand-name">Flux</div>
+            <div class="brand-plan">Admin Portal</div>
           </div>
         </div>
-
-        <div class="header-right">
-          <a href="/" target="_blank" class="btn btn-outline btn-sm">
-            <span>&nearr; View Public Website</span>
-          </a>
-          <span class="user-pill" id="current-user-display">Admin</span>
-          <button id="logout-btn" class="btn btn-outline btn-sm" style="color: #dc2626; border-color: #fecaca;">
-            <span>Log Out</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="main-content">
-      <!-- Summary Stats Grid -->
-      <div class="stats-grid">
-        <div class="stat-card active" onclick="setFilterStatus('')" id="stat-card-total">
-          <div class="stat-title">Total Requests</div>
-          <div class="stat-number" id="stat-total">0</div>
-        </div>
-        <div class="stat-card" onclick="setFilterStatus('New')" id="stat-card-new">
-          <div class="stat-title" style="color: var(--status-new-text);">New Unreviewed</div>
-          <div class="stat-number" style="color: var(--status-new-text);" id="stat-new">0</div>
-        </div>
-        <div class="stat-card" onclick="setFilterStatus('Reviewed')" id="stat-card-reviewed">
-          <div class="stat-title" style="color: var(--status-reviewed-text);">In Review</div>
-          <div class="stat-number" style="color: var(--status-reviewed-text);" id="stat-reviewed">0</div>
-        </div>
-        <div class="stat-card" onclick="setFilterStatus('Quoted')" id="stat-card-quoted">
-          <div class="stat-title" style="color: var(--status-quoted-text);">Quotation Sent</div>
-          <div class="stat-number" style="color: var(--status-quoted-text);" id="stat-quoted">0</div>
-        </div>
-        <div class="stat-card" onclick="setFilterStatus('Closed')" id="stat-card-closed">
-          <div class="stat-title" style="color: var(--status-closed-text);">Closed / Won</div>
-          <div class="stat-number" style="color: var(--status-closed-text);" id="stat-closed">0</div>
-        </div>
-      </div>
-
-      <!-- Controls Toolbar -->
-      <div class="toolbar">
-        <div class="search-box">
-          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        <button class="collapse-btn hide-collapsed" onclick="toggleSidebar()" title="Collapse Sidebar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="11 17 6 12 11 7"></polyline>
+            <polyline points="18 17 13 12 18 7"></polyline>
           </svg>
-          <input type="text" id="search-input" class="search-input" placeholder="Search by name, company, email, phone, or part spec...">
-        </div>
-
-        <div class="status-filters">
-          <button class="filter-btn active" onclick="setFilterStatus('')" data-status="">All</button>
-          <button class="filter-btn" onclick="setFilterStatus('New')" data-status="New">New</button>
-          <button class="filter-btn" onclick="setFilterStatus('Reviewed')" data-status="Reviewed">Reviewed</button>
-          <button class="filter-btn" onclick="setFilterStatus('Quoted')" data-status="Quoted">Quoted</button>
-          <button class="filter-btn" onclick="setFilterStatus('Closed')" data-status="Closed">Closed</button>
-        </div>
-
-        <button onclick="loadSubmissions()" class="btn btn-outline btn-sm" title="Refresh Table">
-          <span>&circlearrowright; Refresh</span>
         </button>
       </div>
 
-      <!-- Submissions Table -->
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 80px;">Ref #</th>
-              <th>Contact Name</th>
-              <th>Company</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Date</th>
-              <th>Status</th>
-              <th>BOM File</th>
-              <th style="text-align: right;">Action</th>
-            </tr>
-          </thead>
-          <tbody id="submissions-tbody">
-            <tr>
-              <td colspan="9" style="text-align: center; padding: 40px; color: var(--slate-500);">
-                Loading submissions...
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="sidebar-search hide-collapsed">
+        <svg class="sidebar-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="sidebar-search-input" placeholder="Search" oninput="handleSearchInput(this.value)">
+        <span class="kbd-shortcut">&#8984; K</span>
+      </div>
 
-        <!-- Pagination -->
-        <div class="pagination-bar">
-          <div id="pagination-info">Showing 0 of 0 submissions</div>
-          <div class="pagination-actions">
-            <button id="prev-page-btn" class="btn btn-outline btn-sm" onclick="changePage(-1)" disabled>&larr; Previous</button>
-            <button id="next-page-btn" class="btn btn-outline btn-sm" onclick="changePage(1)" disabled>Next &rarr;</button>
+      <div class="nav-section-label hide-collapsed">Main Menu</div>
+      <div class="nav-list">
+        <button class="nav-item" id="nav-dashboard" onclick="switchTab('dashboard', 'Dashboard')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <span class="hide-collapsed">Dashboard</span>
+          </span>
+          <span class="nav-badge-soon hide-collapsed">Soon</span>
+        </button>
+
+        <button class="nav-item" id="nav-product" onclick="switchTab('product', 'Product')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            <span class="hide-collapsed">Product</span>
+          </span>
+          <span class="nav-badge-count hide-collapsed" id="sidebar-product-badge">44</span>
+        </button>
+
+        <button class="nav-item active" id="nav-orders" onclick="switchTab('orders', 'Orders')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="hide-collapsed">Order</span>
+          </span>
+          <span class="nav-badge-count hide-collapsed" id="sidebar-order-badge">0</span>
+        </button>
+
+        <button class="nav-item" id="nav-customer" onclick="switchTab('customer', 'Customer')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span class="hide-collapsed">Customer</span>
+          </span>
+          <span class="nav-badge-soon hide-collapsed">Soon</span>
+        </button>
+
+        <button class="nav-item" id="nav-message" onclick="switchTab('message', 'Message')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span class="hide-collapsed">Message</span>
+          </span>
+          <span class="nav-badge-soon hide-collapsed">Soon</span>
+        </button>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="nav-section-label hide-collapsed">Tools</div>
+      <div class="nav-list">
+        <button class="nav-item" id="nav-email" onclick="switchTab('email', 'Email')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span class="hide-collapsed">Email</span>
+          </span>
+          <span class="nav-badge-soon hide-collapsed">Soon</span>
+        </button>
+
+        <button class="nav-item" id="nav-automation" onclick="switchTab('automation', 'Automation')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg>
+            <span class="hide-collapsed">Automation</span>
+          </span>
+          <span class="nav-badge-soon hide-collapsed">Soon</span>
+        </button>
+
+        <button class="nav-item" id="nav-analytics" onclick="switchTab('analytics', 'Analytics')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+            <span class="hide-collapsed">Analytics</span>
+          </span>
+          <span class="nav-badge-soon hide-collapsed">Soon</span>
+        </button>
+
+        <button class="nav-item" id="nav-integration" onclick="switchTab('integration', 'Integration')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span class="hide-collapsed">Integration</span>
+          </span>
+          <span class="nav-badge-soon hide-collapsed">Soon</span>
+        </button>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="nav-list">
+        <button class="nav-item" id="nav-help" onclick="switchTab('help', 'Help Center')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span class="hide-collapsed">Help center</span>
+          </span>
+        </button>
+        <button class="nav-item" id="nav-feedback" onclick="switchTab('feedback', 'Feedback')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <span class="hide-collapsed">Feedback</span>
+          </span>
+        </button>
+        <button class="nav-item" id="nav-settings" onclick="switchTab('settings', 'Settings')">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span class="hide-collapsed">Settings</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer-user">
+        <div class="user-mini">
+          <div class="user-avatar-circle" id="avatar-initials">AD</div>
+          <div class="hide-collapsed" style="min-width: 0;">
+            <div id="display-admin-name" style="font-size: 12.5px; font-weight: 600; color: #111827; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">admin</div>
+            <div style="font-size: 11px; color: #6b7280;">Super Admin</div>
           </div>
+        </div>
+        <button class="logout-icon-btn" onclick="handleLogout()" title="Sign Out">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-shell">
+      <header class="top-header">
+        <h1 class="page-title" id="page-heading">Order</h1>
+        <div class="top-header-actions">
+          <button class="icon-square-btn" onclick="loadSubmissions()" title="Refresh BOM Orders">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+          <a href="/bom" target="_blank" class="btn-outline" title="Open Public BOM Form">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            BOM Portal
+          </a>
+        </div>
+      </header>
+
+      <!-- ==================== ORDERS TAB VIEW ==================== -->
+      <div class="content-body" id="orders-view">
+        <!-- Toolbar -->
+        <div class="toolbar-row">
+          <div class="toolbar-left">
+            <button class="btn-outline" onclick="setStageFilter('')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              Table View
+            </button>
+
+            <button class="btn-outline" id="filter-toggle-btn" onclick="toggleFilterDrawer()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              Filter
+            </button>
+
+            <button class="btn-outline" id="sort-cycle-btn" onclick="cycleSort()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+              <span id="sort-label">Sort: Newest</span>
+            </button>
+
+            <div class="toolbar-divider"></div>
+
+            <label class="toggle-wrap" onclick="toggleStatistics()">
+              <span>Show Statistics</span>
+              <span class="switch on" id="stats-switch"></span>
+            </label>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="popover-anchor">
+              <button class="btn-outline" onclick="toggleCustomizeMenu(event)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                Customize
+              </button>
+              <div class="popover-menu" id="customize-menu">
+                <div style="font-size: 11px; font-weight: 600; color: #6b7280; padding: 4px 8px;">Visible Columns</div>
+                <label class="popover-item"><input type="checkbox" checked onchange="toggleColumn('col-contact', this.checked)"> Contact Info</label>
+                <label class="popover-item"><input type="checkbox" checked onchange="toggleColumn('col-scope', this.checked)"> Solution / Scope</label>
+                <label class="popover-item"><input type="checkbox" checked onchange="toggleColumn('col-date', this.checked)"> Submitted Date</label>
+              </div>
+            </div>
+
+            <button class="btn-outline" onclick="exportCSV()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Export
+            </button>
+
+            <a href="/bom" target="_blank" class="btn-dark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add New Order
+            </a>
+          </div>
+        </div>
+
+        <!-- Expandable Filter Drawer -->
+        <div class="filter-drawer" id="filter-drawer">
+          <div class="filter-group">
+            <input type="text" id="orders-search-input" class="filter-search-inline" placeholder="Search by name, company, email, phone..." oninput="handleSearchInput(this.value)">
+            <select id="filter-stage-select" class="filter-select" onchange="setStageFilter(this.value)">
+              <option value="">All Stages</option>
+              <option value="new">New Orders</option>
+              <option value="active">Actively Working</option>
+              <option value="completed">Completed</option>
+            </select>
+            <select id="filter-status-select" class="filter-select" onchange="setExactStatusFilter(this.value)">
+              <option value="">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Clarification Required">Clarification Required</option>
+              <option value="Reviewed">Reviewed</option>
+              <option value="Quotation Preparing">Quotation Preparing</option>
+              <option value="Quoted">Quoted</option>
+              <option value="Approved">Approved</option>
+              <option value="Procurement">Procurement</option>
+              <option value="Ready for Dispatch">Ready for Dispatch</option>
+              <option value="Dispatched">Dispatched</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+          <button class="btn-outline" onclick="resetFilters()">Reset Filters</button>
+        </div>
+
+        <!-- 4-Column Connected KPI Stats Bar -->
+        <div class="stats-strip" id="stats-strip">
+          <div class="stat-cell active-stat" id="stat-card-all" onclick="setStageFilter('')">
+            <div class="stat-label-row">
+              <span>All Orders</span>
+              <span class="stat-info-icon" title="Total BOM inquiries received">i</span>
+            </div>
+            <div class="stat-value" id="stat-all-orders">0</div>
+            <div class="stat-meta">
+              <span>this month</span>
+              <span class="stat-pill green" id="stat-all-pill">+0 BOMs</span>
+            </div>
+          </div>
+
+          <div class="stat-cell" id="stat-card-new" onclick="setStageFilter('new')">
+            <div class="stat-label-row">
+              <span>New Orders</span>
+              <span class="stat-info-icon" title="Newly submitted BOM entries awaiting review">i</span>
+            </div>
+            <div class="stat-value" id="stat-new-orders">0</div>
+            <div class="stat-meta">
+              <span>awaiting review</span>
+              <span class="stat-pill blue" id="stat-new-pill">0%</span>
+            </div>
+          </div>
+
+          <div class="stat-cell" id="stat-card-active" onclick="setStageFilter('active')">
+            <div class="stat-label-row">
+              <span>Actively Working</span>
+              <span class="stat-info-icon" title="BOMs under review, quoted, approved, or in transit">i</span>
+            </div>
+            <div class="stat-value" id="stat-active-orders">0</div>
+            <div class="stat-meta">
+              <span>in pipeline</span>
+              <span class="stat-pill amber" id="stat-active-pill">0%</span>
+            </div>
+          </div>
+
+          <div class="stat-cell" id="stat-card-completed" onclick="setStageFilter('completed')">
+            <div class="stat-label-row">
+              <span>Completed</span>
+              <span class="stat-info-icon" title="Delivered or closed BOM orders">i</span>
+            </div>
+            <div class="stat-value" id="stat-completed-orders">0</div>
+            <div class="stat-meta">
+              <span>delivered / closed</span>
+              <span class="stat-pill green" id="stat-completed-pill">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOM Entries Table -->
+        <div class="table-wrapper">
+          <div class="table-scroll">
+            <table class="bom-table">
+              <thead>
+                <tr>
+                  <th style="width: 42px; text-align: center;">
+                    <input type="checkbox" class="row-cb" id="select-all-cb" onchange="toggleSelectAll(this.checked)">
+                  </th>
+                  <th>Order ID</th>
+                  <th>Client Name</th>
+                  <th>Company</th>
+                  <th class="col-contact">Contact</th>
+                  <th class="col-scope">Solution / Scope</th>
+                  <th class="col-date">Submitted</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <tr>
+                  <td colspan="9" style="text-align: center; padding: 48px; color: #6b7280;">Loading BOM orders...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Floating Bulk Action Bar -->
+          <div class="bulk-bar" id="bulk-bar">
+            <span class="bulk-count" id="bulk-count-text">0 Selected</span>
+            <button class="bulk-btn" onclick="bulkUpdateStatus('Reviewed')">Mark Reviewed</button>
+            <button class="bulk-btn" onclick="bulkUpdateStatus('Delivered')">Mark Completed</button>
+            <button class="bulk-btn" onclick="exportSelectedCSV()">Export Selected</button>
+            <button class="bulk-btn" onclick="clearSelection()" title="Clear Selection">&times;</button>
+          </div>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="pagination-bar">
+          <div class="per-page-wrap">
+            <span>Showing per page</span>
+            <select class="page-select" id="limit-select" onchange="changeLimit(this.value)">
+              <option value="10">10</option>
+              <option value="15" selected>15</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+
+          <div class="page-numbers" id="page-numbers-container"></div>
+
+          <div class="goto-page-wrap">
+            <span>Go to page</span>
+            <input type="number" min="1" id="goto-page-input" class="goto-input" placeholder="1">
+            <button class="btn-outline" style="height: 30px; padding: 0 10px;" onclick="handleGoToPage()">Go &rsaquo;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PRODUCTS / SOLUTIONS TAB VIEW ==================== -->
+      <div class="content-body" id="products-view" style="display: none;">
+        <!-- Toolbar -->
+        <div class="toolbar-row">
+          <div class="toolbar-left">
+            <div class="view-switcher">
+              <button class="view-switch-btn active" id="prod-view-table-btn" onclick="setProdViewMode('table')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                Table View
+              </button>
+              <button class="view-switch-btn" id="prod-view-gallery-btn" onclick="setProdViewMode('gallery')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                Gallery View
+              </button>
+            </div>
+
+            <button class="btn-outline" id="prod-filter-toggle-btn" onclick="toggleProdFilterDrawer()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              Filter
+            </button>
+
+            <button class="btn-outline" onclick="cycleProdSort()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+              <span id="prod-sort-label">Sort: Default</span>
+            </button>
+
+            <div class="toolbar-divider"></div>
+
+            <label class="toggle-wrap" onclick="toggleProdStatistics()">
+              <span>Show Statistics</span>
+              <span class="switch on" id="prod-stats-switch"></span>
+            </label>
+          </div>
+
+          <div class="toolbar-right">
+            <button class="btn-outline" onclick="exportProductsCSV()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Export
+            </button>
+
+            <a href="/solutions" target="_blank" class="btn-dark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              View Website Solutions
+            </a>
+          </div>
+        </div>
+
+        <!-- Expandable Product Filter Drawer -->
+        <div class="filter-drawer" id="prod-filter-drawer">
+          <div class="filter-group">
+            <input type="text" id="prod-search-input" class="filter-search-inline" placeholder="Search item, category, solution..." oninput="handleSearchInput(this.value)">
+            <select id="prod-solution-select" class="filter-select" onchange="setProductSolutionFilter(this.value)">
+              <option value="">All Solutions (4)</option>
+              <option value="switchboard-solutions">Switchboard Solutions</option>
+              <option value="hvac-solutions">HVAC Solutions</option>
+              <option value="solar-solutions">Solar Solutions</option>
+              <option value="water-purification-solutions">Water Purification Solutions</option>
+            </select>
+            <select id="prod-category-select" class="filter-select" onchange="setProductCategoryFilter(this.value)">
+              <option value="">All Categories (9)</option>
+            </select>
+          </div>
+          <button class="btn-outline" onclick="resetProductFilters()">Reset Filters</button>
+        </div>
+
+        <!-- 4-Column Connected KPI Stats Bar -->
+        <div class="stats-strip" id="prod-stats-strip">
+          <div class="stat-cell active-stat" id="prod-stat-all" onclick="setProductSolutionFilter('')">
+            <div class="stat-label-row">
+              <span>All Solution Items</span>
+              <span class="stat-info-icon" title="Total cataloged items across all Flux solutions">i</span>
+            </div>
+            <div class="stat-value" id="prod-val-all">44</div>
+            <div class="stat-meta">
+              <span>4 solutions</span>
+              <span class="stat-pill green">9 categories</span>
+            </div>
+          </div>
+
+          <div class="stat-cell" id="prod-stat-switchboard-solutions" onclick="setProductSolutionFilter('switchboard-solutions')">
+            <div class="stat-label-row">
+              <span>Switchboard Solutions</span>
+              <span class="stat-info-icon" title="Panel Architecture hardware, wiring, metering & automation">i</span>
+            </div>
+            <div class="stat-value" id="prod-val-switchboard">31</div>
+            <div class="stat-meta">
+              <span>Panel Architecture</span>
+              <span class="stat-pill blue">6 categories</span>
+            </div>
+          </div>
+
+          <div class="stat-cell" id="prod-stat-hvac-solutions" onclick="setProductSolutionFilter('hvac-solutions')">
+            <div class="stat-label-row">
+              <span>HVAC Solutions</span>
+              <span class="stat-info-icon" title="Thermal Management Accessories for industrial panels">i</span>
+            </div>
+            <div class="stat-value" id="prod-val-hvac">6</div>
+            <div class="stat-meta">
+              <span>Thermal Management</span>
+              <span class="stat-pill amber">1 category</span>
+            </div>
+          </div>
+
+          <div class="stat-cell" id="prod-stat-solar-water" onclick="setProductSolutionFilter('solar-solutions')">
+            <div class="stat-label-row">
+              <span>Solar &amp; Water</span>
+              <span class="stat-info-icon" title="Rooftop Solar Solutions (6) & Water Purification (1)">i</span>
+            </div>
+            <div class="stat-value" id="prod-val-solar-water">7</div>
+            <div class="stat-meta">
+              <span>Solar (6) &bull; Water (1)</span>
+              <span class="stat-pill green">2 categories</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solutions & Items Table -->
+        <div class="table-wrapper" id="prod-table-wrap">
+          <div class="table-scroll">
+            <table class="bom-table">
+              <thead>
+                <tr>
+                  <th style="width: 72px;">ID</th>
+                  <th>Item Name</th>
+                  <th>Solution</th>
+                  <th>Category</th>
+                  <th>Details</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="prod-table-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Solutions & Items Gallery -->
+        <div class="gallery-grid" id="prod-gallery-wrap" style="display: none;"></div>
+
+        <!-- Products Pagination Footer -->
+        <div class="pagination-bar">
+          <div class="per-page-wrap">
+            <span>Showing per page</span>
+            <select class="page-select" id="prod-limit-select" onchange="changeProdLimit(this.value)">
+              <option value="10">10</option>
+              <option value="15" selected>15</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+            <span id="prod-total-showing" style="margin-left: 8px; color: #6b7280;"></span>
+          </div>
+
+          <div class="page-numbers" id="prod-page-numbers-container"></div>
+
+          <div class="goto-page-wrap">
+            <span>Go to page</span>
+            <input type="number" min="1" id="prod-goto-input" class="goto-input" placeholder="1">
+            <button class="btn-outline" style="height: 30px; padding: 0 10px;" onclick="handleProdGoToPage()">Go &rsaquo;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== COMING SOON VIEW ==================== -->
+      <div class="coming-soon-wrap" id="coming-soon-view">
+        <div class="coming-soon-card">
+          <div class="coming-soon-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="coming-soon-badge">Coming Soon</div>
+          <h2 class="coming-soon-title" id="coming-soon-title">Section Coming Soon</h2>
+          <p class="coming-soon-desc">
+            We are building this module step by step. All live BOM submissions and order workflows are ready in the <strong>Order</strong> tab.
+          </p>
+          <button class="btn-dark" onclick="switchTab('orders', 'Order')" style="margin: 0 auto;">
+            Go to Order Tab
+          </button>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- ==================== 3. DETAIL MODAL ==================== -->
+  <!-- ==================== ORDER DETAIL MODAL ==================== -->
   <div id="detail-modal" class="modal-backdrop">
     <div class="modal-container">
       <div class="modal-header">
         <div>
-          <h3 id="modal-ref-code" style="font-size: 16px; color: var(--flux-navy-deep); font-weight: 800;">BOM Submission Details</h3>
-          <p id="modal-sub-date" style="font-size: 12px; color: var(--slate-500);"></p>
+          <div class="modal-title" id="modal-ref-code">Order Details</div>
+          <div class="modal-sub" id="modal-sub-date">Submitted on ...</div>
         </div>
-        <button onclick="closeDetailModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--slate-400);">&times;</button>
+        <button class="modal-close" onclick="closeDetailModal()">&times;</button>
       </div>
 
       <div class="modal-body">
+        <div class="detail-section-title">Customer &amp; Contact Information</div>
         <div class="detail-grid">
-          <div class="detail-item">
-            <label>Contact Name</label>
-            <div class="value" id="modal-contact-name">-</div>
+          <div class="detail-box">
+            <div class="detail-label">Contact Person</div>
+            <div class="detail-val" id="modal-contact-name">-</div>
           </div>
-          <div class="detail-item">
-            <label>Company / Panel Shop</label>
-            <div class="value" id="modal-company-name">-</div>
+          <div class="detail-box">
+            <div class="detail-label">Company Name</div>
+            <div class="detail-val" id="modal-company-name">-</div>
           </div>
-          <div class="detail-item">
-            <label>Business Email</label>
-            <div class="value">
-              <a id="modal-email-link" href="#" style="color: var(--flux-blue); text-decoration: none;">-</a>
+          <div class="detail-box">
+            <div class="detail-label">Business Email</div>
+            <div class="detail-val">
+              <a id="modal-email-link" href="#" style="color: #1a56b0; text-decoration: none;">-</a>
             </div>
           </div>
-          <div class="detail-item">
-            <label>Phone / WhatsApp</label>
-            <div class="value">
-              <a id="modal-phone-link" href="#" style="color: var(--slate-800); text-decoration: none;">-</a>
-              <a id="modal-whatsapp-link" href="#" target="_blank" style="margin-left: 8px; font-size: 11px; color: #16a34a; font-weight: 700;">[WhatsApp]</a>
+          <div class="detail-box">
+            <div class="detail-label">Phone &amp; WhatsApp</div>
+            <div class="detail-val" style="display: flex; align-items: center; justify-content: space-between;">
+              <a id="modal-phone-link" href="#" style="color: #111827; text-decoration: none;">-</a>
+              <a id="modal-whatsapp-link" href="#" target="_blank" style="color: #16a34a; font-size: 12px; font-weight: 600; text-decoration: none;">WhatsApp &rarr;</a>
             </div>
           </div>
         </div>
 
-        <!-- BOM File Attachment Row -->
-        <div style="margin-bottom: 20px;">
-          <label style="display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--slate-400); margin-bottom: 6px;">
-            Attached Bill of Materials (BOM)
-          </label>
-          <div id="modal-file-box" style="background: var(--pastel-50); border: 1px dashed var(--pastel-300); border-radius: 12px; padding: 14px; display: flex; align-items: center; justify-content: space-between;">
-            <div style="font-size: 13px; font-weight: 600; color: var(--flux-navy-deep);" id="modal-file-name">
-              No file attached
-            </div>
-            <a id="modal-file-download-btn" href="#" target="_blank" class="btn btn-primary btn-sm" style="display: none;">
-              &darr; Download BOM Attachment
-            </a>
+        <div class="detail-section-title">Solution &amp; Geographical Specs</div>
+        <div class="detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Geographic Location</div>
+            <div class="detail-val" id="modal-location">Not specified</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Timezone &amp; Local Time</div>
+            <div class="detail-val" id="modal-timezone">Not specified</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Solution Segment</div>
+            <div class="detail-val" id="modal-segment">Not specified</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Selected Products</div>
+            <div class="detail-val" id="modal-product">Not specified</div>
           </div>
         </div>
 
-        <!-- Line Item Requirements -->
-        <div style="margin-bottom: 20px;">
-          <label style="display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--slate-400); margin-bottom: 4px;">
-            Part Numbers / Quantities / Requirements
-          </label>
-          <div id="modal-requirements" class="req-box">-</div>
-        </div>
+        <div class="detail-section-title">Scope / Bill of Materials Requirements</div>
+        <pre class="req-pre" id="modal-requirements">-</pre>
 
-        <!-- Status Change Box -->
-        <div class="status-updater-box">
-          <div>
-            <div style="font-size: 12px; font-weight: 700; color: var(--flux-navy-deep);">Current Sourcing Status</div>
-            <div style="font-size: 11px; color: var(--slate-500);">Update status as your team processes the BOM</div>
-          </div>
-          <div style="display: flex; gap: 8px; align-items: center;">
-            <select id="modal-status-select" class="form-control" style="width: auto; padding: 7px 12px; font-size: 13px; font-weight: 600;">
+        <div class="status-action-card">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 13px; font-weight: 600; color: #111827;">Update Status:</span>
+            <select id="modal-status-select" class="status-dropdown">
               <option value="New">New</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Clarification Required">Clarification Required</option>
               <option value="Reviewed">Reviewed</option>
+              <option value="Quotation Preparing">Quotation Preparing</option>
               <option value="Quoted">Quoted</option>
+              <option value="Approved">Approved</option>
+              <option value="Procurement">Procurement</option>
+              <option value="Ready for Dispatch">Ready for Dispatch</option>
+              <option value="Dispatched">Dispatched</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Delivered">Delivered</option>
               <option value="Closed">Closed</option>
             </select>
-            <button id="modal-save-status-btn" onclick="saveModalStatus()" class="btn btn-primary btn-sm">
-              Save Status
-            </button>
-            <button id="modal-delete-btn" onclick="deleteSubmission()" class="btn btn-sm" style="background-color: #ef4444; color: white; border: none; cursor: pointer; padding: 7px 12px; font-size: 13px; font-weight: 600; border-radius: 8px;">
-              Delete
-            </button>
           </div>
+          <button id="modal-save-status-btn" class="btn-dark" onclick="saveModalStatus()">Save &amp; Notify</button>
         </div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modal-file-download-btn" href="#" target="_blank" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="modal-file-name">Download Attached BOM</span>
+        </a>
+        <button id="modal-delete-btn" class="btn-modal-delete" onclick="deleteSubmission()">Delete Order</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <!-- ==================== PRODUCT / SOLUTION DETAIL MODAL ==================== -->
+  <div id="product-detail-modal" class="modal-backdrop">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="prod-modal-name">Product Details</div>
+          <div class="modal-sub" id="prod-modal-sub">Solution &bull; Category</div>
+        </div>
+        <button class="modal-close" onclick="closeProductModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 14px; background: #f9fafb; border: 1px solid var(--border-light); border-radius: 10px;">
+          <img id="prod-modal-img" src="" alt="" style="width: 72px; height: 72px; object-fit: contain; border-radius: 8px; background: #ffffff; border: 1px solid #e5e7eb; padding: 6px;">
+          <div>
+            <div style="font-size: 15px; font-weight: 700; color: #111827;" id="prod-modal-title-lg">-</div>
+            <div style="margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap;">
+              <span class="status-pill is-new" id="prod-modal-badge">-</span>
+              <span class="status-pill is-active" id="prod-modal-cat-pill">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section-title">Catalog Classification</div>
+        <div class="detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Item ID</div>
+            <div class="detail-val" id="prod-modal-id">-</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Solution Segment</div>
+            <div class="detail-val" id="prod-modal-solution">-</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Category Group</div>
+            <div class="detail-val" id="prod-modal-category">-</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Website Route</div>
+            <div class="detail-val" id="prod-modal-route">-</div>
+          </div>
+        </div>
+
+        <div class="detail-section-title">Description &amp; Technical Overview</div>
+        <div class="req-pre" id="prod-modal-desc" style="min-height: 70px;">-</div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="prod-modal-site-link" href="/solutions" target="_blank" class="btn-outline">View on Website &rarr;</a>
+        <a href="/bom" target="_blank" class="btn-dark">Create BOM Inquiry</a>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_BASE = '/api';
+
     let currentPage = 1;
+    let totalPagesGlobal = 1;
+    let orderLimit = 15;
+    let currentStage = '';
     let currentStatus = '';
     let currentSearch = '';
+    let currentSort = 'newest';
     let currentViewingId = null;
     let searchDebounceTimer = null;
+    let allLoadedSubmissions = [];
+    let selectedIds = new Set();
 
-    // Check session on startup
+    const sortModes = [
+      { key: 'newest', label: 'Sort: Newest' },
+      { key: 'oldest', label: 'Sort: Oldest' },
+      { key: 'id_desc', label: 'Sort: ID High-Low' },
+      { key: 'company_asc', label: 'Sort: Company A-Z' }
+    ];
+    let sortIdx = 0;
+
     document.addEventListener('DOMContentLoaded', () => {
       checkAuth();
 
-      // Setup Search Listener
-      const searchInput = document.getElementById('search-input');
-      searchInput.addEventListener('input', (e) => {
-        clearTimeout(searchDebounceTimer);
-        searchDebounceTimer = setTimeout(() => {
-          currentSearch = e.target.value.trim();
-          currentPage = 1;
-          loadSubmissions();
-        }, 350);
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          const inp = document.getElementById('sidebar-search-input');
+          if (inp) inp.focus();
+        }
       });
 
-      // Setup Login Form
-      document.getElementById('login-form').addEventListener('submit', handleLogin);
-      document.getElementById('logout-btn').addEventListener('click', handleLogout);
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.popover-anchor')) {
+          const menu = document.getElementById('customize-menu');
+          if (menu) menu.classList.remove('open');
+        }
+      });
     });
 
     async function checkAuth() {
       try {
-        const res = await fetch(`${API_BASE}/admin-login.php`, { credentials: 'include' });
+        const res = await fetch(`${API_BASE}/admin-login.php`, {
+          credentials: 'include',
+          cache: 'no-store'
+        });
         const data = await res.json();
-        if (data.success && data.authenticated) {
+        if (res.ok && (data.authenticated || data.logged_in || data.success)) {
           showDashboard(data.username);
         } else {
           showLogin();
@@ -866,7 +2296,7 @@
 
       alertEl.style.display = 'none';
       submitBtn.disabled = true;
-      submitBtn.innerText = 'Verifying...';
+      submitBtn.innerText = 'Signing in...';
 
       try {
         const res = await fetch(`${API_BASE}/admin-login.php`, {
@@ -875,7 +2305,6 @@
           credentials: 'include',
           body: JSON.stringify({ username: user, password: pass })
         });
-
         const data = await res.json();
         if (res.ok && data.success) {
           showDashboard(data.username);
@@ -888,16 +2317,13 @@
         alertEl.style.display = 'block';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerText = 'Sign In to Dashboard';
+        submitBtn.innerText = 'Sign In';
       }
     }
 
     async function handleLogout() {
       try {
-        await fetch(`${API_BASE}/admin-logout.php`, {
-          method: 'POST',
-          credentials: 'include'
-        });
+        await fetch(`${API_BASE}/admin-logout.php`, { method: 'POST', credentials: 'include' });
       } catch (err) {}
       showLogin();
     }
@@ -911,40 +2337,149 @@
       document.getElementById('login-view').style.display = 'none';
       document.getElementById('dashboard-view').style.display = 'flex';
       if (username) {
-        document.getElementById('current-user-display').innerText = username;
+        document.getElementById('display-admin-name').innerText = username;
+        document.getElementById('avatar-initials').innerText = username.slice(0, 2).toUpperCase();
       }
+      switchTab('orders', 'Order');
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    }
+
+    let activeTab = 'orders';
+
+    function switchTab(tab, title) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      const navEl = document.getElementById(`nav-${tab}`);
+      if (navEl) navEl.classList.add('active');
+
+      document.getElementById('page-heading').innerText = title || 'Order';
+
+      const ordersView = document.getElementById('orders-view');
+      const productsView = document.getElementById('products-view');
+      const soonView = document.getElementById('coming-soon-view');
+
+      ordersView.style.display = 'none';
+      productsView.style.display = 'none';
+      soonView.style.display = 'none';
+
+      if (tab === 'orders') {
+        ordersView.style.display = 'flex';
+        loadSubmissions();
+      } else if (tab === 'product') {
+        productsView.style.display = 'flex';
+        initProductsTab();
+      } else {
+        soonView.style.display = 'flex';
+        document.getElementById('coming-soon-title').innerText = `${title} — Coming Soon`;
+      }
+    }
+
+    function toggleStatistics() {
+      const sw = document.getElementById('stats-switch');
+      const strip = document.getElementById('stats-strip');
+      sw.classList.toggle('on');
+      strip.style.display = sw.classList.contains('on') ? 'grid' : 'none';
+    }
+
+    function toggleFilterDrawer() {
+      const drawer = document.getElementById('filter-drawer');
+      const btn = document.getElementById('filter-toggle-btn');
+      drawer.classList.toggle('open');
+      btn.classList.toggle('active-filter');
+    }
+
+    function toggleCustomizeMenu(e) {
+      e.stopPropagation();
+      document.getElementById('customize-menu').classList.toggle('open');
+    }
+
+    function toggleColumn(colClass, visible) {
+      document.querySelectorAll(`.${colClass}`).forEach(el => {
+        el.style.display = visible ? '' : 'none';
+      });
+    }
+
+    function cycleSort() {
+      sortIdx = (sortIdx + 1) % sortModes.length;
+      currentSort = sortModes[sortIdx].key;
+      document.getElementById('sort-label').innerText = sortModes[sortIdx].label;
+      currentPage = 1;
       loadSubmissions();
     }
 
-    function setFilterStatus(status) {
-      currentStatus = status;
+    function handleSearchInput(val) {
+      const sideInput = document.getElementById('sidebar-search-input');
+      const inlineOrderInput = document.getElementById('orders-search-input');
+      const inlineProdInput = document.getElementById('prod-search-input');
+      if (sideInput && sideInput.value !== val) sideInput.value = val;
+      if (activeTab === 'product') {
+        if (inlineProdInput && inlineProdInput.value !== val) inlineProdInput.value = val;
+        prodSearch = val.trim();
+        prodPage = 1;
+        renderProductsTable();
+        return;
+      }
+      if (inlineOrderInput && inlineOrderInput.value !== val) inlineOrderInput.value = val;
+
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        currentSearch = val.trim();
+        currentPage = 1;
+        loadSubmissions();
+      }, 280);
+    }
+
+    function setStageFilter(stage) {
+      currentStage = stage;
+      currentStatus = '';
       currentPage = 1;
 
-      // Update Toolbar Buttons
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-status') === status);
-      });
+      const stageSel = document.getElementById('filter-stage-select');
+      if (stageSel) stageSel.value = stage;
+      const statusSel = document.getElementById('filter-status-select');
+      if (statusSel) statusSel.value = '';
 
-      // Update Stat Cards Highlight
-      document.querySelectorAll('.stat-card').forEach(card => card.classList.remove('active'));
-      if (!status) document.getElementById('stat-card-total').classList.add('active');
-      if (status === 'New') document.getElementById('stat-card-new').classList.add('active');
-      if (status === 'Reviewed') document.getElementById('stat-card-reviewed').classList.add('active');
-      if (status === 'Quoted') document.getElementById('stat-card-quoted').classList.add('active');
-      if (status === 'Closed') document.getElementById('stat-card-closed').classList.add('active');
+      document.querySelectorAll('.stat-cell').forEach(el => el.classList.remove('active-stat'));
+      const activeCard = document.getElementById(`stat-card-${stage || 'all'}`);
+      if (activeCard) activeCard.classList.add('active-stat');
 
       loadSubmissions();
+    }
+
+    function setExactStatusFilter(status) {
+      currentStatus = status;
+      currentStage = '';
+      currentPage = 1;
+      const stageSel = document.getElementById('filter-stage-select');
+      if (stageSel) stageSel.value = '';
+      loadSubmissions();
+    }
+
+    function resetFilters() {
+      currentSearch = '';
+      currentStage = '';
+      currentStatus = '';
+      currentPage = 1;
+      document.getElementById('sidebar-search-input').value = '';
+      document.getElementById('orders-search-input').value = '';
+      document.getElementById('filter-stage-select').value = '';
+      document.getElementById('filter-status-select').value = '';
+      setStageFilter('');
     }
 
     async function loadSubmissions() {
-      const tbody = document.getElementById('submissions-tbody');
-      tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 40px; color: var(--slate-500);">Loading submissions...</td></tr>`;
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 48px; color: #6b7280;">Loading BOM orders...</td></tr>`;
 
       const params = new URLSearchParams({
         page: currentPage,
-        limit: 20
+        limit: orderLimit,
+        sort: currentSort
       });
-
+      if (currentStage) params.append('stage', currentStage);
       if (currentStatus) params.append('status', currentStatus);
       if (currentSearch) params.append('search', currentSearch);
 
@@ -961,44 +2496,54 @@
         const data = await res.json();
         if (data.success) {
           renderStats(data.stats);
-          renderSubmissions(data.submissions);
+          allLoadedSubmissions = data.submissions || [];
+          renderSubmissions(allLoadedSubmissions);
           renderPagination(data.pagination);
         } else {
-          tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 30px; color: #dc2626;">${data.message}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 32px; color: #dc2626;">${escapeHtml(data.message || 'Error loading orders')}</td></tr>`;
         }
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 30px; color: #dc2626;">Failed to load submissions from server.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 32px; color: #dc2626;">Failed to load orders from server.</td></tr>`;
       }
-    }
-
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
     }
 
     function renderStats(stats) {
       if (!stats) return;
-      document.getElementById('stat-total').innerText = stats.total || 0;
-      document.getElementById('stat-new').innerText = stats.new || 0;
-      document.getElementById('stat-reviewed').innerText = stats.reviewed || 0;
-      document.getElementById('stat-quoted').innerText = stats.quoted || 0;
-      document.getElementById('stat-closed').innerText = stats.closed || 0;
+      const total = stats.total || 0;
+      const newCount = stats.new || 0;
+      const activeCount = stats.active !== undefined ? stats.active : ((stats.reviewed || 0) + (stats.quoted || 0));
+      const completedCount = stats.completed !== undefined ? stats.completed : (stats.closed || 0);
+      const thisMonth = stats.this_month || 0;
+
+      document.getElementById('stat-all-orders').innerText = total.toLocaleString();
+      document.getElementById('stat-new-orders').innerText = newCount.toLocaleString();
+      document.getElementById('stat-active-orders').innerText = activeCount.toLocaleString();
+      document.getElementById('stat-completed-orders').innerText = completedCount.toLocaleString();
+      document.getElementById('sidebar-order-badge').innerText = total;
+
+      document.getElementById('stat-all-pill').innerText = `+${thisMonth} BOMs`;
+      document.getElementById('stat-new-pill').innerText = total > 0 ? `${Math.round((newCount / total) * 100)}%` : '0%';
+      document.getElementById('stat-active-pill').innerText = total > 0 ? `${Math.round((activeCount / total) * 100)}%` : '0%';
+      document.getElementById('stat-completed-pill').innerText = total > 0 ? `${Math.round((completedCount / total) * 100)}%` : '0%';
+    }
+
+    function getStatusPillClass(status) {
+      if (status === 'New') return 'is-new';
+      if (status === 'Delivered' || status === 'Closed') return 'is-completed';
+      if (status === 'Clarification Required' || status === 'Quotation Preparing') return 'is-warning';
+      return 'is-active';
     }
 
     function renderSubmissions(list) {
-      const tbody = document.getElementById('submissions-tbody');
+      const tbody = document.getElementById('table-body');
+      document.getElementById('select-all-cb').checked = false;
 
       if (!list || list.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="9" style="text-align: center; padding: 60px 20px;">
-              <div style="font-size: 14px; font-weight: 700; color: var(--slate-700);">No BOM submissions found</div>
-              <div style="font-size: 12px; color: var(--slate-500); margin-top: 4px;">Submissions made by customers on the website will appear here in real-time.</div>
+            <td colspan="9" style="text-align: center; padding: 52px 20px;">
+              <div style="font-size: 14px; font-weight: 600; color: #111827;">No BOM Orders Found</div>
+              <div style="font-size: 12.5px; color: #6b7280; margin-top: 4px;">BOM entries matching your current search or filter will appear here.</div>
             </td>
           </tr>
         `;
@@ -1007,69 +2552,181 @@
 
       tbody.innerHTML = list.map(item => {
         const id = parseInt(item.id, 10) || 0;
-        const ref = escapeHtml(item.referenceCode);
-        const name = escapeHtml(item.contact_name);
-        const comp = escapeHtml(item.company_name);
-        const email = escapeHtml(item.business_email);
-        const phone = escapeHtml(item.phone);
-        const date = escapeHtml(item.formatted_date);
-        const status = escapeHtml(item.status);
-        const filename = escapeHtml(item.bom_filename || '');
-        const shortFilename = filename.length > 18 ? filename.slice(0, 15) + '...' : filename;
+        const isChecked = selectedIds.has(id);
+        const ref = escapeHtml(item.referenceCode || `BOM-${String(id).padStart(5, '0')}`);
+        const name = escapeHtml(item.contact_name || 'Not provided');
+        const company = escapeHtml(item.company_name || 'Not provided');
+        const country = item.country ? escapeHtml(item.country) : '';
+        const email = escapeHtml(item.business_email || 'Not provided');
+        const phone = escapeHtml(item.phone || '');
+        const segment = escapeHtml(item.segment || 'General BOM');
+        const product = item.product ? escapeHtml(item.product) : '';
+        const date = escapeHtml(item.formatted_date || '');
+        const status = escapeHtml(item.status || 'New');
+        const pillClass = getStatusPillClass(item.status || 'New');
 
         return `
-          <tr>
-            <td><strong style="color: var(--flux-navy-deep);">${ref}</strong></td>
-            <td style="font-weight: 600;">${name}</td>
-            <td>${comp}</td>
-            <td><a href="mailto:${encodeURIComponent(item.business_email || '')}" style="color: var(--flux-blue); text-decoration: none;">${email}</a></td>
-            <td>${phone}</td>
-            <td style="white-space: nowrap; font-size: 12px; color: var(--slate-500);">${date}</td>
-            <td>
-              <span class="status-badge status-${status}">
-                <span class="badge-dot"></span>
-                ${status}
-              </span>
+          <tr class="${isChecked ? 'row-selected' : ''}" data-row-id="${id}">
+            <td style="text-align: center;">
+              <input type="checkbox" class="row-cb order-row-cb" value="${id}" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection(${id}, this.checked)">
             </td>
             <td>
-              ${item.has_bom_file ? `
-                <span class="file-pill" title="${filename}">
-                  &darr; ${shortFilename || 'Attached'}
-                </span>
-              ` : '<span style="color: var(--slate-400); font-size: 11px;">None</span>'}
+              <div class="order-id-link" onclick="openDetailModal(${id})">
+                <span>#${ref}</span>
+                ${item.has_bom_file ? '<span class="bom-file-tag">BOM</span>' : ''}
+              </div>
             </td>
-            <td style="text-align: right;">
-              <button class="btn btn-outline btn-sm" onclick="openDetailModal(${id})">
-                View
-              </button>
+            <td>
+              <div style="font-weight: 600; color: #111827;">${name}</div>
+            </td>
+            <td>
+              <div style="font-weight: 500; color: #111827;">${company}</div>
+              ${country ? `<div class="sub-text">${country}</div>` : ''}
+            </td>
+            <td class="col-contact">
+              <div style="color: #111827;">${email}</div>
+              ${phone ? `<div class="sub-text">${phone}</div>` : ''}
+            </td>
+            <td class="col-scope">
+              <div style="font-weight: 500; color: #111827;">${segment}</div>
+              ${product ? `<div class="sub-text">${product.length > 34 ? product.slice(0, 31) + '...' : product}</div>` : ''}
+            </td>
+            <td class="col-date" style="white-space: nowrap; color: #4b5563;">${date}</td>
+            <td>
+              <span class="status-pill ${pillClass}">${status}</span>
+            </td>
+            <td style="text-align: right; white-space: nowrap;">
+              <button class="action-btn-sm" onclick="openDetailModal(${id})">Details</button>
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    function renderPagination(pagination) {
-      if (!pagination) return;
-      const { page, limit, totalFiltered, totalPages } = pagination;
-      currentPage = page;
-
-      const start = totalFiltered === 0 ? 0 : (page - 1) * limit + 1;
-      const end = Math.min(page * limit, totalFiltered);
-
-      document.getElementById('pagination-info').innerText = `Showing ${start} - ${end} of ${totalFiltered} submissions`;
-      document.getElementById('prev-page-btn').disabled = page <= 1;
-      document.getElementById('next-page-btn').disabled = page >= totalPages;
+    function toggleSelectAll(checked) {
+      document.querySelectorAll('.order-row-cb').forEach(cb => {
+        const id = parseInt(cb.value, 10);
+        cb.checked = checked;
+        const row = cb.closest('tr');
+        if (checked) {
+          selectedIds.add(id);
+          if (row) row.classList.add('row-selected');
+        } else {
+          selectedIds.delete(id);
+          if (row) row.classList.remove('row-selected');
+        }
+      });
+      updateBulkBar();
     }
 
-    function changePage(delta) {
-      currentPage += delta;
+    function toggleRowSelection(id, checked) {
+      const row = document.querySelector(`tr[data-row-id="${id}"]`);
+      if (checked) {
+        selectedIds.add(id);
+        if (row) row.classList.add('row-selected');
+      } else {
+        selectedIds.delete(id);
+        if (row) row.classList.remove('row-selected');
+      }
+      updateBulkBar();
+    }
+
+    function clearSelection() {
+      selectedIds.clear();
+      document.getElementById('select-all-cb').checked = false;
+      document.querySelectorAll('.order-row-cb').forEach(cb => {
+        cb.checked = false;
+        const row = cb.closest('tr');
+        if (row) row.classList.remove('row-selected');
+      });
+      updateBulkBar();
+    }
+
+    function updateBulkBar() {
+      const bar = document.getElementById('bulk-bar');
+      const text = document.getElementById('bulk-count-text');
+      if (selectedIds.size > 0) {
+        text.innerText = `${selectedIds.size} Selected`;
+        bar.classList.add('show');
+      } else {
+        bar.classList.remove('show');
+      }
+    }
+
+    async function bulkUpdateStatus(newStatus) {
+      if (selectedIds.size === 0) return;
+      if (!confirm(`Update ${selectedIds.size} selected order(s) to "${newStatus}"?`)) return;
+
+      for (const id of selectedIds) {
+        try {
+          await fetch(`${API_BASE}/update-status.php`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ id, status: newStatus })
+          });
+        } catch (err) {}
+      }
+      clearSelection();
+      loadSubmissions();
+    }
+
+    function renderPagination(pagination) {
+      if (!pagination) return;
+      const { page, totalPages } = pagination;
+      currentPage = page;
+      totalPagesGlobal = totalPages;
+
+      const container = document.getElementById('page-numbers-container');
+      let html = '';
+
+      html += `<button class="page-btn" ${page <= 1 ? 'disabled' : ''} onclick="goToPage(1)" title="First">&laquo;</button>`;
+      html += `<button class="page-btn" ${page <= 1 ? 'disabled' : ''} onclick="goToPage(${page - 1})" title="Previous">&lsaquo;</button>`;
+
+      if (totalPages <= 7) {
+        for (let i = 1; i <= totalPages; i++) {
+          html += `<button class="page-btn ${i === page ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+        }
+      } else {
+        html += `<button class="page-btn ${1 === page ? 'active' : ''}" onclick="goToPage(1)">1</button>`;
+        if (page > 3) html += `<span style="padding: 0 4px; color: #9ca3af;">...</span>`;
+        const start = Math.max(2, page - 1);
+        const end = Math.min(totalPages - 1, page + 1);
+        for (let i = start; i <= end; i++) {
+          html += `<button class="page-btn ${i === page ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+        }
+        if (page < totalPages - 2) html += `<span style="padding: 0 4px; color: #9ca3af;">...</span>`;
+        html += `<button class="page-btn ${totalPages === page ? 'active' : ''}" onclick="goToPage(${totalPages})">${totalPages}</button>`;
+      }
+
+      html += `<button class="page-btn" ${page >= totalPages ? 'disabled' : ''} onclick="goToPage(${page + 1})" title="Next">&rsaquo;</button>`;
+      html += `<button class="page-btn" ${page >= totalPages ? 'disabled' : ''} onclick="goToPage(${totalPages})" title="Last">&raquo;</button>`;
+
+      container.innerHTML = html;
+    }
+
+    function goToPage(p) {
+      if (p < 1 || p > totalPagesGlobal) return;
+      currentPage = p;
+      loadSubmissions();
+    }
+
+    function handleGoToPage() {
+      const val = parseInt(document.getElementById('goto-page-input').value, 10);
+      if (val && val >= 1 && val <= totalPagesGlobal) {
+        goToPage(val);
+      }
+    }
+
+    function changeLimit(limit) {
+      orderLimit = parseInt(limit, 10) || 15;
+      currentPage = 1;
       loadSubmissions();
     }
 
     async function openDetailModal(id) {
       currentViewingId = id;
-      const modal = document.getElementById('detail-modal');
-      modal.classList.add('open');
+      document.getElementById('detail-modal').classList.add('open');
 
       try {
         const res = await fetch(`${API_BASE}/admin-submission.php?id=${id}`, { credentials: 'include' });
@@ -1078,42 +2735,51 @@
         if (data.success && data.submission) {
           const s = data.submission;
           const safeId = parseInt(s.id, 10) || 0;
-          document.getElementById('modal-ref-code').innerText = `${s.referenceCode || ''} • ${s.company_name || ''}`;
+          document.getElementById('modal-ref-code').innerText = `#${s.referenceCode || ''} • ${s.company_name || 'BOM Order'}`;
           document.getElementById('modal-sub-date').innerText = `Submitted on ${s.formatted_date || ''}`;
-          document.getElementById('modal-contact-name').innerText = s.contact_name || '';
-          document.getElementById('modal-company-name').innerText = s.company_name || '';
-          
+          document.getElementById('modal-contact-name').innerText = s.contact_name || 'Not provided';
+          document.getElementById('modal-company-name').innerText = s.company_name || 'Not provided';
+
           const emailLink = document.getElementById('modal-email-link');
-          emailLink.innerText = s.business_email || '';
+          emailLink.innerText = s.business_email || 'Not provided';
           emailLink.href = s.business_email ? `mailto:${encodeURIComponent(s.business_email)}` : '#';
 
           const phoneLink = document.getElementById('modal-phone-link');
-          phoneLink.innerText = s.phone || '';
+          phoneLink.innerText = s.phone || 'Not provided';
           phoneLink.href = s.phone ? `tel:${encodeURIComponent(s.phone)}` : '#';
 
-          // Clean phone for WhatsApp link
           const cleanPhone = (s.phone || '').replace(/[^0-9]/g, '');
           const waLink = document.getElementById('modal-whatsapp-link');
-          waLink.href = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hello ${s.contact_name || ''}, regarding your FLUX India BOM inquiry #${s.referenceCode || ''}...`)}` : '#';
+          waLink.href = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hello ${s.contact_name || ''}, regarding your Flux BOM inquiry #${s.referenceCode || ''}...`)}` : '#';
 
-          document.getElementById('modal-requirements').innerText = s.requirements || '';
+          document.getElementById('modal-location').innerText = s.country ? `${s.country}${s.state ? ', ' + s.state : ''}` : 'Not provided';
+
+          let tzText = s.timezone || 'Not provided';
+          if (s.timezone) {
+            try {
+              const localTime = new Date().toLocaleTimeString('en-US', { timeZone: s.timezone, hour: '2-digit', minute: '2-digit', hour12: true });
+              tzText = `${s.timezone} (${localTime})`;
+            } catch (e) {}
+          }
+          document.getElementById('modal-timezone').innerText = tzText;
+          document.getElementById('modal-segment').innerText = s.segment || 'Not provided';
+          document.getElementById('modal-product').innerText = s.product || 'Not provided';
+          document.getElementById('modal-requirements').innerText = s.requirements || 'None specified.';
           document.getElementById('modal-status-select').value = s.status || 'New';
 
-          // File handling
           const fileNameEl = document.getElementById('modal-file-name');
           const downloadBtn = document.getElementById('modal-file-download-btn');
-
           if (s.has_bom_file) {
-            fileNameEl.innerText = `Attachment: ${s.bom_filename || 'BOM File'}`;
+            fileNameEl.innerText = `Download: ${s.bom_filename || 'BOM File'}`;
             downloadBtn.style.display = 'inline-flex';
             downloadBtn.href = `${API_BASE}/download-bom.php?id=${safeId}`;
           } else {
-            fileNameEl.innerText = 'No file attached with this submission';
+            fileNameEl.innerText = 'No BOM file attached';
             downloadBtn.style.display = 'none';
           }
         }
       } catch (err) {
-        alert('Failed to load submission details.');
+        alert('Failed to load order details.');
       }
     }
 
@@ -1124,9 +2790,8 @@
 
     async function saveModalStatus() {
       if (!currentViewingId) return;
-      const statusSelect = document.getElementById('modal-status-select');
+      const newStatus = document.getElementById('modal-status-select').value;
       const saveBtn = document.getElementById('modal-save-status-btn');
-      const newStatus = statusSelect.value;
 
       saveBtn.disabled = true;
       saveBtn.innerText = 'Saving...';
@@ -1138,30 +2803,29 @@
           credentials: 'include',
           body: JSON.stringify({ id: currentViewingId, status: newStatus })
         });
-
         const data = await res.json();
         if (data.success) {
-          saveBtn.innerText = '✓ Saved!';
+          saveBtn.innerText = 'Saved!';
           setTimeout(() => {
-            saveBtn.innerText = 'Save Status';
+            saveBtn.innerText = 'Save & Notify';
             saveBtn.disabled = false;
-          }, 1500);
-          loadSubmissions(); // refresh table in background
+          }, 1200);
+          loadSubmissions();
         } else {
           alert(data.message || 'Could not update status.');
           saveBtn.disabled = false;
-          saveBtn.innerText = 'Save Status';
+          saveBtn.innerText = 'Save & Notify';
         }
       } catch (err) {
         alert('Error communicating with server.');
         saveBtn.disabled = false;
-        saveBtn.innerText = 'Save Status';
+        saveBtn.innerText = 'Save & Notify';
       }
     }
 
     async function deleteSubmission() {
       if (!currentViewingId) return;
-      if (!confirm("Are you sure you want to delete this submission? This action cannot be undone.")) return;
+      if (!confirm('Are you sure you want to delete this order submission? This action cannot be undone.')) return;
 
       const deleteBtn = document.getElementById('modal-delete-btn');
       deleteBtn.disabled = true;
@@ -1174,23 +2838,539 @@
           credentials: 'include',
           body: JSON.stringify({ id: currentViewingId })
         });
-
         const data = await res.json();
         if (data.success) {
-          closeModal();
-          loadSubmissions(); // refresh table
-          deleteBtn.disabled = false;
-          deleteBtn.innerText = 'Delete';
+          closeDetailModal();
+          loadSubmissions();
         } else {
-          alert(data.message || 'Could not delete submission.');
-          deleteBtn.disabled = false;
-          deleteBtn.innerText = 'Delete';
+          alert(data.message || 'Could not delete order.');
         }
       } catch (err) {
         alert('Error communicating with server.');
+      } finally {
         deleteBtn.disabled = false;
-        deleteBtn.innerText = 'Delete';
+        deleteBtn.innerText = 'Delete Order';
       }
+    }
+
+    function buildCSVAndDownload(records, filename) {
+      if (!records || records.length === 0) {
+        alert('No records available to export.');
+        return;
+      }
+      const headers = ['Order ID', 'Client Name', 'Company', 'Email', 'Phone', 'Country', 'Segment', 'Product', 'Status', 'Submitted Date'];
+      const rows = records.map(s => [
+        s.referenceCode || '',
+        s.contact_name || '',
+        s.company_name || '',
+        s.business_email || '',
+        s.phone || '',
+        s.country || '',
+        s.segment || '',
+        s.product || '',
+        s.status || '',
+        s.formatted_date || ''
+      ]);
+
+      const csvContent = [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      buildCSVAndDownload(allLoadedSubmissions, `flux-bom-orders-${new Date().toISOString().slice(0, 10)}.csv`);
+    }
+
+    function exportSelectedCSV() {
+      const selected = allLoadedSubmissions.filter(s => selectedIds.has(parseInt(s.id, 10)));
+      buildCSVAndDownload(selected, `flux-bom-orders-selected-${new Date().toISOString().slice(0, 10)}.csv`);
+    }
+
+    // ==================== SOLUTIONS & PRODUCTS CATALOG (FROM WEBSITE DATA) ====================
+    const FLUX_SOLUTIONS_DATA = [
+      {
+        solutionId: 'switchboard-solutions',
+        solutionTitle: 'Switchboard Solutions',
+        solutionBadge: 'Panel Architecture',
+        solutionHref: '/solutions/switchboard-solutions',
+        solutionSubtitle: 'Consolidated hardware, wiring, metering, and power protection for panel builders, OEMs, and switchboard manufacturers.',
+        groups: [
+          {
+            id: 'mechanical-accessories', letter: 'A', title: 'Mechanical Accessories',
+            items: [
+              { id: 'mech-1', name: 'MS/ SS Panel', image: '/media/metal_enclosure_group.png', description: 'Heavy-duty mild steel and stainless steel electrical panel enclosures engineered for industrial switchboards.' },
+              { id: 'mech-2', name: 'Hinges', image: '/media/hinges.png', description: 'Precision-machined panel door hinges offering smooth swing clearance and heavy load support.' },
+              { id: 'mech-3', name: 'I Bolt', image: '/media/ibolt.png', description: 'High-tensile lifting eyebolts for safe hoisting and rigging of assembled electrical switchboard cabinets.' },
+              { id: 'mech-4', name: 'Latches', image: '/media/lock&latches.png', description: 'Compression locks and quarter-turn latches ensuring secure IP-rated panel door sealing.' }
+            ]
+          },
+          {
+            id: 'wire-and-bus-bar-accessories', letter: 'B', title: 'Wire and Bus Bar Accessories',
+            items: [
+              { id: 'wire-1', name: 'Cable Ties', image: '/media/cable_ties.png', description: 'UV-resistant nylon and stainless steel cable ties for neat, vibration-proof internal harness routing.' },
+              { id: 'wire-2', name: 'Bus Bar Sleeves', image: '/media/busbarsleeves.png', description: 'Heat-shrinkable high-dielectric busbar insulation sleeves for phase identification and flashover protection.' },
+              { id: 'wire-3', name: 'Spiral Wrapping/ Braided Sleeve', image: '/media/bands_sleeves.png', description: 'Flexible spiral wraps and expandable braided sleeves protecting control wiring across hinged doors.' },
+              { id: 'wire-4', name: 'Lugs/ Terminals', image: '/media/lugs_terminals.png', description: 'Electrolytic copper and aluminum cable lugs, ferrules, and terminal blocks for low-resistance terminations.' },
+              { id: 'wire-6', name: 'Support Insulator', image: '/media/support_insulators.png', description: 'DMC/SMC standoff busbar support insulators rated for high mechanical short-circuit withstand.' }
+            ]
+          },
+          {
+            id: 'metering-and-control', letter: 'C', title: 'Metering and Control',
+            items: [
+              { id: 'meter-1', name: 'Analog Meters', image: '/media/analogmeters.png', description: 'Moving-iron and moving-coil analog panel ammeters and voltmeters for instant visual load checks.' },
+              { id: 'meter-2', name: 'Digital Meters', image: '/media/Panel_meters.png', description: 'True-RMS digital multifunction energy meters with RS485 Modbus telemetry for switchboards.' },
+              { id: 'meter-3', name: 'Current Transformer', image: '/media/ciurrenttransformer.png', description: 'Accuracy-class epoxy-cast resin and tape-wound current transformers for metering and protection.' },
+              { id: 'meter-5', name: 'Shunts', image: '/media/shunts.png', description: 'Precision manganin DC current shunts calibrated for high-amperage DC metering circuits.' }
+            ]
+          },
+          {
+            id: 'power-and-control-components', letter: 'D', title: 'Power and Control Components',
+            items: [
+              { id: 'power-1', name: 'Power Supplies', image: '/media/Power_Supply.png', description: 'Industrial DIN-rail 24V DC switched-mode power supplies with overload and short-circuit protection.' },
+              { id: 'power-2', name: 'Auto transformer', image: '/media/transformers.png', description: 'Step-up/step-down control and auto-transformers for reduced-voltage motor starting and control circuits.' },
+              { id: 'power-3', name: 'Potential Transformer', image: '/media/potentialtransformer.png', description: 'High-accuracy potential voltage transformers for safe isolation of metering and protection relays.' },
+              { id: 'power-4', name: 'Voltage Monitoring relay', image: '/media/voltagemonitoringrelay.png', description: 'Phase-sequence, phase-failure, under/over-voltage monitoring relays protecting three-phase machinery.' },
+              { id: 'power-6', name: 'Earth Leakage relay', image: '/media/earthleakagerelay.png', description: 'Core-balance earth leakage protection relays with adjustable trip sensitivity and time delay.' },
+              { id: 'power-7', name: 'Automatic Transfer Switch', image: '/media/automatictransferswitch.png', description: 'High-speed mains-to-generator automatic transfer switches for uninterrupted power continuity.' }
+            ]
+          },
+          {
+            id: 'signal-and-indication', letter: 'E', title: 'Signal and Indication',
+            items: [
+              { id: 'signal-1', name: 'Pilot Lamp', image: '/media/pilot_lamp.png', description: 'High-brightness 22.5mm LED panel pilot indicator lamps for phase, run, and fault status.' },
+              { id: 'signal-2', name: 'Tower Light', image: '/media/Tower_light.png', description: 'Modular multi-tier LED stack tower lights with optional buzzer for machine status signaling.' },
+              { id: 'signal-3', name: 'Hooter and Audio Devices', image: '/media/siren.png', description: 'High-decibel industrial panel hooters, sirens, and piezo buzzers for critical alarm alerts.' },
+              { id: 'signal-4', name: 'Panel Push Buttons', image: '/media/pushbutton.png', description: 'Flush, illuminated, and emergency-stop mushroom push buttons with modular contact blocks.' },
+              { id: 'signal-5', name: 'Selector Switch', image: '/media/selectorswitch.png', description: 'Rotary cam and 2/3-position selector switches for manual/auto mode and voltmeter/ammeter selection.' },
+              { id: 'signal-6', name: 'Alarm Annunciator', image: '/media/Alarm annuciator.png', description: 'Microprocessor-based multi-window fault annunciators with test, accept, and reset sequences.' }
+            ]
+          },
+          {
+            id: 'automation-components', letter: 'F', title: 'Automation Components',
+            items: [
+              { id: 'auto-1', name: 'PLC', image: '/media/PLC.png', description: 'Programmable logic controllers with expandable digital/analog I/O and industrial fieldbus ports.' },
+              { id: 'auto-2', name: 'HMI', image: '/media/automation components/HMI.png', description: 'High-resolution industrial touchscreen operator interfaces for SCADA visualization and recipe control.' },
+              { id: 'auto-3', name: 'Time Switch', image: '/media/time switch.png', description: 'Digital astronomical and weekly programmable time switches for automated lighting and HVAC scheduling.' },
+              { id: 'auto-4', name: 'Timers', image: '/media/timer.png', description: 'DIN-rail star-delta, on-delay, off-delay, and cyclic electronic timers for control logic.' },
+              { id: 'auto-5', name: 'Transducer', image: '/media/transducers.png', description: 'Isolated electrical signal transducers converting AC/DC parameters into standard 4-20mA / 0-10V outputs.' },
+              { id: 'auto-6', name: 'Isolator', image: '/media/isolators.png', description: 'Galvanic signal isolators and load-break main isolators ensuring safe maintenance and clean telemetry.' }
+            ]
+          }
+        ]
+      },
+      {
+        solutionId: 'hvac-solutions',
+        solutionTitle: 'HVAC Solutions',
+        solutionBadge: 'Thermal Management',
+        solutionHref: '/solutions/hvac-solutions',
+        solutionSubtitle: 'Engineered thermal management accessories, enclosure climate regulation, and cooling solutions for industrial panels.',
+        groups: [
+          {
+            id: 'thermal-management-accessories', letter: 'A', title: 'Thermal Management Accessories',
+            items: [
+              { id: 'hvac-1', name: 'FAN', image: '/media/Fans.png', description: 'Axial enclosure cooling fans, exhaust filter fan units, and louvers for continuous cabinet heat extraction and air circulation.' },
+              { id: 'hvac-2', name: 'Temperature controller', image: '/media/temp_controller.png', description: 'High-precision digital PID and ON/OFF panel temperature controllers with dual display and multi-point alarm outputs.' },
+              { id: 'hvac-3', name: 'Process Indicator', image: '/media/processindicators.png', description: 'Universal digital panel process indicators for real-time monitoring of thermal levels, current, voltage, and sensor telemetry.' },
+              { id: 'hvac-4', name: 'Humidity Controller', image: '/media/humiditycontroller.png', description: 'Electronic hygrostats and humidity controllers engineered for anti-condensation protection in switchboards and outdoor enclosures.' },
+              { id: 'hvac-5', name: 'Thermostat', image: '/media/thermostats.png', description: 'Compact bimetallic mechanical thermostats (normally open / normally closed) for automatic cooling fan triggering and enclosure heater regulation.' },
+              { id: 'hvac-6', name: 'AIR Vents', image: '/media/air_vents.png', description: 'Air vents and ventilation louvers with filter mats for electrical enclosure airflow, climate control, and ingress protection.' }
+            ]
+          }
+        ]
+      },
+      {
+        solutionId: 'solar-solutions',
+        solutionTitle: 'Solar Solutions',
+        solutionBadge: 'Renewable Energy',
+        solutionHref: '/solutions/solar-solutions',
+        solutionSubtitle: 'Engineered rooftop solar balance of systems, distribution boards, ACDB/DCDB protection, and inverter integrations.',
+        groups: [
+          {
+            id: 'rooftop-solar-solution', letter: 'A', title: 'Rooftop Solar Solution',
+            items: [
+              { id: 'solar-1', name: 'Socket Board', image: '/media/socket_boxes.png', description: 'Industrial weather-proof AC socket boards and auxiliary power supply units for rooftop solar installations.' },
+              { id: 'solar-2', name: 'ABS/PC Distribution Board', image: '/media/distribution_boxes.png', description: 'High-impact UV-resistant polycarbonate and ABS enclosure distribution boards for outdoor solar arrays.' },
+              { id: 'solar-3', name: 'Junction Boxes', image: '/media/junction_boxes.png', description: 'IP65/IP66 ingress-protected string array junction boxes with terminal blocks and cable sealings.' },
+              { id: 'solar-5', name: 'Inverter', image: '/media/inverter.png', description: 'On-grid, off-grid, and hybrid string inverters with high MPPT efficiency and remote SCADA monitoring.' },
+              { id: 'solar-6', name: 'Flexible Conduit', image: '/media/flexible_conduits.png', description: 'UV-stabilized and flame-retardant flexible conduits for mechanical protection of DC solar cabling.' },
+              { id: 'solar-7', name: 'Cable Glands', image: '/media/cableglands.png', description: 'Weatherproof nylon and brass cable glands ensuring strain relief and IP68 seal for solar panels and combiner boxes.' }
+            ]
+          }
+        ]
+      },
+      {
+        solutionId: 'water-purification-solutions',
+        solutionTitle: 'Water Purification Solutions',
+        solutionBadge: 'Water Treatment',
+        solutionHref: '/solutions/water-purification-solutions',
+        solutionSubtitle: 'Industrial water treatment process chemicals, reverse osmosis antiscalants, membrane biocides, and purification consumables.',
+        groups: [
+          {
+            id: 'chemicals', letter: 'A', title: 'Chemicals',
+            items: [
+              { id: 'water-1', name: 'RO Chemical', image: '/media/rodrum.png', description: 'High-performance reverse osmosis antiscalants, membrane cleaners, biocides, and pH conditioning chemicals for industrial water purification systems.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const FLAT_PRODUCTS = [];
+    FLUX_SOLUTIONS_DATA.forEach(sol => {
+      sol.groups.forEach(grp => {
+        grp.items.forEach(item => {
+          FLAT_PRODUCTS.push({
+            id: item.id,
+            name: item.name,
+            image: item.image || '',
+            description: item.description || sol.solutionSubtitle,
+            solutionId: sol.solutionId,
+            solutionTitle: sol.solutionTitle,
+            solutionBadge: sol.solutionBadge,
+            solutionHref: sol.solutionHref,
+            categoryId: grp.id,
+            categoryLetter: grp.letter,
+            categoryTitle: grp.title
+          });
+        });
+      });
+    });
+
+    let prodInitialized = false;
+    let prodSolutionFilter = '';
+    let prodCategoryFilter = '';
+    let prodSearch = '';
+    let prodPage = 1;
+    let prodLimit = 15;
+    let prodTotalPages = 1;
+    let prodSortIdx = 0;
+    const prodSortModes = [
+      { key: 'default', label: 'Sort: Default' },
+      { key: 'name_asc', label: 'Sort: Name A-Z' },
+      { key: 'cat_asc', label: 'Sort: Category A-Z' }
+    ];
+
+    function initProductsTab() {
+      if (!prodInitialized) {
+        populateCategoryFilterOptions('');
+        prodInitialized = true;
+      }
+      renderProductsTable();
+    }
+
+    function populateCategoryFilterOptions(solutionId) {
+      const catSel = document.getElementById('prod-category-select');
+      if (!catSel) return;
+      const seen = new Set();
+      const cats = [];
+      FLUX_SOLUTIONS_DATA.forEach(sol => {
+        if (!solutionId || sol.solutionId === solutionId) {
+          sol.groups.forEach(g => {
+            if (!seen.has(g.id)) {
+              seen.add(g.id);
+              cats.push({ id: g.id, title: g.title, sol: sol.solutionTitle });
+            }
+          });
+        }
+      });
+      catSel.innerHTML = `<option value="">All Categories (${cats.length})</option>` +
+        cats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`).join('');
+    }
+
+    function toggleProdFilterDrawer() {
+      document.getElementById('prod-filter-drawer').classList.toggle('open');
+      document.getElementById('prod-filter-toggle-btn').classList.toggle('active-filter');
+    }
+
+    function toggleProdStatistics() {
+      const sw = document.getElementById('prod-stats-switch');
+      const strip = document.getElementById('prod-stats-strip');
+      sw.classList.toggle('on');
+      strip.style.display = sw.classList.contains('on') ? 'grid' : 'none';
+    }
+
+    function cycleProdSort() {
+      prodSortIdx = (prodSortIdx + 1) % prodSortModes.length;
+      document.getElementById('prod-sort-label').innerText = prodSortModes[prodSortIdx].label;
+      prodPage = 1;
+      renderProductsTable();
+    }
+
+    function setProductSolutionFilter(solId) {
+      prodSolutionFilter = solId;
+      prodCategoryFilter = '';
+      prodPage = 1;
+
+      const solSel = document.getElementById('prod-solution-select');
+      if (solSel) solSel.value = solId;
+      populateCategoryFilterOptions(solId);
+
+      document.querySelectorAll('#prod-stats-strip .stat-cell').forEach(el => el.classList.remove('active-stat'));
+      if (!solId) {
+        document.getElementById('prod-stat-all')?.classList.add('active-stat');
+      } else if (solId === 'switchboard-solutions') {
+        document.getElementById('prod-stat-switchboard-solutions')?.classList.add('active-stat');
+      } else if (solId === 'hvac-solutions') {
+        document.getElementById('prod-stat-hvac-solutions')?.classList.add('active-stat');
+      } else {
+        document.getElementById('prod-stat-solar-water')?.classList.add('active-stat');
+      }
+
+      renderProductsTable();
+    }
+
+    function setProductCategoryFilter(catId) {
+      prodCategoryFilter = catId;
+      prodPage = 1;
+      renderProductsTable();
+    }
+
+    function resetProductFilters() {
+      prodSearch = '';
+      prodSolutionFilter = '';
+      prodCategoryFilter = '';
+      prodPage = 1;
+      document.getElementById('sidebar-search-input').value = '';
+      document.getElementById('prod-search-input').value = '';
+      setProductSolutionFilter('');
+    }
+
+    function getFilteredProducts() {
+      let items = FLAT_PRODUCTS.slice();
+
+      if (prodSolutionFilter) {
+        items = items.filter(p => p.solutionId === prodSolutionFilter);
+      }
+      if (prodCategoryFilter) {
+        items = items.filter(p => p.categoryId === prodCategoryFilter);
+      }
+      if (prodSearch) {
+        const q = prodSearch.toLowerCase();
+        items = items.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.id.toLowerCase().includes(q) ||
+          p.solutionTitle.toLowerCase().includes(q) ||
+          p.categoryTitle.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
+        );
+      }
+
+      const sortKey = prodSortModes[prodSortIdx].key;
+      if (sortKey === 'name_asc') {
+        items.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sortKey === 'cat_asc') {
+        items.sort((a, b) => a.categoryTitle.localeCompare(b.categoryTitle));
+      }
+
+      return items;
+    }
+
+    let prodViewMode = 'table';
+
+    function setProdViewMode(mode) {
+      prodViewMode = mode;
+      document.getElementById('prod-view-table-btn').classList.toggle('active', mode === 'table');
+      document.getElementById('prod-view-gallery-btn').classList.toggle('active', mode === 'gallery');
+      document.getElementById('prod-table-wrap').style.display = mode === 'table' ? 'block' : 'none';
+      document.getElementById('prod-gallery-wrap').style.display = mode === 'gallery' ? 'grid' : 'none';
+      renderProductsTable();
+    }
+
+    function renderProductsTable() {
+      const tbody = document.getElementById('prod-table-body');
+      const gallery = document.getElementById('prod-gallery-wrap');
+      const filtered = getFilteredProducts();
+      const total = filtered.length;
+      prodTotalPages = total > 0 ? Math.ceil(total / prodLimit) : 1;
+      if (prodPage > prodTotalPages) prodPage = prodTotalPages;
+
+      const start = (prodPage - 1) * prodLimit;
+      const pageItems = filtered.slice(start, start + prodLimit);
+
+      const showingEl = document.getElementById('prod-total-showing');
+      if (showingEl) showingEl.innerText = `of ${total} items`;
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 52px 20px;">
+              <div style="font-size: 14px; font-weight: 600; color: #111827;">No Solution Items Found</div>
+              <div style="font-size: 12.5px; color: #6b7280; margin-top: 4px;">Try clearing your search or category filter.</div>
+            </td>
+          </tr>
+        `;
+        gallery.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 52px 20px; border: 1px solid var(--border-light); border-radius: 12px;">
+            <div style="font-size: 14px; font-weight: 600; color: #111827;">No Solution Items Found</div>
+            <div style="font-size: 12.5px; color: #6b7280; margin-top: 4px;">Try clearing your search or category filter.</div>
+          </div>
+        `;
+      } else {
+        tbody.innerHTML = pageItems.map(item => `
+          <tr>
+            <td style="font-weight: 600; color: #6b7280; font-size: 12px;">${escapeHtml(item.id)}</td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick="openProductModal('${escapeHtml(item.id)}')">
+                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" style="width: 34px; height: 34px; object-fit: contain; border-radius: 6px; border: 1px solid #e5e7eb; background: #fff; padding: 2px; flex-shrink: 0;">
+                <span style="font-weight: 600; color: #111827;">${escapeHtml(item.name)}</span>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 500; color: #111827;">${escapeHtml(item.solutionTitle)}</div>
+              <div class="sub-text">${escapeHtml(item.solutionBadge)}</div>
+            </td>
+            <td>
+              <span class="status-pill is-active">${escapeHtml(item.categoryTitle)}</span>
+            </td>
+            <td style="max-width: 320px; color: #4b5563; font-size: 12.5px;">
+              ${escapeHtml(item.description.length > 95 ? item.description.slice(0, 92) + '...' : item.description)}
+            </td>
+            <td>
+              <span class="status-pill is-completed">Active</span>
+            </td>
+            <td style="text-align: right; white-space: nowrap;">
+              <button class="action-btn-sm" onclick="openProductModal('${escapeHtml(item.id)}')">Details</button>
+            </td>
+          </tr>
+        `).join('');
+
+        gallery.innerHTML = pageItems.map(item => `
+          <div class="gallery-card" onclick="openProductModal('${escapeHtml(item.id)}')">
+            <div class="gallery-thumb">
+              <span class="gallery-id-chip">${escapeHtml(item.id)}</span>
+              <span class="status-pill is-completed gallery-status-chip">Active</span>
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">
+            </div>
+            <div class="gallery-body">
+              <div class="gallery-title">${escapeHtml(item.name)}</div>
+              <div class="gallery-meta">
+                <span class="status-pill is-active">${escapeHtml(item.categoryTitle)}</span>
+              </div>
+              <div class="gallery-desc">${escapeHtml(item.description)}</div>
+            </div>
+            <div class="gallery-footer">
+              <span style="font-size: 11.5px; font-weight: 500; color: var(--text-muted);">${escapeHtml(item.solutionTitle)}</span>
+              <button class="action-btn-sm" onclick="event.stopPropagation(); openProductModal('${escapeHtml(item.id)}')">Details</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderProductsPagination();
+    }
+
+    function renderProductsPagination() {
+      const container = document.getElementById('prod-page-numbers-container');
+      let html = '';
+      html += `<button class="page-btn" ${prodPage <= 1 ? 'disabled' : ''} onclick="goToProdPage(1)">&laquo;</button>`;
+      html += `<button class="page-btn" ${prodPage <= 1 ? 'disabled' : ''} onclick="goToProdPage(${prodPage - 1})">&lsaquo;</button>`;
+
+      for (let i = 1; i <= prodTotalPages; i++) {
+        html += `<button class="page-btn ${i === prodPage ? 'active' : ''}" onclick="goToProdPage(${i})">${i}</button>`;
+      }
+
+      html += `<button class="page-btn" ${prodPage >= prodTotalPages ? 'disabled' : ''} onclick="goToProdPage(${prodPage + 1})">&rsaquo;</button>`;
+      html += `<button class="page-btn" ${prodPage >= prodTotalPages ? 'disabled' : ''} onclick="goToProdPage(${prodTotalPages})">&raquo;</button>`;
+      container.innerHTML = html;
+    }
+
+    function goToProdPage(p) {
+      if (p < 1 || p > prodTotalPages) return;
+      prodPage = p;
+      renderProductsTable();
+    }
+
+    function handleProdGoToPage() {
+      const val = parseInt(document.getElementById('prod-goto-input').value, 10);
+      if (val && val >= 1 && val <= prodTotalPages) {
+        goToProdPage(val);
+      }
+    }
+
+    function changeProdLimit(limit) {
+      prodLimit = parseInt(limit, 10) || 15;
+      prodPage = 1;
+      renderProductsTable();
+    }
+
+    function openProductModal(itemId) {
+      const item = FLAT_PRODUCTS.find(p => p.id === itemId);
+      if (!item) return;
+
+      document.getElementById('prod-modal-name').innerText = item.name;
+      document.getElementById('prod-modal-sub').innerText = `${item.solutionTitle} • ${item.categoryTitle}`;
+      document.getElementById('prod-modal-img').src = item.image;
+      document.getElementById('prod-modal-img').alt = item.name;
+      document.getElementById('prod-modal-title-lg').innerText = item.name;
+      document.getElementById('prod-modal-badge').innerText = item.solutionBadge;
+      document.getElementById('prod-modal-cat-pill').innerText = item.categoryTitle;
+      document.getElementById('prod-modal-id').innerText = item.id;
+      document.getElementById('prod-modal-solution').innerText = item.solutionTitle;
+      document.getElementById('prod-modal-category').innerText = item.categoryTitle;
+      document.getElementById('prod-modal-route').innerText = item.solutionHref;
+      document.getElementById('prod-modal-desc').innerText = item.description;
+      document.getElementById('prod-modal-site-link').href = item.solutionHref;
+
+      document.getElementById('product-detail-modal').classList.add('open');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-detail-modal').classList.remove('open');
+    }
+
+    function exportProductsCSV() {
+      const filtered = getFilteredProducts();
+      if (!filtered.length) {
+        alert('No items available to export.');
+        return;
+      }
+      const headers = ['Item ID', 'Item Name', 'Solution', 'Solution Badge', 'Category', 'Description'];
+      const rows = filtered.map(p => [
+        p.id, p.name, p.solutionTitle, p.solutionBadge, p.categoryTitle, p.description
+      ]);
+      const csvContent = [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `flux-solutions-catalog-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('login-password');
+      const eyeOpen = document.getElementById('eye-icon-open');
+      const eyeClosed = document.getElementById('eye-icon-closed');
+      const btn = document.getElementById('toggle-password-btn');
+      if (!input) return;
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      if (eyeOpen) eyeOpen.style.display = isPassword ? 'none' : 'block';
+      if (eyeClosed) eyeClosed.style.display = isPassword ? 'block' : 'none';
+      if (btn) {
+        btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        btn.title = isPassword ? 'Hide password' : 'Show password';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
   </script>
 </body>

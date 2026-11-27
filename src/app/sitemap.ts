@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/bom",
     "/work",
     "/blog",
+    "/privacy",
   ];
 
   return routes.map((route) => ({
