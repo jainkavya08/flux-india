@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+Development workflow and upcoming work: [Task dashboard](./TASK_DASHBOARD.md).
+
 ## Getting Started
 
 First, run the development server:
