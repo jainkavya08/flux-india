@@ -271,7 +271,7 @@ status: active
 
     $('exportBtn').addEventListener('click', function () {
       $('exportText').value = exportTable(); $('exportPanel').open = true;
-      try { navigator.clipboard.writeText($('exportText').value); $('exportBtn').textContent = 'Copied!'; }
+      try { var p = navigator.clipboard.writeText($('exportText').value); if (p && p.then) p.then(function () { $('exportBtn').textContent = 'Copied!'; }, function () { $('exportBtn').textContent = 'Select and copy below'; }); else $('exportBtn').textContent = 'Copied!'; }
       catch (err) { $('exportBtn').textContent = 'Select and copy below'; }
       $('exportText').select();
       setTimeout(function () { $('exportBtn').textContent = 'Copy board as markdown'; }, 1800);
