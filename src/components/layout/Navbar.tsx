@@ -130,6 +130,8 @@ export function Navbar() {
       href: string;
       badge: string;
       image?: string;
+      groupId?: string;
+      itemId?: string;
     }[] = [];
 
     SOLUTION_CATEGORIES.forEach((cat) => {
@@ -147,9 +149,11 @@ export function Navbar() {
         items.push({
           title: p.name,
           subtitle: `Switchboard Solutions • ${g.title}`,
-          href: "/solutions/switchboard-solutions",
+          href: `/solutions/switchboard-solutions?group=${encodeURIComponent(g.id)}&item=${encodeURIComponent(p.id)}`,
           badge: g.title,
           image: p.image,
+          groupId: g.id,
+          itemId: p.id,
         });
       });
     });
@@ -159,9 +163,11 @@ export function Navbar() {
         items.push({
           title: p.name,
           subtitle: `Process Automation Solution • ${g.title}`,
-          href: "/solutions/hvac-solutions",
+          href: `/solutions/hvac-solutions?group=${encodeURIComponent(g.id)}&item=${encodeURIComponent(p.id)}`,
           badge: g.title,
           image: p.image,
+          groupId: g.id,
+          itemId: p.id,
         });
       });
     });
@@ -171,9 +177,11 @@ export function Navbar() {
         items.push({
           title: p.name,
           subtitle: `Solar Solutions • ${g.title}`,
-          href: "/solutions/solar-solutions",
+          href: `/solutions/solar-solutions?group=${encodeURIComponent(g.id)}&item=${encodeURIComponent(p.id)}`,
           badge: g.title,
           image: p.image,
+          groupId: g.id,
+          itemId: p.id,
         });
       });
     });
@@ -222,7 +230,7 @@ export function Navbar() {
         "sticky top-0 z-40 w-full transition-all duration-300",
         isScrolled
           ? "bg-white/95 backdrop-blur-md shadow-md shadow-[#0d2b4e]/5 border-b border-slate-200/80 py-2.5"
-          : "bg-white/80 backdrop-blur-sm border-b border-slate-200/40 py-3.5"
+          : "bg-white/80 backdrop-blur-sm border-b border-slate-200/40 py-2.5"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -470,6 +478,13 @@ export function Navbar() {
                               onClick={() => {
                                 setIsSearchOpen(false);
                                 setSearchQuery("");
+                                if (item.groupId) {
+                                  window.dispatchEvent(
+                                    new CustomEvent("flux-select-solution", {
+                                      detail: { group: item.groupId, item: item.itemId || "" },
+                                    })
+                                  );
+                                }
                               }}
                               className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 hover:bg-[#f4f8fc] transition-colors group"
                             >
@@ -539,7 +554,7 @@ export function Navbar() {
               rightIcon={<MapPin className="w-3.5 h-3.5" />}
               className="text-xs"
             >
-              Track Status
+              Track Order
             </Button>
           </div>
 
@@ -643,6 +658,13 @@ export function Navbar() {
                       onClick={() => {
                         setIsSearchOpen(false);
                         setSearchQuery("");
+                        if (item.groupId) {
+                          window.dispatchEvent(
+                            new CustomEvent("flux-select-solution", {
+                              detail: { group: item.groupId, item: item.itemId || "" },
+                            })
+                          );
+                        }
                       }}
                       className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 hover:bg-[#f4f8fc]"
                     >

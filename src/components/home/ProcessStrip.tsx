@@ -109,10 +109,10 @@ function ProcessStripInner() {
 
   const searchParams = useSearchParams();
   const router = useRouter();
-  
+
   const trackBomId = searchParams?.get("trackBOM");
   const trackCompany = searchParams?.get("company");
-  
+
   const [trackedData, setTrackedData] = useState<any>(null);
   const [isTrackingLoading, setIsTrackingLoading] = useState(false);
   const [trackingError, setTrackingError] = useState("");
@@ -134,7 +134,7 @@ function ProcessStripInner() {
         setTrackingError(data.message || "Failed to load tracking data.");
         trackTrackStatusResult('not_found');
       }
-    } catch(err) {
+    } catch (err) {
       setTrackingError("Network error.");
       trackTrackStatusResult('not_found');
     } finally {
@@ -193,42 +193,42 @@ function ProcessStripInner() {
   };
 
   return (
-    <section className="bg-white border-b border-slate-200/70 py-1.5 sm:py-2 sticky top-[50px] sm:top-[52px] z-30 shadow-xs overflow-hidden">
+    <section className="bg-white border-b border-slate-200/70 py-1.5 sm:py-2 sticky top-[54px] sm:top-[56px] z-30 shadow-xs overflow-hidden">
       {/* Tracking Summary Block */}
       {isTrackingLoading && (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 text-center text-sm text-[#1a56b0] font-semibold">
-           Loading BOM status...
+          Loading BOM status...
         </div>
       )}
-      
+
       {trackingError && (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 text-center">
-           <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm border border-red-200 inline-block">
-             {trackingError}
-           </div>
+          <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm border border-red-200 inline-block">
+            {trackingError}
+          </div>
         </div>
       )}
 
       {trackedData && (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
           <div className="bg-[#eaf3fc] rounded-xl border border-[#bcdbf7] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-             <div>
-                <h3 className="font-bold text-[#0d2b4e] text-lg mb-1">BOM Tracking</h3>
-                <div className="text-sm text-slate-700 flex flex-wrap gap-x-4 gap-y-1">
-                  <span><strong className="text-[#1a56b0]">BOM ID:</strong> {trackedData.bomId}</span>
-                  <span><strong className="text-[#1a56b0]">Company:</strong> {trackedData.companyName}</span>
-                  <span><strong className="text-[#1a56b0]">Current Status:</strong> {trackedData.status}</span>
-                  <span><strong className="text-[#1a56b0]">Submitted:</strong> {new Date(trackedData.submittedAt).toLocaleDateString()}</span>
-                  {trackedData.updatedAt && <span><strong className="text-[#1a56b0]">Updated:</strong> {new Date(trackedData.updatedAt).toLocaleDateString()}</span>}
-                </div>
-                {trackedData.status.toLowerCase() === "clarification required" && (
-                   <p className="text-red-600 text-xs font-bold mt-2">Clarification required. Please contact our team or reply to your confirmation email.</p>
-                )}
-             </div>
-             <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
-               <Button size="sm" variant="outline" onClick={() => fetchTrackedBom(trackBomId!, trackCompany!)}>Refresh Status</Button>
-               <Button size="sm" variant="ghost" onClick={() => router.push(window.location.pathname)}>Close Tracking</Button>
-             </div>
+            <div>
+              <h3 className="font-bold text-[#0d2b4e] text-lg mb-1">BOM Tracking</h3>
+              <div className="text-sm text-slate-700 flex flex-wrap gap-x-4 gap-y-1">
+                <span><strong className="text-[#1a56b0]">BOM ID:</strong> {trackedData.bomId}</span>
+                <span><strong className="text-[#1a56b0]">Company:</strong> {trackedData.companyName}</span>
+                <span><strong className="text-[#1a56b0]">Current Status:</strong> {trackedData.status}</span>
+                <span><strong className="text-[#1a56b0]">Submitted:</strong> {new Date(trackedData.submittedAt).toLocaleDateString()}</span>
+                {trackedData.updatedAt && <span><strong className="text-[#1a56b0]">Updated:</strong> {new Date(trackedData.updatedAt).toLocaleDateString()}</span>}
+              </div>
+              {trackedData.status.toLowerCase() === "clarification required" && (
+                <p className="text-red-600 text-xs font-bold mt-2">Clarification required. Please contact our team or reply to your confirmation email.</p>
+              )}
+            </div>
+            <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
+              <Button size="sm" variant="outline" onClick={() => fetchTrackedBom(trackBomId!, trackCompany!)}>Refresh Status</Button>
+              <Button size="sm" variant="ghost" onClick={() => router.push(window.location.pathname)}>Close Tracking</Button>
+            </div>
           </div>
         </div>
       )}
@@ -257,11 +257,11 @@ function ProcessStripInner() {
                   >
                     {/* Big Prominent Icon */}
                     <div className={cn(
-                       "transition-all duration-200 flex items-center justify-center",
-                       !trackedData && "text-[#1a56b0] group-hover:text-[#0d2b4e] transform group-hover:scale-110",
-                       isCompleted && "text-emerald-500",
-                       isCurrent && "text-[#1a56b0] p-1.5 bg-blue-50 rounded-full border border-[#bcdbf7] shadow-sm",
-                       isUpcoming && "text-slate-300"
+                      "transition-all duration-200 flex items-center justify-center",
+                      !trackedData && "text-[#1a56b0] group-hover:text-[#0d2b4e] transform group-hover:scale-110",
+                      isCompleted && "text-emerald-500",
+                      isCurrent && "text-[#1a56b0] p-1.5 bg-blue-50 rounded-full border border-[#bcdbf7] shadow-sm",
+                      isUpcoming && "text-slate-300"
                     )}>
                       {isCompleted ? <CheckCircle2 className="w-8 h-8 sm:w-9 sm:h-9 stroke-[2]" /> : step.icon}
                     </div>
@@ -325,50 +325,51 @@ function ProcessStripInner() {
               const isCurrent = trackedData ? index === activeStageIndex : false;
               const isUpcoming = trackedData ? index > activeStageIndex : false;
               return (
-              <React.Fragment key={`mobile-1-${step.id}`}>
-                <button
-                  type="button"
-                  onClick={() => !trackedData && handleStepClick(step.id, step.title)}
-                  className={cn(
-                    "group flex flex-col items-center text-center px-3 py-1 transition-transform active:scale-95 focus:outline-none shrink-0",
-                    !trackedData ? "cursor-pointer" : "cursor-default"
-                  )}
-                  aria-label={step.title}
-                >
-                  <div className={cn(
-                     "flex items-center justify-center transition-colors",
-                     !trackedData && "text-[#1a56b0]",
-                     isCompleted && "text-emerald-500",
-                     isCurrent && "text-[#1a56b0] p-1.5 bg-blue-50 rounded-full border border-[#bcdbf7]",
-                     isUpcoming && "text-slate-300"
-                  )}>
-                    {isCompleted ? <CheckCircle2 className="w-8 h-8 stroke-[2]" /> : step.icon}
-                  </div>
-                  <span className={cn(
-                    "mt-1.5 text-[11px] font-extrabold tracking-wider uppercase font-heading whitespace-nowrap",
-                    !trackedData && "text-[#0d2b4e]",
-                    isCompleted && "text-emerald-600",
-                    isCurrent && "text-[#1a56b0]",
-                    isUpcoming && "text-slate-400"
-                  )}>
-                    {step.title}
-                    {isCurrent && <span className="block text-[8px] text-[#1a56b0] font-semibold mt-0.5">Current</span>}
-                  </span>
-                </button>
+                <React.Fragment key={`mobile-1-${step.id}`}>
+                  <button
+                    type="button"
+                    onClick={() => !trackedData && handleStepClick(step.id, step.title)}
+                    className={cn(
+                      "group flex flex-col items-center text-center px-3 py-1 transition-transform active:scale-95 focus:outline-none shrink-0",
+                      !trackedData ? "cursor-pointer" : "cursor-default"
+                    )}
+                    aria-label={step.title}
+                  >
+                    <div className={cn(
+                      "flex items-center justify-center transition-colors",
+                      !trackedData && "text-[#1a56b0]",
+                      isCompleted && "text-emerald-500",
+                      isCurrent && "text-[#1a56b0] p-1.5 bg-blue-50 rounded-full border border-[#bcdbf7]",
+                      isUpcoming && "text-slate-300"
+                    )}>
+                      {isCompleted ? <CheckCircle2 className="w-8 h-8 stroke-[2]" /> : step.icon}
+                    </div>
+                    <span className={cn(
+                      "mt-1.5 text-[11px] font-extrabold tracking-wider uppercase font-heading whitespace-nowrap",
+                      !trackedData && "text-[#0d2b4e]",
+                      isCompleted && "text-emerald-600",
+                      isCurrent && "text-[#1a56b0]",
+                      isUpcoming && "text-slate-400"
+                    )}>
+                      {step.title}
+                      {isCurrent && <span className="block text-[8px] text-[#1a56b0] font-semibold mt-0.5">Current</span>}
+                    </span>
+                  </button>
 
-                <div className="shrink-0 flex items-center justify-center px-2">
-                  <div className={cn(
-                    "w-5 h-5 rounded-full flex items-center justify-center shadow-xs",
-                    !trackedData && "bg-[#1a56b0] text-white",
-                    isCompleted && "bg-emerald-500 text-white",
-                    isCurrent && "bg-[#bcdbf7] text-[#1a56b0]",
-                    isUpcoming && "bg-slate-100 text-slate-300"
-                  )}>
-                    <ArrowRight className="w-3 h-3 stroke-[2.5]" />
+                  <div className="shrink-0 flex items-center justify-center px-2">
+                    <div className={cn(
+                      "w-5 h-5 rounded-full flex items-center justify-center shadow-xs",
+                      !trackedData && "bg-[#1a56b0] text-white",
+                      isCompleted && "bg-emerald-500 text-white",
+                      isCurrent && "bg-[#bcdbf7] text-[#1a56b0]",
+                      isUpcoming && "bg-slate-100 text-slate-300"
+                    )}>
+                      <ArrowRight className="w-3 h-3 stroke-[2.5]" />
+                    </div>
                   </div>
-                </div>
-              </React.Fragment>
-            )})}
+                </React.Fragment>
+              )
+            })}
           </div>
 
           {/* Second duplicate loop instance for seamless infinite rotation */}
@@ -378,51 +379,52 @@ function ProcessStripInner() {
               const isCurrent = trackedData ? index === activeStageIndex : false;
               const isUpcoming = trackedData ? index > activeStageIndex : false;
               return (
-              <React.Fragment key={`mobile-2-${step.id}`}>
-                <button
-                  type="button"
-                  onClick={() => !trackedData && handleStepClick(step.id, step.title)}
-                  tabIndex={-1}
-                  className={cn(
-                    "group flex flex-col items-center text-center px-3 py-1 transition-transform active:scale-95 focus:outline-none shrink-0",
-                    !trackedData ? "cursor-pointer" : "cursor-default"
-                  )}
-                  aria-label={step.title}
-                >
-                  <div className={cn(
-                     "flex items-center justify-center transition-colors",
-                     !trackedData && "text-[#1a56b0]",
-                     isCompleted && "text-emerald-500",
-                     isCurrent && "text-[#1a56b0] p-1.5 bg-blue-50 rounded-full border border-[#bcdbf7]",
-                     isUpcoming && "text-slate-300"
-                  )}>
-                    {isCompleted ? <CheckCircle2 className="w-8 h-8 stroke-[2]" /> : step.icon}
-                  </div>
-                  <span className={cn(
-                    "mt-1.5 text-[11px] font-extrabold tracking-wider uppercase font-heading whitespace-nowrap",
-                    !trackedData && "text-[#0d2b4e]",
-                    isCompleted && "text-emerald-600",
-                    isCurrent && "text-[#1a56b0]",
-                    isUpcoming && "text-slate-400"
-                  )}>
-                    {step.title}
-                    {isCurrent && <span className="block text-[8px] text-[#1a56b0] font-semibold mt-0.5">Current</span>}
-                  </span>
-                </button>
+                <React.Fragment key={`mobile-2-${step.id}`}>
+                  <button
+                    type="button"
+                    onClick={() => !trackedData && handleStepClick(step.id, step.title)}
+                    tabIndex={-1}
+                    className={cn(
+                      "group flex flex-col items-center text-center px-3 py-1 transition-transform active:scale-95 focus:outline-none shrink-0",
+                      !trackedData ? "cursor-pointer" : "cursor-default"
+                    )}
+                    aria-label={step.title}
+                  >
+                    <div className={cn(
+                      "flex items-center justify-center transition-colors",
+                      !trackedData && "text-[#1a56b0]",
+                      isCompleted && "text-emerald-500",
+                      isCurrent && "text-[#1a56b0] p-1.5 bg-blue-50 rounded-full border border-[#bcdbf7]",
+                      isUpcoming && "text-slate-300"
+                    )}>
+                      {isCompleted ? <CheckCircle2 className="w-8 h-8 stroke-[2]" /> : step.icon}
+                    </div>
+                    <span className={cn(
+                      "mt-1.5 text-[11px] font-extrabold tracking-wider uppercase font-heading whitespace-nowrap",
+                      !trackedData && "text-[#0d2b4e]",
+                      isCompleted && "text-emerald-600",
+                      isCurrent && "text-[#1a56b0]",
+                      isUpcoming && "text-slate-400"
+                    )}>
+                      {step.title}
+                      {isCurrent && <span className="block text-[8px] text-[#1a56b0] font-semibold mt-0.5">Current</span>}
+                    </span>
+                  </button>
 
-                <div className="shrink-0 flex items-center justify-center px-2">
-                  <div className={cn(
-                    "w-5 h-5 rounded-full flex items-center justify-center shadow-xs",
-                    !trackedData && "bg-[#1a56b0] text-white",
-                    isCompleted && "bg-emerald-500 text-white",
-                    isCurrent && "bg-[#bcdbf7] text-[#1a56b0]",
-                    isUpcoming && "bg-slate-100 text-slate-300"
-                  )}>
-                    <ArrowRight className="w-3 h-3 stroke-[2.5]" />
+                  <div className="shrink-0 flex items-center justify-center px-2">
+                    <div className={cn(
+                      "w-5 h-5 rounded-full flex items-center justify-center shadow-xs",
+                      !trackedData && "bg-[#1a56b0] text-white",
+                      isCompleted && "bg-emerald-500 text-white",
+                      isCurrent && "bg-[#bcdbf7] text-[#1a56b0]",
+                      isUpcoming && "bg-slate-100 text-slate-300"
+                    )}>
+                      <ArrowRight className="w-3 h-3 stroke-[2.5]" />
+                    </div>
                   </div>
-                </div>
-              </React.Fragment>
-            )})}
+                </React.Fragment>
+              )
+            })}
           </div>
         </motion.div>
       </div>

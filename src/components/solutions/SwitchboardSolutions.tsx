@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
@@ -51,6 +51,49 @@ export function SwitchboardSolutions({
 }: SwitchboardSolutionsProps) {
   const [selectedGroup, setSelectedGroup] = useState<SwitchboardGroup | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<SwitchboardProduct | null>(null);
+  const [highlightedProductId, setHighlightedProductId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const applyDeepLink = (groupId: string | null, itemId: string | null) => {
+      if (!groupId) return;
+      const grp = SWITCHBOARD_GROUPS.find((g) => g.id === groupId);
+      if (!grp) return;
+      setSelectedGroup(grp);
+      setHighlightedProductId(itemId);
+      if (itemId) {
+        const prod = grp.products.find((p) => p.id === itemId);
+        if (prod) {
+          const name = prod.name.toLowerCase();
+          const hasSpecs =
+            prod.id === "wire-1" ||
+            prod.id === "wire-4" ||
+            prod.id === "wire-6" ||
+            name.includes("cable tie") ||
+            name.includes("lugs") ||
+            name.includes("terminals") ||
+            name.includes("insulator") ||
+            name.includes("distribution") ||
+            name.includes("junction") ||
+            name.includes("socket") ||
+            name.includes("air vent") ||
+            name.includes("conduit");
+          if (hasSpecs) {
+            setSelectedProduct(prod);
+          }
+        }
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    applyDeepLink(params.get("group"), params.get("item"));
+
+    const onSelect = (e: Event) => {
+      const detail = (e as CustomEvent<{ group?: string; item?: string }>).detail;
+      if (detail?.group) applyDeepLink(detail.group, detail.item || null);
+    };
+    window.addEventListener("flux-select-solution", onSelect);
+    return () => window.removeEventListener("flux-select-solution", onSelect);
+  }, []);
   const [activeCatalog, setActiveCatalog] = useState<{
     url: string;
     fileName: string;
@@ -278,7 +321,11 @@ export function SwitchboardSolutions({
                       }
                     }}
                     className={`bg-white hover:bg-[#f8fbfe] transition-all duration-200 rounded-2xl p-3.5 border border-[#d6e8fa] hover:border-[#bcdbf7] hover:shadow-hover flex flex-col items-center justify-between text-center gap-2.5 shadow-xs group outline-none focus:ring-2 focus:ring-[#1a56b0] ${
-                      hasDetails ? "cursor-pointer ring-1 ring-[#1a56b0]/20 hover:ring-[#1a56b0]" : ""
+                      highlightedProductId === product.id
+                        ? "ring-2 ring-[#1a56b0] bg-[#eaf3fc] border-[#1a56b0]"
+                        : hasDetails
+                        ? "cursor-pointer ring-1 ring-[#1a56b0]/20 hover:ring-[#1a56b0]"
+                        : ""
                     }`}
                   >
                     {/* Top Image / Icon */}
