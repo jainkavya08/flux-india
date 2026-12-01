@@ -193,7 +193,7 @@ function ProcessStripInner() {
   };
 
   return (
-    <section className="bg-white border-b border-slate-200/70 py-2 sm:py-2.5 sticky top-[60px] lg:top-[96px] z-30 shadow-xs overflow-hidden">
+    <section className="bg-white border-b border-slate-200/70 py-1.5 sm:py-2 sticky top-[50px] sm:top-[52px] z-30 shadow-xs overflow-hidden">
       {/* Tracking Summary Block */}
       {isTrackingLoading && (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 text-center text-sm text-[#1a56b0] font-semibold">

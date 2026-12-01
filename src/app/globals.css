@@ -139,3 +139,19 @@ h1, h2, h3, h4, h5, h6 {
   animation: button-breathe 2s ease-in-out infinite;
 }
 
+/* Periodic 2s Bouncy Attention Animation for PDF Catalog Button */
+@keyframes catalog-bounce {
+  0%, 30%, 100% { transform: translateY(0); }
+  10% { transform: translateY(-4px); }
+  18% { transform: translateY(0); }
+  24% { transform: translateY(-2px); }
+}
+
+.animate-catalog-bounce {
+  animation: catalog-bounce 2s ease-in-out infinite;
+}
+
+.animate-catalog-bounce:hover {
+  animation-play-state: paused;
+}
+

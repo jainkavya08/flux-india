@@ -29,11 +29,14 @@ import {
   FileText,
 } from "lucide-react";
 import { trackBOMStart } from "@/lib/analytics";
-import { SolutionQuickNav } from "@/components/solutions/SolutionQuickNav";
 import { CableTiesDetailSplitView } from "@/components/solutions/CableTiesDetailSplitView";
 import { DistributionBoxesDetailSplitView } from "@/components/solutions/DistributionBoxesDetailSplitView";
 import { JunctionBoxesDetailSplitView } from "@/components/solutions/JunctionBoxesDetailSplitView";
 import { LugsTerminalsDetailSplitView } from "@/components/solutions/LugsTerminalsDetailSplitView";
+import { SocketBoxDetailSplitView } from "@/components/solutions/SocketBoxDetailSplitView";
+import { AirVentsDetailSplitView } from "@/components/solutions/AirVentsDetailSplitView";
+import { FlexibleConduitDetailSplitView } from "@/components/solutions/FlexibleConduitDetailSplitView";
+import { SupportInsulatorDetailSplitView } from "@/components/solutions/SupportInsulatorDetailSplitView";
 import { BOMUploadForm } from "@/components/forms/BOMUploadForm";
 import PDFCanvasViewer from "@/components/ui/PDFCanvasViewer";
 
@@ -77,9 +80,6 @@ export function SwitchboardSolutions({
   return (
     <section className="py-10 sm:py-16 bg-[#f4f7fa] relative overflow-hidden" id="switchboard-solutions">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Other Solution Category Quick Navigation */}
-        <SolutionQuickNav currentSlug="switchboard-solutions" />
 
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-10">
@@ -257,11 +257,16 @@ export function SwitchboardSolutions({
                 const hasDetails =
                   product.id === "wire-1" ||
                   product.id === "wire-4" ||
+                  product.id === "wire-6" ||
                   product.name.toLowerCase().includes("cable tie") ||
                   product.name.toLowerCase().includes("lugs") ||
                   product.name.toLowerCase().includes("terminals") ||
+                  product.name.toLowerCase().includes("insulator") ||
                   product.name.toLowerCase().includes("distribution") ||
-                  product.name.toLowerCase().includes("junction");
+                  product.name.toLowerCase().includes("junction") ||
+                  product.name.toLowerCase().includes("socket") ||
+                  product.name.toLowerCase().includes("air vent") ||
+                  product.name.toLowerCase().includes("conduit");
 
                 return (
                   <button
@@ -366,6 +371,150 @@ export function SwitchboardSolutions({
                 url: "/catalog/cableties_catalog_flux.pdf",
                 fileName: "cableties_catalog_flux.pdf",
                 title: "Cable Ties & Wiring Accessories Catalog",
+              });
+            }}
+          />
+        </div>
+      </Modal>
+
+      {/* ========================================================= */}
+      {/* SUPPORT INSULATOR TECHNICAL SUMMARY MODAL                */}
+      {/* ========================================================= */}
+      <Modal
+        isOpen={
+          !!selectedProduct &&
+          (selectedProduct.id === "wire-6" ||
+            selectedProduct.name.toLowerCase().includes("insulator"))
+        }
+        onClose={() => setSelectedProduct(null)}
+        title="Support Insulators (Hexagonal)"
+        maxWidth="lg"
+        transparentVariant={true}
+        hideCloseButton={true}
+      >
+        <div className="w-full">
+          <SupportInsulatorDetailSplitView
+            catalogUrl="/catalog/Hexagonal_insulator_flux_261129_080954.pdf"
+            onClose={() => setSelectedProduct(null)}
+            onRequestQuote={() => {
+              setSelectedProduct(null);
+              setSelectedGroup(null);
+              onRequestQuote("Support Insulators (Hexagonal)");
+              trackBOMStart();
+            }}
+            onViewCatalog={() => {
+              setActiveCatalog({
+                url: "/catalog/Hexagonal_insulator_flux_261129_080954.pdf",
+                fileName: "Hexagonal_insulator_flux_261129_080954.pdf",
+                title: "Hexagonal Support Insulators Catalog",
+              });
+            }}
+          />
+        </div>
+      </Modal>
+
+      {/* ========================================================= */}
+      {/* FLEXIBLE CONDUIT TECHNICAL SUMMARY MODAL                 */}
+      {/* ========================================================= */}
+      <Modal
+        isOpen={
+          !!selectedProduct &&
+          (selectedProduct.id === "wire-7" ||
+            selectedProduct.name.toLowerCase().includes("conduit"))
+        }
+        onClose={() => setSelectedProduct(null)}
+        title="Flexible Conduit"
+        maxWidth="lg"
+        transparentVariant={true}
+        hideCloseButton={true}
+      >
+        <div className="w-full">
+          <FlexibleConduitDetailSplitView
+            catalogUrl="/catalog/flexibleconduit_catalog_flux.pdf"
+            onClose={() => setSelectedProduct(null)}
+            onRequestQuote={() => {
+              setSelectedProduct(null);
+              setSelectedGroup(null);
+              onRequestQuote("Flexible Conduit");
+              trackBOMStart();
+            }}
+            onViewCatalog={() => {
+              setActiveCatalog({
+                url: "/catalog/flexibleconduit_catalog_flux.pdf",
+                fileName: "flexibleconduit_catalog_flux.pdf",
+                title: "Flexible Conduit Catalog",
+              });
+            }}
+          />
+        </div>
+      </Modal>
+
+      {/* ========================================================= */}
+      {/* AIR VENTS TECHNICAL SUMMARY MODAL                        */}
+      {/* ========================================================= */}
+      <Modal
+        isOpen={
+          !!selectedProduct &&
+          (selectedProduct.id === "temp-3" ||
+            selectedProduct.name.toLowerCase().includes("air vent"))
+        }
+        onClose={() => setSelectedProduct(null)}
+        title="Air Vents & Ventilation Filters"
+        maxWidth="lg"
+        transparentVariant={true}
+        hideCloseButton={true}
+      >
+        <div className="w-full">
+          <AirVentsDetailSplitView
+            catalogUrl="/catalog/Airvents_Flux_Catalog.pdf"
+            onClose={() => setSelectedProduct(null)}
+            onRequestQuote={() => {
+              setSelectedProduct(null);
+              setSelectedGroup(null);
+              onRequestQuote("Air Vents & Ventilation Filters");
+              trackBOMStart();
+            }}
+            onViewCatalog={() => {
+              setActiveCatalog({
+                url: "/catalog/Airvents_Flux_Catalog.pdf",
+                fileName: "Airvents_Flux_Catalog.pdf",
+                title: "Air Vents & Ventilation Filters Catalog",
+              });
+            }}
+          />
+        </div>
+      </Modal>
+
+      {/* ========================================================= */}
+      {/* SOCKET BOX TECHNICAL SUMMARY MODAL                       */}
+      {/* ========================================================= */}
+      <Modal
+        isOpen={
+          !!selectedProduct &&
+          (selectedProduct.id === "solar-1" ||
+            selectedProduct.name.toLowerCase().includes("socket"))
+        }
+        onClose={() => setSelectedProduct(null)}
+        title="Socket Box"
+        maxWidth="lg"
+        transparentVariant={true}
+        hideCloseButton={true}
+      >
+        <div className="w-full">
+          <SocketBoxDetailSplitView
+            catalogUrl="/catalog/socketbox_flux_catalog.pdf"
+            onClose={() => setSelectedProduct(null)}
+            onRequestQuote={() => {
+              setSelectedProduct(null);
+              setSelectedGroup(null);
+              onRequestQuote("Socket Box / Socket Board");
+              trackBOMStart();
+            }}
+            onViewCatalog={() => {
+              setActiveCatalog({
+                url: "/catalog/socketbox_flux_catalog.pdf",
+                fileName: "socketbox_flux_catalog.pdf",
+                title: "Socket Box Catalog",
               });
             }}
           />

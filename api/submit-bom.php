@@ -24,7 +24,7 @@ $bodyData = json_decode($rawBody, true);
 $challengeToken    = '';
 $verificationToken = '';
 
-if (is_array($bodyData)) {
+if (is_array($bodyData)) {\
     $challengeToken    = isset($bodyData['challenge_token']) ? trim($bodyData['challenge_token']) : '';
     $verificationToken = isset($bodyData['verification_token']) ? trim($bodyData['verification_token']) : '';
 } else {

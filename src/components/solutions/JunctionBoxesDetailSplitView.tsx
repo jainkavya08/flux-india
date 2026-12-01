@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { FileText, Box, Check, X } from "lucide-react";
 
 const SPECIFICATIONS = [
@@ -72,7 +73,19 @@ export function JunctionBoxesDetailSplitView({
               Junction Boxes
             </h3>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
+            {onViewCatalog && (
+              <button
+                onClick={onViewCatalog}
+                title="View PDF Catalog"
+                aria-label="View PDF Catalog"
+                className="animate-catalog-bounce inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wide text-white bg-gradient-to-r from-[#1a56b0] to-[#0d2b4e] hover:from-[#154690] hover:to-[#091e38] shadow-md shadow-[#1a56b0]/30 transition-all cursor-pointer active:scale-95 shrink-0"
+              >
+                <FileText className="w-3 h-3 text-white" />
+                <span>PDF</span>
+              </button>
+            )}
+            
             <div className="w-7 h-7 rounded-lg bg-[#f0f7fd] border border-[#d6e8fa] flex items-center justify-center shrink-0 text-[#1a56b0]">
               <Box className="w-3.5 h-3.5 text-[#1a56b0]" />
             </div>
@@ -95,9 +108,14 @@ export function JunctionBoxesDetailSplitView({
             <h4 className="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1">
               Product Overview
             </h4>
-            <p className="text-xs text-slate-700 leading-relaxed bg-[#f8fbfe] p-2.5 rounded-xl border border-[#e2edf8]">
+            <div className="flex flex-col sm:flex-row items-center gap-4 bg-[#f8fbfe] p-3.5 rounded-2xl border border-[#e2edf8]">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-white rounded-xl border border-[#d6e8fa] p-2 flex items-center justify-center shadow-2xs overflow-hidden">
+                <Image src="/media/junction_boxes.png" alt="Junction Boxes" width={104} height={104} className="object-contain w-full h-full" />
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed bg-[#f8fbfe] -[#e2edf8] flex-1">
               FLUX Junction Boxes provide a reliable, durable enclosure for protecting electrical connections and components in industrial and commercial installations. Manufactured from ABS or polypropylene (PP), they are available in multiple sizes and configurations, with silicone rubber gaskets for improved sealing and secure screw-fastened covers.
             </p>
+            </div>
           </div>
 
           {/* Key Specifications Table */}
@@ -178,16 +196,6 @@ export function JunctionBoxesDetailSplitView({
 
         {/* Footer with Actions */}
         <div className="px-5 py-3 bg-[#f8fbfe] border-t border-[#e2edf8] flex items-center justify-between gap-3 shrink-0">
-          {onViewCatalog && (
-            <button
-              onClick={onViewCatalog}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-[#1a56b0] hover:bg-[#eaf3fc] border border-[#d6e8fa] transition-colors cursor-pointer shadow-2xs group"
-            >
-              <FileText className="w-3.5 h-3.5 text-[#1a56b0] group-hover:scale-110 transition-transform" />
-              <span>View Catalog</span>
-              <span className="text-[9px] font-normal text-slate-400">PDF</span>
-            </button>
-          )}
 
           <div className="flex items-center gap-2 ml-auto">
             {onClose && (

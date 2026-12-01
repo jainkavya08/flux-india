@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solutions/switchboard-solutions",
     "/solutions/hvac-solutions",
     "/solutions/solar-solutions",
-    "/solutions/water-purification-solutions",
     "/about",
     "/contact",
     "/bom",

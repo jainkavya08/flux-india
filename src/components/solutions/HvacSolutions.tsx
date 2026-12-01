@@ -55,14 +55,11 @@ export function HvacSolutions({
     <section className="py-10 sm:py-16 bg-[#f4f7fa] relative overflow-hidden" id="hvac-solutions">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        {/* Other Solution Category Quick Navigation */}
-        <SolutionQuickNav currentSlug="hvac-solutions" />
-
         {/* Section Header: Left-aligned heading with right-aligned BOM request button */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-heading text-[#0d2b4e] tracking-tight">
-              HVAC Solutions
+              Process Automation Solution
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
               Select any solution group to view all included components and request consolidated pricing.
@@ -74,12 +71,12 @@ export function HvacSolutions({
               variant="primary"
               size="sm"
               onClick={() => {
-                onRequestQuote("Complete HVAC Solutions");
+                onRequestQuote("Complete Process Automation Solution");
                 trackBOMStart();
               }}
               leftIcon={<FileSpreadsheet className="w-4 h-4" />}
             >
-              Request HVAC BOM Quotation
+              Request Process Automation BOM Quotation
             </Button>
           </div>
         </div>
@@ -298,7 +295,7 @@ export function HvacSolutions({
                 onClick={() => {
                   const title = selectedGroup.title;
                   setSelectedGroup(null);
-                  onRequestQuote(`HVAC Solutions — ${title}`);
+                  onRequestQuote(`Process Automation Solution — ${title}`);
                   trackBOMStart();
                 }}
                 rightIcon={<ArrowRight className="w-4 h-4" />}

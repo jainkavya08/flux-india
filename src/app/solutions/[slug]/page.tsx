@@ -10,7 +10,6 @@ export async function generateStaticParams() {
   }));
   slugs.push({ slug: "hvac-solution" });
   slugs.push({ slug: "solar-solution" });
-  slugs.push({ slug: "water-purification-solution" });
   return slugs;
 }
 

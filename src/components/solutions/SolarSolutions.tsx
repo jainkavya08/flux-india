@@ -54,9 +54,6 @@ export function SolarSolutions({
     <section className="py-10 sm:py-16 bg-[#f4f7fa] relative overflow-hidden" id="solar-solutions">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        {/* Other Solution Category Quick Navigation */}
-        <SolutionQuickNav currentSlug="solar-solutions" />
-
         {/* Section Header: Left-aligned heading with right-aligned BOM request button */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-10">
           <div>

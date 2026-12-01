@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,7 +44,9 @@
       line-height: 1.45;
     }
 
-    button, input, select {
+    button,
+    input,
+    select {
       font-family: inherit;
     }
 
@@ -571,7 +574,8 @@
       flex-wrap: wrap;
     }
 
-    .toolbar-left, .toolbar-right {
+    .toolbar-left,
+    .toolbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -652,7 +656,8 @@
       flex-wrap: wrap;
     }
 
-    .filter-select, .filter-search-inline {
+    .filter-select,
+    .filter-search-inline {
       height: 32px;
       padding: 0 10px;
       border: 1px solid var(--border-light);
@@ -977,7 +982,8 @@
       padding-top: 4px;
     }
 
-    .per-page-wrap, .goto-page-wrap {
+    .per-page-wrap,
+    .goto-page-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -985,7 +991,8 @@
       color: var(--text-muted);
     }
 
-    .page-select, .goto-input {
+    .page-select,
+    .goto-input {
       height: 30px;
       padding: 0 8px;
       border: 1px solid var(--border-light);
@@ -1306,10 +1313,13 @@
       .stats-strip {
         grid-template-columns: repeat(2, 1fr);
       }
+
       .stat-cell:nth-child(2) {
         border-right: none;
       }
-      .stat-cell:nth-child(1), .stat-cell:nth-child(2) {
+
+      .stat-cell:nth-child(1),
+      .stat-cell:nth-child(2) {
         border-bottom: 1px solid var(--border-light);
       }
     }
@@ -1318,20 +1328,25 @@
       .sidebar {
         display: none;
       }
+
       .stats-strip {
         grid-template-columns: 1fr;
       }
+
       .stat-cell {
         border-right: none;
         border-bottom: 1px solid var(--border-light);
       }
+
       .stat-cell:last-child {
         border-bottom: none;
       }
+
       .detail-grid {
         grid-template-columns: 1fr;
       }
     }
+
     /* ==================== PRODUCTS GALLERY VIEW ==================== */
     .view-switcher {
       display: inline-flex;
@@ -1472,6 +1487,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- ==================== LOGIN VIEW ==================== -->
@@ -1479,7 +1495,8 @@
     <div class="login-card">
       <div class="login-logo">
         <div class="login-badge">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
           </svg>
         </div>
@@ -1502,13 +1519,19 @@
         <div class="form-group">
           <label class="form-label">Password</label>
           <div style="position: relative;">
-            <input type="password" id="login-password" class="form-input" style="padding-right: 38px;" placeholder="••••••••" required>
-            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()" aria-label="Show password" title="Show password" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #6b7280; cursor: pointer; padding: 4px; display: inline-flex; align-items: center; justify-content: center; z-index: 2;">
-              <svg id="eye-icon-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+            <input type="password" id="login-password" class="form-input" style="padding-right: 38px;"
+              placeholder="••••••••" required>
+            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()"
+              aria-label="Show password" title="Show password"
+              style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #6b7280; cursor: pointer; padding: 4px; display: inline-flex; align-items: center; justify-content: center; z-index: 2;">
+              <svg id="eye-icon-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                 <circle cx="12" cy="12" r="3"></circle>
               </svg>
-              <svg id="eye-icon-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none; pointer-events: none;">
+              <svg id="eye-icon-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="display: none; pointer-events: none;">
                 <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
                 <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
                 <line x1="1" y1="1" x2="23" y2="23"></line>
@@ -1529,7 +1552,8 @@
       <div class="sidebar-brand-card">
         <div class="brand-left">
           <div class="brand-logo-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
           </div>
@@ -1547,7 +1571,8 @@
       </div>
 
       <div class="sidebar-search hide-collapsed">
-        <svg class="sidebar-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="sidebar-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
@@ -1559,7 +1584,12 @@
       <div class="nav-list">
         <button class="nav-item" id="nav-dashboard" onclick="switchTab('dashboard', 'Dashboard')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
             <span class="hide-collapsed">Dashboard</span>
           </span>
           <span class="nav-badge-soon hide-collapsed">Soon</span>
@@ -1567,15 +1597,25 @@
 
         <button class="nav-item" id="nav-product" onclick="switchTab('product', 'Product')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+              </path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
             <span class="hide-collapsed">Product</span>
           </span>
-          <span class="nav-badge-count hide-collapsed" id="sidebar-product-badge">44</span>
+          <span class="nav-badge-count hide-collapsed" id="sidebar-product-badge">40</span>
         </button>
 
         <button class="nav-item active" id="nav-orders" onclick="switchTab('orders', 'Orders')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
             <span class="hide-collapsed">Order</span>
           </span>
           <span class="nav-badge-count hide-collapsed" id="sidebar-order-badge">0</span>
@@ -1583,7 +1623,12 @@
 
         <button class="nav-item" id="nav-customer" onclick="switchTab('customer', 'Customer')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
             <span class="hide-collapsed">Customer</span>
           </span>
           <span class="nav-badge-soon hide-collapsed">Soon</span>
@@ -1591,7 +1636,9 @@
 
         <button class="nav-item" id="nav-message" onclick="switchTab('message', 'Message')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
             <span class="hide-collapsed">Message</span>
           </span>
           <span class="nav-badge-soon hide-collapsed">Soon</span>
@@ -1604,7 +1651,10 @@
       <div class="nav-list">
         <button class="nav-item" id="nav-email" onclick="switchTab('email', 'Email')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
             <span class="hide-collapsed">Email</span>
           </span>
           <span class="nav-badge-soon hide-collapsed">Soon</span>
@@ -1612,7 +1662,12 @@
 
         <button class="nav-item" id="nav-automation" onclick="switchTab('automation', 'Automation')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+            </svg>
             <span class="hide-collapsed">Automation</span>
           </span>
           <span class="nav-badge-soon hide-collapsed">Soon</span>
@@ -1620,7 +1675,11 @@
 
         <button class="nav-item" id="nav-analytics" onclick="switchTab('analytics', 'Analytics')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M18 20V10"></path>
+              <path d="M12 20V4"></path>
+              <path d="M6 20v-6"></path>
+            </svg>
             <span class="hide-collapsed">Analytics</span>
           </span>
           <span class="nav-badge-soon hide-collapsed">Soon</span>
@@ -1628,7 +1687,12 @@
 
         <button class="nav-item" id="nav-integration" onclick="switchTab('integration', 'Integration')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>
             <span class="hide-collapsed">Integration</span>
           </span>
           <span class="nav-badge-soon hide-collapsed">Soon</span>
@@ -1640,19 +1704,32 @@
       <div class="nav-list">
         <button class="nav-item" id="nav-help" onclick="switchTab('help', 'Help Center')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
             <span class="hide-collapsed">Help center</span>
           </span>
         </button>
         <button class="nav-item" id="nav-feedback" onclick="switchTab('feedback', 'Feedback')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+              </path>
+            </svg>
             <span class="hide-collapsed">Feedback</span>
           </span>
         </button>
         <button class="nav-item" id="nav-settings" onclick="switchTab('settings', 'Settings')">
           <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>
             <span class="hide-collapsed">Settings</span>
           </span>
         </button>
@@ -1662,7 +1739,9 @@
         <div class="user-mini">
           <div class="user-avatar-circle" id="avatar-initials">AD</div>
           <div class="hide-collapsed" style="min-width: 0;">
-            <div id="display-admin-name" style="font-size: 12.5px; font-weight: 600; color: #111827; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">admin</div>
+            <div id="display-admin-name"
+              style="font-size: 12.5px; font-weight: 600; color: #111827; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+              admin</div>
             <div style="font-size: 11px; color: #6b7280;">Super Admin</div>
           </div>
         </div>
@@ -1704,17 +1783,26 @@
         <div class="toolbar-row">
           <div class="toolbar-left">
             <button class="btn-outline" onclick="setStageFilter('')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
               Table View
             </button>
 
             <button class="btn-outline" id="filter-toggle-btn" onclick="toggleFilterDrawer()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
               Filter
             </button>
 
             <button class="btn-outline" id="sort-cycle-btn" onclick="cycleSort()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
               <span id="sort-label">Sort: Newest</span>
             </button>
 
@@ -1729,24 +1817,44 @@
           <div class="toolbar-right">
             <div class="popover-anchor">
               <button class="btn-outline" onclick="toggleCustomizeMenu(event)">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="4" y1="21" x2="4" y2="14"></line>
+                  <line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line>
+                  <line x1="20" y1="12" x2="20" y2="3"></line>
+                  <line x1="1" y1="14" x2="7" y2="14"></line>
+                  <line x1="9" y1="8" x2="15" y2="8"></line>
+                  <line x1="17" y1="16" x2="23" y2="16"></line>
+                </svg>
                 Customize
               </button>
               <div class="popover-menu" id="customize-menu">
                 <div style="font-size: 11px; font-weight: 600; color: #6b7280; padding: 4px 8px;">Visible Columns</div>
-                <label class="popover-item"><input type="checkbox" checked onchange="toggleColumn('col-contact', this.checked)"> Contact Info</label>
-                <label class="popover-item"><input type="checkbox" checked onchange="toggleColumn('col-scope', this.checked)"> Solution / Scope</label>
-                <label class="popover-item"><input type="checkbox" checked onchange="toggleColumn('col-date', this.checked)"> Submitted Date</label>
+                <label class="popover-item"><input type="checkbox" checked
+                    onchange="toggleColumn('col-contact', this.checked)"> Contact Info</label>
+                <label class="popover-item"><input type="checkbox" checked
+                    onchange="toggleColumn('col-scope', this.checked)"> Solution / Scope</label>
+                <label class="popover-item"><input type="checkbox" checked
+                    onchange="toggleColumn('col-date', this.checked)"> Submitted Date</label>
               </div>
             </div>
 
             <button class="btn-outline" onclick="exportCSV()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
               Export
             </button>
 
             <a href="/bom" target="_blank" class="btn-dark">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
               Add New Order
             </a>
           </div>
@@ -1755,7 +1863,8 @@
         <!-- Expandable Filter Drawer -->
         <div class="filter-drawer" id="filter-drawer">
           <div class="filter-group">
-            <input type="text" id="orders-search-input" class="filter-search-inline" placeholder="Search by name, company, email, phone..." oninput="handleSearchInput(this.value)">
+            <input type="text" id="orders-search-input" class="filter-search-inline"
+              placeholder="Search by name, company, email, phone..." oninput="handleSearchInput(this.value)">
             <select id="filter-stage-select" class="filter-select" onchange="setStageFilter(this.value)">
               <option value="">All Stages</option>
               <option value="new">New Orders</option>
@@ -1887,7 +1996,8 @@
           <div class="goto-page-wrap">
             <span>Go to page</span>
             <input type="number" min="1" id="goto-page-input" class="goto-input" placeholder="1">
-            <button class="btn-outline" style="height: 30px; padding: 0 10px;" onclick="handleGoToPage()">Go &rsaquo;</button>
+            <button class="btn-outline" style="height: 30px; padding: 0 10px;" onclick="handleGoToPage()">Go
+              &rsaquo;</button>
           </div>
         </div>
       </div>
@@ -1899,22 +2009,36 @@
           <div class="toolbar-left">
             <div class="view-switcher">
               <button class="view-switch-btn active" id="prod-view-table-btn" onclick="setProdViewMode('table')">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
                 Table View
               </button>
               <button class="view-switch-btn" id="prod-view-gallery-btn" onclick="setProdViewMode('gallery')">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
                 Gallery View
               </button>
             </div>
 
             <button class="btn-outline" id="prod-filter-toggle-btn" onclick="toggleProdFilterDrawer()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
               Filter
             </button>
 
             <button class="btn-outline" onclick="cycleProdSort()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
               <span id="prod-sort-label">Sort: Default</span>
             </button>
 
@@ -1928,12 +2052,20 @@
 
           <div class="toolbar-right">
             <button class="btn-outline" onclick="exportProductsCSV()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
               Export
             </button>
 
             <a href="/solutions" target="_blank" class="btn-dark">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
               View Website Solutions
             </a>
           </div>
@@ -1942,13 +2074,13 @@
         <!-- Expandable Product Filter Drawer -->
         <div class="filter-drawer" id="prod-filter-drawer">
           <div class="filter-group">
-            <input type="text" id="prod-search-input" class="filter-search-inline" placeholder="Search item, category, solution..." oninput="handleSearchInput(this.value)">
+            <input type="text" id="prod-search-input" class="filter-search-inline"
+              placeholder="Search item, category, solution..." oninput="handleSearchInput(this.value)">
             <select id="prod-solution-select" class="filter-select" onchange="setProductSolutionFilter(this.value)">
-              <option value="">All Solutions (4)</option>
+              <option value="">All Solutions (3)</option>
               <option value="switchboard-solutions">Switchboard Solutions</option>
-              <option value="hvac-solutions">HVAC Solutions</option>
+              <option value="hvac-solutions">Process Automation Solution</option>
               <option value="solar-solutions">Solar Solutions</option>
-              <option value="water-purification-solutions">Water Purification Solutions</option>
             </select>
             <select id="prod-category-select" class="filter-select" onchange="setProductCategoryFilter(this.value)">
               <option value="">All Categories (9)</option>
@@ -1964,19 +2096,20 @@
               <span>All Solution Items</span>
               <span class="stat-info-icon" title="Total cataloged items across all Flux solutions">i</span>
             </div>
-            <div class="stat-value" id="prod-val-all">44</div>
+            <div class="stat-value" id="prod-val-all">40</div>
             <div class="stat-meta">
-              <span>4 solutions</span>
+              <span>3 solutions</span>
               <span class="stat-pill green">9 categories</span>
             </div>
           </div>
 
-          <div class="stat-cell" id="prod-stat-switchboard-solutions" onclick="setProductSolutionFilter('switchboard-solutions')">
+          <div class="stat-cell" id="prod-stat-switchboard-solutions"
+            onclick="setProductSolutionFilter('switchboard-solutions')">
             <div class="stat-label-row">
               <span>Switchboard Solutions</span>
               <span class="stat-info-icon" title="Panel Architecture hardware, wiring, metering & automation">i</span>
             </div>
-            <div class="stat-value" id="prod-val-switchboard">31</div>
+            <div class="stat-value" id="prod-val-switchboard">30</div>
             <div class="stat-meta">
               <span>Panel Architecture</span>
               <span class="stat-pill blue">6 categories</span>
@@ -1985,25 +2118,25 @@
 
           <div class="stat-cell" id="prod-stat-hvac-solutions" onclick="setProductSolutionFilter('hvac-solutions')">
             <div class="stat-label-row">
-              <span>HVAC Solutions</span>
-              <span class="stat-info-icon" title="Thermal Management Accessories for industrial panels">i</span>
+              <span>Process Automation Solution</span>
+              <span class="stat-info-icon" title="Temperature Controllers & Automation Components">i</span>
             </div>
-            <div class="stat-value" id="prod-val-hvac">6</div>
+            <div class="stat-value" id="prod-val-hvac">9</div>
             <div class="stat-meta">
-              <span>Thermal Management</span>
-              <span class="stat-pill amber">1 category</span>
+              <span>Thermal &amp; Automation</span>
+              <span class="stat-pill amber">2 categories</span>
             </div>
           </div>
 
           <div class="stat-cell" id="prod-stat-solar-water" onclick="setProductSolutionFilter('solar-solutions')">
             <div class="stat-label-row">
-              <span>Solar &amp; Water</span>
-              <span class="stat-info-icon" title="Rooftop Solar Solutions (6) & Water Purification (1)">i</span>
+              <span>Solar Solutions</span>
+              <span class="stat-info-icon" title="Rooftop Solar Solutions (1)">i</span>
             </div>
-            <div class="stat-value" id="prod-val-solar-water">7</div>
+            <div class="stat-value" id="prod-val-solar-water">1</div>
             <div class="stat-meta">
-              <span>Solar (6) &bull; Water (1)</span>
-              <span class="stat-pill green">2 categories</span>
+              <span>Renewable Energy</span>
+              <span class="stat-pill green">1 category</span>
             </div>
           </div>
         </div>
@@ -2050,7 +2183,8 @@
           <div class="goto-page-wrap">
             <span>Go to page</span>
             <input type="number" min="1" id="prod-goto-input" class="goto-input" placeholder="1">
-            <button class="btn-outline" style="height: 30px; padding: 0 10px;" onclick="handleProdGoToPage()">Go &rsaquo;</button>
+            <button class="btn-outline" style="height: 30px; padding: 0 10px;" onclick="handleProdGoToPage()">Go
+              &rsaquo;</button>
           </div>
         </div>
       </div>
@@ -2067,7 +2201,8 @@
           <div class="coming-soon-badge">Coming Soon</div>
           <h2 class="coming-soon-title" id="coming-soon-title">Section Coming Soon</h2>
           <p class="coming-soon-desc">
-            We are building this module step by step. All live BOM submissions and order workflows are ready in the <strong>Order</strong> tab.
+            We are building this module step by step. All live BOM submissions and order workflows are ready in the
+            <strong>Order</strong> tab.
           </p>
           <button class="btn-dark" onclick="switchTab('orders', 'Order')" style="margin: 0 auto;">
             Go to Order Tab
@@ -2109,7 +2244,8 @@
             <div class="detail-label">Phone &amp; WhatsApp</div>
             <div class="detail-val" style="display: flex; align-items: center; justify-content: space-between;">
               <a id="modal-phone-link" href="#" style="color: #111827; text-decoration: none;">-</a>
-              <a id="modal-whatsapp-link" href="#" target="_blank" style="color: #16a34a; font-size: 12px; font-weight: 600; text-decoration: none;">WhatsApp &rarr;</a>
+              <a id="modal-whatsapp-link" href="#" target="_blank"
+                style="color: #16a34a; font-size: 12px; font-weight: 600; text-decoration: none;">WhatsApp &rarr;</a>
             </div>
           </div>
         </div>
@@ -2186,8 +2322,10 @@
       </div>
 
       <div class="modal-body">
-        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 14px; background: #f9fafb; border: 1px solid var(--border-light); border-radius: 10px;">
-          <img id="prod-modal-img" src="" alt="" style="width: 72px; height: 72px; object-fit: contain; border-radius: 8px; background: #ffffff; border: 1px solid #e5e7eb; padding: 6px;">
+        <div
+          style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 14px; background: #f9fafb; border: 1px solid var(--border-light); border-radius: 10px;">
+          <img id="prod-modal-img" src="" alt=""
+            style="width: 72px; height: 72px; object-fit: contain; border-radius: 8px; background: #ffffff; border: 1px solid #e5e7eb; padding: 6px;">
           <div>
             <div style="font-size: 15px; font-weight: 700; color: #111827;" id="prod-modal-title-lg">-</div>
             <div style="margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap;">
@@ -2309,7 +2447,7 @@
         if (res.ok && data.success) {
           showDashboard(data.username);
         } else {
-          alertEl.innerText = data.message || 'Invalid username or password.';
+          alertEl.innerText = data.m essage || 'Invalid username or password.';
           alertEl.style.display = 'block';
         }
       } catch (err) {
@@ -2633,7 +2771,7 @@
 
     function clearSelection() {
       selectedIds.clear();
-      document.getElementById('select-all-cb').checked = false;
+      document.getElementById('select-all-cb' ).checked = false;
       document.querySelectorAll('.order-row-cb').forEach(cb => {
         cb.checked = false;
         const row = cb.closest('tr');
@@ -2742,7 +2880,7 @@
 
           const emailLink = document.getElementById('modal-email-link');
           emailLink.innerText = s.business_email || 'Not provided';
-          emailLink.href = s.business_email ? `mailto:${encodeURIComponent(s.business_email)}` : '#';
+          emailLink .href = s.business_email ? `mailto:${encodeURIComponent(s.business_email)}` : '#';
 
           const phoneLink = document.getElementById('modal-phone-link');
           phoneLink.innerText = s.phone || 'Not provided';
@@ -2868,7 +3006,7 @@
         s.country || '',
         s.segment || '',
         s.product || '',
-        s.status || '',
+        s.atu,
         s.formatted_date || ''
       ]);
 
@@ -2904,26 +3042,28 @@
         solutionSubtitle: 'Consolidated hardware, wiring, metering, and power protection for panel builders, OEMs, and switchboard manufacturers.',
         groups: [
           {
-            id: 'mechanical-accessories', letter: 'A', title: 'Mechanical Accessories',
+            id: 'mechanical-accessories', letter: 'A', title: 'Enclosures',
             items: [
               { id: 'mech-1', name: 'MS/ SS Panel', image: '/media/metal_enclosure_group.png', description: 'Heavy-duty mild steel and stainless steel electrical panel enclosures engineered for industrial switchboards.' },
-              { id: 'mech-2', name: 'Hinges', image: '/media/hinges.png', description: 'Precision-machined panel door hinges offering smooth swing clearance and heavy load support.' },
-              { id: 'mech-3', name: 'I Bolt', image: '/media/ibolt.png', description: 'High-tensile lifting eyebolts for safe hoisting and rigging of assembled electrical switchboard cabinets.' },
-              { id: 'mech-4', name: 'Latches', image: '/media/lock&latches.png', description: 'Compression locks and quarter-turn latches ensuring secure IP-rated panel door sealing.' }
+              { id: 'mech-5', name: 'Socket Board', image: '/media/socket_boxes.png', description: 'Industrial weather-proof AC socket boards and auxiliary power supply units for industrial & panel installations.' },
+              { id: 'mech-6', name: 'ABS/PC Distribution Board', image: '/media/distribution_boxes.png', description: 'High-impact UV-resistant polycarbonate and ABS enclosure distribution boards for industrial distribution.' },
+              { id: 'mech-7', name: 'Junction Boxes', image: '/media/junction_boxes.png', description: 'IP65/IP66 ingress-protected junction boxes with terminal blocks and cable sealings.' }
             ]
           },
           {
-            id: 'wire-and-bus-bar-accessories', letter: 'B', title: 'Wire and Bus Bar Accessories',
+            id: 'wire-and-bus-bar-accessories', letter: 'B', title: 'Wiring Accessories',
             items: [
               { id: 'wire-1', name: 'Cable Ties', image: '/media/cable_ties.png', description: 'UV-resistant nylon and stainless steel cable ties for neat, vibration-proof internal harness routing.' },
               { id: 'wire-2', name: 'Bus Bar Sleeves', image: '/media/busbarsleeves.png', description: 'Heat-shrinkable high-dielectric busbar insulation sleeves for phase identification and flashover protection.' },
               { id: 'wire-3', name: 'Spiral Wrapping/ Braided Sleeve', image: '/media/bands_sleeves.png', description: 'Flexible spiral wraps and expandable braided sleeves protecting control wiring across hinged doors.' },
               { id: 'wire-4', name: 'Lugs/ Terminals', image: '/media/lugs_terminals.png', description: 'Electrolytic copper and aluminum cable lugs, ferrules, and terminal blocks for low-resistance terminations.' },
-              { id: 'wire-6', name: 'Support Insulator', image: '/media/support_insulators.png', description: 'DMC/SMC standoff busbar support insulators rated for high mechanical short-circuit withstand.' }
+              { id: 'wire-6', name: 'Support Insulator', image: '/media/support_insulators.png', description: 'DMC/SMC standoff busbar support insulators rated for high mechanical short-circuit withstand.' },
+              { id: 'wire-7', name: 'Flexible Conduit', image: '/media/flexible_conduits.png', description: 'UV-stabilized and flame-retardant flexible conduits for mechanical protection of industrial & panel cabling.' },
+              { id: 'wire-8', name: 'Cable Glands', image: '/media/cableglands.png', description: 'Weatherproof nylon and brass cable glands ensuring strain relief and IP68 seal for enclosures and panels.' }
             ]
           },
           {
-            id: 'metering-and-control', letter: 'C', title: 'Metering and Control',
+            id: 'metering-and-control', letter: 'C', title: 'Metering and Monitoring',
             items: [
               { id: 'meter-1', name: 'Analog Meters', image: '/media/analogmeters.png', description: 'Moving-iron and moving-coil analog panel ammeters and voltmeters for instant visual load checks.' },
               { id: 'meter-2', name: 'Digital Meters', image: '/media/Panel_meters.png', description: 'True-RMS digital multifunction energy meters with RS485 Modbus telemetry for switchboards.' },
@@ -2932,7 +3072,7 @@
             ]
           },
           {
-            id: 'power-and-control-components', letter: 'D', title: 'Power and Control Components',
+            id: 'power-and-control-components', letter: 'D', title: 'Control Components',
             items: [
               { id: 'power-1', name: 'Power Supplies', image: '/media/Power_Supply.png', description: 'Industrial DIN-rail 24V DC switched-mode power supplies with overload and short-circuit protection.' },
               { id: 'power-2', name: 'Auto transformer', image: '/media/transformers.png', description: 'Step-up/step-down control and auto-transformers for reduced-voltage motor starting and control circuits.' },
@@ -2943,7 +3083,7 @@
             ]
           },
           {
-            id: 'signal-and-indication', letter: 'E', title: 'Signal and Indication',
+            id: 'signal-and-indication', letter: 'E', title: 'Indication and Annunciation',
             items: [
               { id: 'signal-1', name: 'Pilot Lamp', image: '/media/pilot_lamp.png', description: 'High-brightness 22.5mm LED panel pilot indicator lamps for phase, run, and fault status.' },
               { id: 'signal-2', name: 'Tower Light', image: '/media/Tower_light.png', description: 'Modular multi-tier LED stack tower lights with optional buzzer for machine status signaling.' },
@@ -2954,7 +3094,32 @@
             ]
           },
           {
-            id: 'automation-components', letter: 'F', title: 'Automation Components',
+            id: 'temperature-control-accessories', letter: 'F', title: 'Cooling and Ventilation',
+            items: [
+              { id: 'temp-1', name: 'FAN', image: '/media/Fans.png', description: 'Axial enclosure cooling fans, exhaust filter fan units, and louvers for continuous cabinet heat extraction and air circulation.' },
+              { id: 'temp-2', name: 'Thermostat', image: '/media/thermostats.png', description: 'Compact bimetallic mechanical thermostats (normally open / normally closed) for automatic cooling fan triggering and enclosure heater regulation.' },
+              { id: 'temp-3', name: 'AIR Vents', image: '/media/air_vents.png', description: 'Air vents and ventilation louvers with filter mats for electrical enclosure airflow, climate control, and ingress protection.' }
+            ]
+          }
+        ]
+      },
+      {
+        solutionId: 'hvac-solutions',
+        solutionTitle: 'Process Automation Solution',
+        solutionBadge: 'Thermal Management',
+        solutionHref: '/solutions/hvac-solutions',
+        solutionSubtitle: 'Engineered thermal management accessories, enclosure climate regulation, and cooling solutions for industrial panels.',
+        groups: [
+          {
+            id: 'thermal-management-accessories', letter: 'A', title: 'Temperature Controllers',
+            items: [
+              { id: 'hvac-2', name: 'Temperature controller', image: '/media/temp_controller.png', description: 'High-precision digital PID and ON/OFF panel temperature controllers with dual display and multi-point alarm outputs.' },
+              { id: 'hvac-3', name: 'Process Indicator', image: '/media/processindicators.png', description: 'Universal digital panel process indicators for real-time monitoring of thermal levels, current, voltage, and sensor telemetry.' },
+              { id: 'hvac-4', name: 'Humidity Controller', image: '/media/humiditycontroller.png', description: 'Electronic hygrostats and humidity controllers engineered for anti-condensation protection in switchboards and outdoor enclosures.' }
+            ]
+          },
+          {
+            id: 'automation-components', letter: 'B', title: 'Automation Components',
             items: [
               { id: 'auto-1', name: 'PLC', image: '/media/PLC.png', description: 'Programmable logic controllers with expandable digital/analog I/O and industrial fieldbus ports.' },
               { id: 'auto-2', name: 'HMI', image: '/media/automation components/HMI.png', description: 'High-resolution industrial touchscreen operator interfaces for SCADA visualization and recipe control.' },
@@ -2962,26 +3127,6 @@
               { id: 'auto-4', name: 'Timers', image: '/media/timer.png', description: 'DIN-rail star-delta, on-delay, off-delay, and cyclic electronic timers for control logic.' },
               { id: 'auto-5', name: 'Transducer', image: '/media/transducers.png', description: 'Isolated electrical signal transducers converting AC/DC parameters into standard 4-20mA / 0-10V outputs.' },
               { id: 'auto-6', name: 'Isolator', image: '/media/isolators.png', description: 'Galvanic signal isolators and load-break main isolators ensuring safe maintenance and clean telemetry.' }
-            ]
-          }
-        ]
-      },
-      {
-        solutionId: 'hvac-solutions',
-        solutionTitle: 'HVAC Solutions',
-        solutionBadge: 'Thermal Management',
-        solutionHref: '/solutions/hvac-solutions',
-        solutionSubtitle: 'Engineered thermal management accessories, enclosure climate regulation, and cooling solutions for industrial panels.',
-        groups: [
-          {
-            id: 'thermal-management-accessories', letter: 'A', title: 'Thermal Management Accessories',
-            items: [
-              { id: 'hvac-1', name: 'FAN', image: '/media/Fans.png', description: 'Axial enclosure cooling fans, exhaust filter fan units, and louvers for continuous cabinet heat extraction and air circulation.' },
-              { id: 'hvac-2', name: 'Temperature controller', image: '/media/temp_controller.png', description: 'High-precision digital PID and ON/OFF panel temperature controllers with dual display and multi-point alarm outputs.' },
-              { id: 'hvac-3', name: 'Process Indicator', image: '/media/processindicators.png', description: 'Universal digital panel process indicators for real-time monitoring of thermal levels, current, voltage, and sensor telemetry.' },
-              { id: 'hvac-4', name: 'Humidity Controller', image: '/media/humiditycontroller.png', description: 'Electronic hygrostats and humidity controllers engineered for anti-condensation protection in switchboards and outdoor enclosures.' },
-              { id: 'hvac-5', name: 'Thermostat', image: '/media/thermostats.png', description: 'Compact bimetallic mechanical thermostats (normally open / normally closed) for automatic cooling fan triggering and enclosure heater regulation.' },
-              { id: 'hvac-6', name: 'AIR Vents', image: '/media/air_vents.png', description: 'Air vents and ventilation louvers with filter mats for electrical enclosure airflow, climate control, and ingress protection.' }
             ]
           }
         ]
@@ -2996,27 +3141,7 @@
           {
             id: 'rooftop-solar-solution', letter: 'A', title: 'Rooftop Solar Solution',
             items: [
-              { id: 'solar-1', name: 'Socket Board', image: '/media/socket_boxes.png', description: 'Industrial weather-proof AC socket boards and auxiliary power supply units for rooftop solar installations.' },
-              { id: 'solar-2', name: 'ABS/PC Distribution Board', image: '/media/distribution_boxes.png', description: 'High-impact UV-resistant polycarbonate and ABS enclosure distribution boards for outdoor solar arrays.' },
-              { id: 'solar-3', name: 'Junction Boxes', image: '/media/junction_boxes.png', description: 'IP65/IP66 ingress-protected string array junction boxes with terminal blocks and cable sealings.' },
-              { id: 'solar-5', name: 'Inverter', image: '/media/inverter.png', description: 'On-grid, off-grid, and hybrid string inverters with high MPPT efficiency and remote SCADA monitoring.' },
-              { id: 'solar-6', name: 'Flexible Conduit', image: '/media/flexible_conduits.png', description: 'UV-stabilized and flame-retardant flexible conduits for mechanical protection of DC solar cabling.' },
-              { id: 'solar-7', name: 'Cable Glands', image: '/media/cableglands.png', description: 'Weatherproof nylon and brass cable glands ensuring strain relief and IP68 seal for solar panels and combiner boxes.' }
-            ]
-          }
-        ]
-      },
-      {
-        solutionId: 'water-purification-solutions',
-        solutionTitle: 'Water Purification Solutions',
-        solutionBadge: 'Water Treatment',
-        solutionHref: '/solutions/water-purification-solutions',
-        solutionSubtitle: 'Industrial water treatment process chemicals, reverse osmosis antiscalants, membrane biocides, and purification consumables.',
-        groups: [
-          {
-            id: 'chemicals', letter: 'A', title: 'Chemicals',
-            items: [
-              { id: 'water-1', name: 'RO Chemical', image: '/media/rodrum.png', description: 'High-performance reverse osmosis antiscalants, membrane cleaners, biocides, and pH conditioning chemicals for industrial water purification systems.' }
+              { id: 'solar-5', name: 'Inverter', image: '/media/inverter.png', description: 'On-grid, off-grid, and hybrid string inverters with high MPPT efficiency and remote SCADA monitoring.' }
             ]
           }
         ]
@@ -3374,4 +3499,5 @@
     }
   </script>
 </body>
+
 </html>

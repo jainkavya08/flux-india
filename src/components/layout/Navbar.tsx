@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -10,6 +10,9 @@ import { FluxLogo } from "@/components/ui/FluxLogo";
 import { Button } from "@/components/ui/Button";
 import { COMPANY_INFO } from "@/lib/data/company";
 import { SOLUTION_CATEGORIES } from "@/lib/data/solutions";
+import { SWITCHBOARD_GROUPS } from "@/lib/data/switchboard";
+import { HVAC_GROUPS } from "@/lib/data/hvac";
+import { SOLAR_GROUPS } from "@/lib/data/solar";
 import {
   Menu,
   X,
@@ -18,8 +21,9 @@ import {
   MapPin,
   ChevronDown,
   ArrowRight,
+  Search,
 } from "lucide-react";
-import { LinkedinIcon, InstagramIcon } from "@/components/ui/SocialIcons";
+import { LinkedinIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { cn } from "@/lib/utils";
 import { trackTrackStatusStart, trackContact } from "@/lib/analytics";
 
@@ -32,6 +36,10 @@ export function Navbar() {
   const router = useRouter();
 
   const [isTrackModalOpen, setIsTrackModalOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const desktopSearchRef = useRef<HTMLDivElement>(null);
+  const mobileSearchRef = useRef<HTMLDivElement>(null);
   const [trackCompanyName, setTrackCompanyName] = useState("");
   const [trackBomId, setTrackBomId] = useState("");
   const [trackError, setTrackError] = useState("");
@@ -46,7 +54,7 @@ export function Navbar() {
       setTrackError("Company Name and BOM ID are required.");
       return;
     }
-    
+
     setIsTrackLoading(true);
     try {
       const res = await fetch("/api/track-bom.php", {
@@ -54,7 +62,7 @@ export function Navbar() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ companyName: company, bomId })
       });
-      
+
       const contentType = res.headers.get("content-type");
       if (contentType && contentType.includes("application/json")) {
         const data = await res.json();
@@ -87,7 +95,112 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setIsSearchOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsSearchOpen(true);
+      } else if (e.key === "Escape") {
+        setIsSearchOpen(false);
+      }
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      const inDesktop = desktopSearchRef.current && desktopSearchRef.current.contains(target);
+      const inMobile = mobileSearchRef.current && mobileSearchRef.current.contains(target);
+      if (!inDesktop && !inMobile) {
+        setIsSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  const searchItems = React.useMemo(() => {
+    const items: {
+      title: string;
+      subtitle: string;
+      href: string;
+      badge: string;
+      image?: string;
+    }[] = [];
+
+    SOLUTION_CATEGORIES.forEach((cat) => {
+      items.push({
+        title: cat.title,
+        subtitle: cat.subtitle,
+        href: cat.href,
+        badge: cat.badge,
+        image: cat.image,
+      });
+    });
+
+    SWITCHBOARD_GROUPS.forEach((g) => {
+      g.products.forEach((p) => {
+        items.push({
+          title: p.name,
+          subtitle: `Switchboard Solutions • ${g.title}`,
+          href: "/solutions/switchboard-solutions",
+          badge: g.title,
+          image: p.image,
+        });
+      });
+    });
+
+    HVAC_GROUPS.forEach((g) => {
+      g.products.forEach((p) => {
+        items.push({
+          title: p.name,
+          subtitle: `Process Automation Solution • ${g.title}`,
+          href: "/solutions/hvac-solutions",
+          badge: g.title,
+          image: p.image,
+        });
+      });
+    });
+
+    SOLAR_GROUPS.forEach((g) => {
+      g.products.forEach((p) => {
+        items.push({
+          title: p.name,
+          subtitle: `Solar Solutions • ${g.title}`,
+          href: "/solutions/solar-solutions",
+          badge: g.title,
+          image: p.image,
+        });
+      });
+    });
+
+    items.push(
+      { title: "Share BOM", subtitle: "Upload your Bill of Materials for a consolidated quote", href: "/bom", badge: "Page" },
+      { title: "About Us", subtitle: "Learn about Flux industrial supply & engineering", href: "/about", badge: "Page" },
+      { title: "Contact", subtitle: "Get in touch with Flux sales & engineering", href: "/contact", badge: "Page" }
+    );
+
+    return items;
+  }, []);
+
+  const filteredSearchResults = React.useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) {
+      return searchItems.slice(0, 6);
+    }
+    return searchItems
+      .filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q)
+      )
+      .slice(0, 10);
+  }, [searchQuery, searchItems]);
 
   const navLinks = [
     { label: "Solutions", href: "/solutions" },
@@ -112,63 +225,6 @@ export function Navbar() {
           : "bg-white/80 backdrop-blur-sm border-b border-slate-200/40 py-3.5"
       )}
     >
-      {/* Top micro-bar for quick contact / social icons */}
-      <div className="hidden lg:block border-b border-slate-100 pb-2 mb-2">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs text-slate-500 font-medium">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 text-slate-600 font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              One Partner. Infinite Solutions
-            </span>
-            <span className="text-slate-300">|</span>
-            <span>Quotes in &lt; 24 Hours</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a
-              href={`tel:${COMPANY_INFO.contact.phone.replace(/[^0-9+]/g, "")}`}
-              onClick={() => trackContact('phone')}
-              className="flex items-center gap-1.5 hover:text-[#1a56b0] transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#1a56b0]" />
-              <span>{COMPANY_INFO.contact.phoneDisplay}</span>
-            </a>
-            <span className="text-slate-300">|</span>
-            <div className="flex items-center gap-3">
-              <a
-                href={COMPANY_INFO.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-[#0a66c2] transition-colors"
-                aria-label="FLUX LinkedIn"
-              >
-                <LinkedinIcon className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href={COMPANY_INFO.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-[#e1306c] transition-colors"
-                aria-label="FLUX Instagram"
-              >
-                <InstagramIcon className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href={COMPANY_INFO.contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackContact('whatsapp')}
-                className="flex items-center gap-1 text-emerald-600 hover:text-emerald-700 font-semibold transition-colors"
-                aria-label="WhatsApp Instant Chat"
-              >
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
@@ -359,7 +415,110 @@ export function Navbar() {
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5">
+            <div ref={desktopSearchRef} className="relative flex items-center">
+              {!isSearchOpen ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setIsSearchOpen(true);
+                  }}
+                  className="p-2 rounded-full border border-slate-200 bg-slate-50/80 hover:bg-white hover:border-[#1a56b0]/40 text-slate-600 hover:text-[#1a56b0] transition-all cursor-pointer"
+                  aria-label="Search solutions and products"
+                  title="Search (⌘K)"
+                >
+                  <Search className="w-4 h-4" />
+                </button>
+              ) : (
+                <div className="relative">
+                  <div className="flex items-center w-56 lg:w-64 rounded-full border border-[#1a56b0]/50 bg-white shadow-sm ring-2 ring-[#1a56b0]/10 px-3 py-1.5 transition-all">
+                    <Search className="w-3.5 h-3.5 text-[#1a56b0] shrink-0 mr-2" />
+                    <input
+                      type="text"
+                      autoFocus
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search products, solutions..."
+                      className="w-full bg-transparent text-base md:text-xs text-[#0d2b4e] placeholder:text-slate-400 outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsSearchOpen(false);
+                        setSearchQuery("");
+                      }}
+                      className="ml-1.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      aria-label="Close search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  {searchQuery.trim().length > 0 && (
+                    <div className="absolute right-0 top-full mt-2 w-80 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden z-50">
+                      <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+                        {filteredSearchResults.length === 0 ? (
+                          <div className="py-6 px-4 text-center text-xs text-slate-500">
+                            No matches found for &ldquo;{searchQuery}&rdquo;
+                          </div>
+                        ) : (
+                          filteredSearchResults.map((item, idx) => (
+                            <Link
+                              key={`${item.href}-${item.title}-${idx}`}
+                              href={item.href}
+                              onClick={() => {
+                                setIsSearchOpen(false);
+                                setSearchQuery("");
+                              }}
+                              className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 hover:bg-[#f4f8fc] transition-colors group"
+                            >
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                {item.image ? (
+                                  <div className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+                                    <Image
+                                      src={item.image}
+                                      alt={item.title}
+                                      width={28}
+                                      height={28}
+                                      className="object-contain w-full h-full"
+                                    />
+                                  </div>
+                                ) : (
+                                  <div className="w-8 h-8 rounded-lg bg-[#eaf3fc] text-[#1a56b0] flex items-center justify-center shrink-0">
+                                    <Search className="w-3.5 h-3.5" />
+                                  </div>
+                                )}
+                                <div className="min-w-0">
+                                  <div className="text-xs font-semibold text-[#0d2b4e] group-hover:text-[#1a56b0] truncate">
+                                    {item.title}
+                                  </div>
+                                  <div className="text-[11px] text-slate-500 truncate">{item.subtitle}</div>
+                                </div>
+                              </div>
+                              <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1a56b0] shrink-0" />
+                            </Link>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <a
+              href={COMPANY_INFO.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackContact("whatsapp")}
+              className="w-8 h-8 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 inline-flex items-center justify-center transition-colors shrink-0"
+              aria-label="WhatsApp Inquiry"
+              title="WhatsApp Inquiry"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+            </a>
+
             <Button
               href="/bom"
               variant="outline"
@@ -386,9 +545,28 @@ export function Navbar() {
 
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center gap-1.5">
-            <Button onClick={() => { setIsTrackModalOpen(true); trackTrackStatusStart(); }} variant="outline" size="sm" className="text-xs px-3 py-1 border-[#1a56b0]/30 text-[#1a56b0] hover:bg-blue-50/50">
-              Track
-            </Button>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setIsSearchOpen((prev) => !prev);
+              }}
+              className="p-2 rounded-full text-slate-600 hover:bg-slate-100 transition-colors"
+              aria-label="Search"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+            <a
+              href={COMPANY_INFO.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackContact("whatsapp")}
+              className="w-8 h-8 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 inline-flex items-center justify-center transition-colors shrink-0"
+              aria-label="WhatsApp Inquiry"
+              title="WhatsApp Inquiry"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+            </a>
             <Button href="/bom" variant="secondary" size="sm" className="text-xs px-3 py-1">
               BOM
             </Button>
@@ -424,6 +602,62 @@ export function Navbar() {
             </motion.button>
           </div>
         </div>
+
+        {/* Inline Expanding Mobile Search Bar */}
+        {isSearchOpen && (
+          <div ref={mobileSearchRef} className="md:hidden pt-2.5 pb-1 relative">
+            <div className="flex items-center w-full rounded-full border border-[#1a56b0]/50 bg-white shadow-sm ring-2 ring-[#1a56b0]/10 px-3.5 py-2">
+              <Search className="w-4 h-4 text-[#1a56b0] shrink-0 mr-2" />
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search products, solutions..."
+                className="w-full bg-transparent text-base text-[#0d2b4e] placeholder:text-slate-400 outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSearchOpen(false);
+                  setSearchQuery("");
+                }}
+                className="ml-2 text-slate-400 hover:text-slate-600"
+                aria-label="Close search"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {searchQuery.trim().length > 0 && (
+              <div className="mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden max-h-64 overflow-y-auto divide-y divide-slate-100">
+                {filteredSearchResults.length === 0 ? (
+                  <div className="py-5 px-4 text-center text-xs text-slate-500">
+                    No matches found for &ldquo;{searchQuery}&rdquo;
+                  </div>
+                ) : (
+                  filteredSearchResults.map((item, idx) => (
+                    <Link
+                      key={`mob-${item.href}-${item.title}-${idx}`}
+                      href={item.href}
+                      onClick={() => {
+                        setIsSearchOpen(false);
+                        setSearchQuery("");
+                      }}
+                      className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 hover:bg-[#f4f8fc]"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-[#0d2b4e] truncate">{item.title}</div>
+                        <div className="text-[11px] text-slate-500 truncate">{item.subtitle}</div>
+                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    </Link>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Animated Mobile Drawer */}
@@ -513,30 +747,6 @@ export function Navbar() {
                   );
                 })}
               </motion.div>
-
-              {/* Action Buttons */}
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: 8 },
-                  visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 350, damping: 28 } },
-                }}
-                className="pt-2 border-t border-slate-100 flex flex-col gap-2"
-              >
-                <Button href="/bom" variant="outline" size="md" className="w-full justify-center">
-                  Share BOM / Part List
-                </Button>
-
-                <a
-                  href={COMPANY_INFO.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackContact('whatsapp')}
-                  className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm font-semibold hover:bg-emerald-100/70 transition-colors"
-                >
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  Instant WhatsApp Inquiry
-                </a>
-              </motion.div>
             </motion.div>
           </motion.div>
         )}
@@ -572,7 +782,7 @@ export function Navbar() {
               className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#1a56b0] focus:border-transparent outline-none text-sm"
             />
           </div>
-          
+
           {trackError && (
             <div className="p-3 bg-red-50 border border-red-200 text-red-600 text-xs rounded-lg">
               {trackError}

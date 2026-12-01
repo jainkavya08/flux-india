@@ -15,7 +15,7 @@ export const GROUP_CATALOGS: Record<string, CatalogInfo> = {
     description: "Ventilation, louvers, fans, and panel thermal management specifications.",
   },
   "mechanical-accessories": {
-    title: "Mechanical Accessories",
+    title: "Enclosures",
     url: "/catalog/Airvents_Flux_Catalog.pdf",
     fileName: "Airvents_Flux_Catalog.pdf",
     description: "Ventilation, louvers, and panel hardware specifications.",

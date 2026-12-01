@@ -19,16 +19,9 @@ export const HVAC_GROUPS: HVACGroup[] = [
   {
     id: "thermal-management-accessories",
     letter: "A",
-    title: "Thermal Management Accessories",
+    title: "Temperature Controllers",
     image: "/media/hvac.png",
     products: [
-      {
-        id: "hvac-1",
-        name: "FAN",
-        image: "/media/Fans.png",
-        description:
-          "Axial enclosure cooling fans, exhaust filter fan units, and louvers for continuous cabinet heat extraction and air circulation.",
-      },
       {
         id: "hvac-2",
         name: "Temperature controller",
@@ -50,19 +43,55 @@ export const HVAC_GROUPS: HVACGroup[] = [
         description:
           "Electronic hygrostats and humidity controllers engineered for anti-condensation protection in switchboards and outdoor enclosures.",
       },
+    ],
+  },
+  {
+    id: "automation-components",
+    letter: "B",
+    title: "Automation Components",
+    image: "/media/PLC.png",
+    products: [
       {
-        id: "hvac-5",
-        name: "Thermostat",
-        image: "/media/thermostats.png",
+        id: "auto-1",
+        name: "PLC",
+        image: "/media/PLC.png",
         description:
-          "Compact bimetallic mechanical thermostats (normally open / normally closed) for automatic cooling fan triggering and enclosure heater regulation.",
+          "Programmable logic controllers with expandable digital/analog I/O and industrial fieldbus ports.",
       },
       {
-        id: "hvac-6",
-        name: "AIR Vents",
-        image: "/media/air_vents.png",
+        id: "auto-2",
+        name: "HMI",
+        image: "/media/automation components/HMI.png",
         description:
-          "Air vents and ventilation louvers with filter mats for electrical enclosure airflow, climate control, and ingress protection.",
+          "High-resolution industrial touchscreen operator interfaces for SCADA visualization and recipe control.",
+      },
+      {
+        id: "auto-3",
+        name: "Time Switch",
+        image: "/media/time switch.png",
+        description:
+          "Digital astronomical and weekly programmable time switches for automated lighting and HVAC scheduling.",
+      },
+      {
+        id: "auto-4",
+        name: "Timers",
+        image: "/media/timer.png",
+        description:
+          "DIN-rail star-delta, on-delay, off-delay, and cyclic electronic timers for control logic.",
+      },
+      {
+        id: "auto-5",
+        name: "Transducer",
+        image: "/media/transducers.png",
+        description:
+          "Isolated electrical signal transducers converting AC/DC parameters into standard 4-20mA / 0-10V outputs.",
+      },
+      {
+        id: "auto-6",
+        name: "Isolator",
+        image: "/media/isolators.png",
+        description:
+          "Galvanic signal isolators and load-break main isolators ensuring safe maintenance and clean telemetry.",
       },
     ],
   },

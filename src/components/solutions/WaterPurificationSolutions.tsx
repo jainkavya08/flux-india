@@ -44,9 +44,6 @@ export function WaterPurificationSolutions({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        {/* Other Solution Category Quick Navigation */}
-        <SolutionQuickNav currentSlug="water-purification-solutions" />
-
         {/* Section Header: Left-aligned heading with right-aligned BOM request button */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-10">
           <div>
